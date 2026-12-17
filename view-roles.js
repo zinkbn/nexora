@@ -118,6 +118,9 @@
           '<p class="muted" style="font-size:.86rem">' + esc(L(a, "descAr", "descEn")) + "</p>" +
           '<div class="row tight mb-2"><span class="badge">' + esc(t("common.dueDate")) + ": " + esc(fmtDate(a.due)) + "</span>" +
           '<span class="badge ghost">' + esc(t("teacher.submissions")) + ": " + num(subs.length) + "</span></div>" +
+          '<div class="row between mt-4" style="border-top:1px solid var(--line);padding-top:10px"><b style="font-size:.86rem">' + esc(t("resource.title")) + "</b>" +
+            '<button class="btn btn-ghost btn-sm" data-add-res="' + a.id + '">' + Icon("plus") + esc(t("resource.add")) + "</button></div>" +
+          UI.resourceList(Store.where("resources", (r) => r.targetType === "assignment" && r.targetId === a.id), { canManage: true }) +
           (subs.length ? subs.map((s) => {
             const st = Store.user(s.studentId);
             return '<div class="task"><div style="flex:1"><div class="task-title">' + esc(st ? uname(st) : "—") + "</div>" +
@@ -153,6 +156,12 @@
           m.close(); toast(t("common.saved"), "ok"); App.render();
         });
       });
+      root.querySelectorAll("[data-add-res]").forEach((b) => b.addEventListener("click", () => {
+        UI.resourceModal("assignment", b.getAttribute("data-add-res"), () => App.render());
+      }));
+      root.querySelectorAll("[data-del-resource]").forEach((b) => b.addEventListener("click", () => {
+        Store.remove("resources", b.getAttribute("data-del-resource")); App.render();
+      }));
       root.querySelectorAll("[data-save-grade]").forEach((btn) => btn.addEventListener("click", () => {
         const [aid, sid] = btn.getAttribute("data-save-grade").split(":");
         const a = Store.all("assignments").find((x) => x.id === aid);
