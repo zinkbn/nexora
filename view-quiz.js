@@ -1,6 +1,6 @@
 /* NEXORA — quiz engine: list, timed runner with real grading, results and review. */
 (function () {
-  const { Icon, esc, num, fmtDateTime, barChart, statCard, badge, emptyState } = UI;
+  const { Icon, esc, uname, num, fmtDateTime, barChart, statCard, badge, emptyState } = UI;
   const D = window.NEXORA_DATA;
   window.Views = window.Views || {};
 
@@ -92,7 +92,7 @@
     all.forEach((a) => { byUser[a.userId] = (byUser[a.userId] || 0) + a.score; });
     const rows = Object.keys(byUser).map((id) => {
       const usr = Store.user(id);
-      return { id, name: usr ? usr.name : "?", xp: byUser[id], show: !usr || (usr.settings || {}).showInLeaderboard !== false };
+      return { id, name: usr ? uname(usr) : "?", xp: byUser[id], show: !usr || (usr.settings || {}).showInLeaderboard !== false };
     }).sort((a, b) => b.xp - a.xp).slice(0, 8);
     if (!rows.length) return emptyState("trophy", t("quiz.noAttempts"), "");
     return '<div class="stack">' + rows.map((r, i) =>
