@@ -523,6 +523,15 @@
     "quizEdit.list": "الاختبارات الحالية",
     "quizEdit.delete": "حذف الاختبار",
     "quizEdit.custom": "من إنشائك",
+    "admin.reportsTitle": "تقارير المنصة",
+    "admin.reportsSub": "ملخص كامل من البيانات المحفوظة، مع تصدير CSV.",
+    "admin.exportCsv": "تصدير CSV",
+    "admin.perStudent": "تقدم الطلاب",
+    "admin.totalAttempts": "إجمالي المحاولات",
+    "admin.platformAvg": "متوسط المنصة",
+    "admin.focusTotal": "إجمالي دقائق التركيز",
+    "admin.lessonsCompleted": "دروس مكتملة",
+    "admin.noStudents": "لا طلاب مسجلون بعد.",
   };
 
   const EN = {
@@ -1048,6 +1057,15 @@
     "quizEdit.list": "Existing quizzes",
     "quizEdit.delete": "Delete quiz",
     "quizEdit.custom": "Your own",
+    "admin.reportsTitle": "Platform reports",
+    "admin.reportsSub": "A full summary from the saved data, with CSV export.",
+    "admin.exportCsv": "Export CSV",
+    "admin.perStudent": "Student progress",
+    "admin.totalAttempts": "Total attempts",
+    "admin.platformAvg": "Platform average",
+    "admin.focusTotal": "Total focus minutes",
+    "admin.lessonsCompleted": "Lessons completed",
+    "admin.noStudents": "No students registered yet.",
   };
 
   const I18N = { ar: AR, en: EN };
