@@ -107,6 +107,61 @@
     }
   };
 
+
+  /* ---------------- platform reports ---------------- */
+  window.Views.reports2 = {
+    title: () => t("nav.reports"),
+    render: (ctx) => {
+      if (!guard(ctx, ["admin"])) return denied();
+      const students = Store.usersByRole("student");
+      const rows = students.map((s) => {
+        const st = Store.stats(s.id);
+        return {
+          id: s.id, name: window.uname ? window.uname(s) : s.name, email: s.email, grade: Store.gradeName(s.grade),
+          attempts: st.attempts, avg: st.avgPct, lessons: st.lessonsDone, focus: st.focusMinutes
+        };
+      }).sort((a, b) => b.avg - a.avg);
+      const totalAttempts = Store.all("attempts").length;
+      const platformAvg = rows.length ? Math.round(rows.reduce((a, r) => a + r.avg, 0) / rows.length) : 0;
+      const focusTotal = Store.all("focus").reduce((a, f) => a + (f.minutes || 0), 0);
+      const lessonsDone = Store.all("completedLessons").length;
+
+      const table = rows.length ? '<div class="table-wrap"><table class="table"><thead><tr>' +
+        "<th>" + esc(t("common.name")) + "</th><th>" + esc(t("common.grade")) + "</th><th>" + esc(t("analytics.attempts")) +
+        "</th><th>" + esc(t("analytics.avgScore")) + "</th><th>" + esc(t("dash.lessonsDone")) + "</th><th>" + esc(t("dash.studyMinutes")) + "</th></tr></thead><tbody>" +
+        rows.map((r) => "<tr><td>" + esc(r.name) + "</td><td>" + esc(r.grade) + "</td><td>" + num(r.attempts) + "</td>" +
+          '<td><span class="badge ' + (r.avg >= 80 ? "ok" : r.avg >= 50 ? "warn" : "danger") + '">' + num(r.avg) + "%</span></td>" +
+          "<td>" + num(r.lessons) + "</td><td>" + num(r.focus) + "</td></tr>").join("") +
+        "</tbody></table></div>" : emptyState("users", t("admin.noStudents"), "");
+
+      return { html: '<div class="page">' +
+        '<div class="page-head"><div><h1>' + esc(t("admin.reportsTitle")) + '</h1><p class="sub">' + esc(t("admin.reportsSub")) + "</p></div>" +
+          '<div class="head-actions"><button class="btn btn-primary btn-sm" id="export-csv">' + Icon("download") + esc(t("admin.exportCsv")) + "</button></div></div>" +
+        '<div class="grid g-4 mb-4">' +
+          UI.statCard("users", t("admin.users"), num(Store.all("users").length), "") +
+          UI.statCard("checkCircle", t("admin.totalAttempts"), num(totalAttempts), "") +
+          UI.statCard("chart", t("admin.platformAvg"), num(platformAvg) + "%", "") +
+          UI.statCard("clock", t("admin.focusTotal"), num(focusTotal), "") +
+        "</div>" +
+        '<section class="card"><div class="card-head"><h3 class="card-title">' + esc(t("admin.perStudent")) + "</h3>" +
+          '<span class="card-link muted">' + num(lessonsDone) + " " + esc(t("admin.lessonsCompleted")) + "</span></div>" + table + "</section></div>",
+        mount: (root) => {
+          const b = root.querySelector("#export-csv");
+          if (b) b.addEventListener("click", () => {
+            const head = ["name", "email", "grade", "attempts", "average", "lessons", "focus_minutes"];
+            const lines = [head.join(",")].concat(rows.map((r) => [r.name, r.email, r.grade, r.attempts, r.avg, r.lessons, r.focus]
+              .map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(",")));
+            const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "nexora-report-" + Store.todayKey() + ".csv";
+            a.click(); URL.revokeObjectURL(a.href);
+            toast(t("common.download"), "ok");
+          });
+        } };
+    }
+  };
+
   /* ---------------- quiz builder ---------------- */
   let draft = null;
   function blankQuestion() {
