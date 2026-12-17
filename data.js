@@ -17,12 +17,12 @@
     { stage: "primary", grade: 4, ar: "الصف الرابع الابتدائي", en: "Grade 4" },
     { stage: "primary", grade: 5, ar: "الصف الخامس الابتدائي", en: "Grade 5" },
     { stage: "primary", grade: 6, ar: "الصف السادس الابتدائي", en: "Grade 6" },
-    { stage: "prep", grade: 1, ar: "الصف الأول الإعدادي", en: "Prep 1" },
-    { stage: "prep", grade: 2, ar: "الصف الثاني الإعدادي", en: "Prep 2" },
-    { stage: "prep", grade: 3, ar: "الصف الثالث الإعدادي", en: "Prep 3" },
-    { stage: "secondary", grade: 1, ar: "الصف الأول الثانوي", en: "Secondary 1" },
-    { stage: "secondary", grade: 2, ar: "الصف الثاني الثانوي", en: "Secondary 2" },
-    { stage: "secondary", grade: 3, ar: "الصف الثالث الثانوي", en: "Secondary 3" }
+    { stage: "prep", grade: 7, ar: "الصف الأول الإعدادي", en: "Prep 1" },
+    { stage: "prep", grade: 8, ar: "الصف الثاني الإعدادي", en: "Prep 2" },
+    { stage: "prep", grade: 9, ar: "الصف الثالث الإعدادي", en: "Prep 3" },
+    { stage: "secondary", grade: 10, ar: "الصف الأول الثانوي", en: "Secondary 1" },
+    { stage: "secondary", grade: 11, ar: "الصف الثاني الثانوي", en: "Secondary 2" },
+    { stage: "secondary", grade: 12, ar: "الصف الثالث الثانوي", en: "Secondary 3" }
   ];
 
   const SUBJECTS = [
