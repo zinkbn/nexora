@@ -1,6 +1,6 @@
 /* NEXORA — app shell: theme/language, router, navigation, landing, auth, settings, assistant. */
 (function () {
-  const { Icon, esc, num, toast, modal, confirmDialog, fmtDate, statCard, badge, emptyState } = UI;
+  const { Icon, esc, uname, num, toast, modal, confirmDialog, fmtDate, statCard, badge, emptyState } = UI;
   const D = window.NEXORA_DATA;
   window.Views = window.Views || {};
 
@@ -189,8 +189,8 @@
               '<div class="pop hide" id="notif-pop">' + this.notifList() + "</div>" +
             "</div>" +
             '<button class="user-chip" data-action="toggle-user">' +
-              '<span class="avatar">' + esc((u.name || "N").slice(0, 1)) + "</span>" +
-              '<span class="chip-text" style="text-align:start"><span class="nm">' + esc(u.name) + '</span><br><span class="rl">' + esc(t("role." + u.role)) + "</span></span>" +
+              '<span class="avatar">' + esc((uname(u) || "N").slice(0, 1)) + "</span>" +
+              '<span class="chip-text" style="text-align:start"><span class="nm">' + esc(uname(u)) + '</span><br><span class="rl">' + esc(t("role." + u.role)) + "</span></span>" +
             "</button>" +
           "</header>" +
           '<main id="main">' + inner + "</main>" +
@@ -397,7 +397,7 @@
         if (mode === "login") {
           const res = await Store.login(email, password);
           if (!res.ok) { markInvalid(form, "password", t("auth.badCreds")); return; }
-          toast(t("auth.welcomeBack") + " · " + res.user.name, "ok");
+          toast(t("auth.welcomeBack") + " · " + uname(res.user), "ok");
           this.user = res.user;
           location.hash = "#/app/dashboard"; this.render();
         } else {
@@ -417,7 +417,7 @@
       document.querySelectorAll("[data-demo]").forEach((b) => b.addEventListener("click", async () => {
         const res = await Store.login(b.getAttribute("data-demo"), "nexora123");
         if (res.ok) {
-          toast(t("auth.welcomeBack") + " · " + res.user.name, "ok");
+          toast(t("auth.welcomeBack") + " · " + uname(res.user), "ok");
           this.user = res.user;
           location.hash = "#/app/dashboard"; this.render();
         } else toast(t("common.error"), "err");
@@ -505,7 +505,7 @@
       const bubbles = msgs.map((m) =>
         '<div class="card pad-sm" style="align-self:' + (m.role === "user" ? "flex-end" : "flex-start") + ";max-width:min(640px,92%);background:" +
         (m.role === "user" ? "color-mix(in oklab, var(--primary) 14%, var(--surface))" : "color-mix(in oklab, var(--surface) 80%, transparent)") + '">' +
-        '<div style="font-size:.72rem;color:var(--muted);font-weight:800;margin-bottom:4px">' + esc(m.role === "user" ? u.name : "NEXORA AI") + "</div>" +
+        '<div style="font-size:.72rem;color:var(--muted);font-weight:800;margin-bottom:4px">' + esc(m.role === "user" ? uname(u) : "NEXORA AI") + "</div>" +
         '<div style="font-size:.9rem;line-height:1.7">' + esc(m.text).replace(/\n/g, "<br>") + "</div></div>"
       ).join("");
       return '<div class="page">' +
@@ -538,7 +538,7 @@
         div.className = "card pad-sm";
         div.style.alignSelf = role === "user" ? "flex-end" : "flex-start";
         div.style.maxWidth = "min(640px,92%)";
-        div.innerHTML = '<div style="font-size:.72rem;color:var(--muted);font-weight:800;margin-bottom:4px">' + esc(role === "user" ? u.name : "NEXORA AI") + "</div>" +
+        div.innerHTML = '<div style="font-size:.72rem;color:var(--muted);font-weight:800;margin-bottom:4px">' + esc(role === "user" ? uname(u) : "NEXORA AI") + "</div>" +
           '<div style="font-size:.9rem;line-height:1.7">' + esc(text).replace(/\n/g, "<br>") + "</div>";
         log.appendChild(div);
         scroll();
