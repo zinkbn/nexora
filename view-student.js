@@ -61,47 +61,126 @@
       '<span style="font-size:.88rem">' + esc(r.text) + "</span>" +
       (r.href ? '<a class="btn btn-sm btn-ghost" style="margin-inline-start:auto" href="' + r.href + '">' + esc(t("common.viewAll")) + "</a>" : "") + "</div>").join("");
 
-    return '<div class="page">' +
-      '<div class="page-head"><div><h1>' + esc(t("dash.greeting")) + (getLang() === "ar" ? "، " : ", ") + esc(uname(u)) + '</h1><p class="sub">' + esc(t("dash.greetingSub")) + "</p></div>" +
-        '<div class="head-actions">' +
-          '<a class="btn btn-ghost btn-sm" href="#/app/planner">' + Icon("calendar") + esc(t("dash.openPlanner")) + "</a>" +
-          '<a class="btn btn-primary btn-sm" href="#/app/quizzes">' + Icon("checkCircle") + esc(t("quiz.quickChallenge")) + "</a>" +
-        "</div></div>" +
-      (u.demo ? '<div class="banner info">' + Icon("info") + "<div>" + esc(t("dash.demoBanner")) + "</div></div>" : "") +
+    const course = Store.courses()[0];
+    const courseLessons = course ? Store.courseLessons(course) : [];
+    const cp = course ? Store.courseProgress(u.id, course.id) : { doneLessonIds: [] };
+    const coursePct = courseLessons.length ? Math.round((cp.doneLessonIds.length / courseLessons.length) * 100) : 0;
+    const earned = Store.badgeList.filter((b) => Store.hasBadge(u.id, b.id)).length;
 
-      '<div class="grid g-4 mb-4">' +
-        statCard("clock", t("dash.studyMinutes"), num(s.weekMinutes), t("dash.weekHours")) +
-        statCard("book", t("dash.lessonsDone"), num(s.lessonsDone), t("dash.completedOf", { done: num(s.lessonsDone), total: num(Store.allLessons().filter((l) => l.grade === u.grade).length) })) +
-        statCard("chart", t("dash.quizAvg"), num(s.avgPct) + "%", num(s.attempts) + " " + t("analytics.attempts")) +
-        statCard("flame", t("dash.streak"), num(s.streak), t("common.days")) +
+    const ringCard = (icon, label, value, pct, sub) =>
+      '<div class="nx-ring-card"><div class="nx-ring">' + ring(pct, "") +
+        '<span class="nx-ring-ic">' + Icon(icon) + "</span></div>" +
+        '<b class="nx-ring-val">' + esc(String(value)) + "</b>" +
+        '<i class="nx-ring-lbl">' + esc(label) + "</i>" +
+        (sub ? '<span class="nx-ring-sub">' + esc(sub) + "</span>" : "") + "</div>";
+
+    return '<div class="page nx-dash">' +
+
+      /* ---- welcome hero + profile ---- */
+      '<div class="nx-dash-top">' +
+        '<section class="nx-welcome">' +
+          '<div class="nx-welcome-copy">' +
+            '<span class="nx-chip">' + Icon("sparkles") + esc(t("dash.greeting")) + "</span>" +
+            "<h1>" + esc(uname(u)) + ' <span class="gold">' + esc(getLang() === "ar" ? "جاهز لجلسة تعلّم؟" : "ready to learn?") + "</span></h1>" +
+            '<p>' + esc(t("dash.greetingSub")) + "</p>" +
+            '<div class="row" style="gap:10px;flex-wrap:wrap">' +
+              '<a class="nx-gold-btn sm" href="#/app/quizzes">' + Icon("checkCircle") + esc(t("quiz.quickChallenge")) + "</a>" +
+              '<a class="nx-outline-btn sm" href="#/app/planner">' + Icon("calendar") + esc(t("dash.openPlanner")) + "</a>" +
+            "</div>" +
+          "</div>" +
+          '<div class="nx-welcome-art"><img src="img-dash-hero.jpg" alt=""></div>' +
+        "</section>" +
+
+        '<section class="nx-profile">' +
+          '<div class="nx-profile-head">' +
+            '<span class="nx-avatar">' + esc(initials(uname(u))) + "</span>" +
+            "<div><b>" + esc(uname(u)) + "</b><i>" + esc(Store.gradeName(u.grade)) + "</i></div>" +
+          "</div>" +
+          '<div class="nx-level-row">' +
+            ring(lvl.pct) +
+            '<div><div class="nx-level-n">' + esc(t("common.level")) + " " + num(lvl.level) + "</div>" +
+            '<div class="nx-level-name">' + esc(t("level.name" + Math.min(5, lvl.level))) + "</div>" +
+            '<div class="hint">' + num(u.xp) + " " + esc(t("common.xp")) + " · " + num(lvl.need) + " " + esc(t("dash.xpToNext")) + "</div></div>" +
+          "</div>" +
+          '<div class="nx-xp-bar"><i style="width:' + lvl.pct + '%"></i></div>' +
+          '<div class="nx-profile-foot">' +
+            '<a class="nx-mini-link" href="#/app/settings">' + Icon("user") + esc(t("nav.settings")) + "</a>" +
+            '<a class="nx-mini-link" href="#/app/analytics">' + Icon("chart") + esc(t("nav.analytics")) + "</a>" +
+          "</div>" +
+        "</section>" +
       "</div>" +
 
-      '<div class="grid g-3">' +
+      (u.demo ? '<div class="banner info">' + Icon("info") + "<div>" + esc(t("dash.demoBanner")) + "</div></div>" : "") +
+
+      /* ---- stat rings ---- */
+      '<div class="nx-rings">' +
+        ringCard("clock", t("dash.studyMinutes"), fmtDuration(s.weekMinutes), Math.min(100, Math.round((s.weekMinutes / 300) * 100)), t("dash.weekHours")) +
+        ringCard("book", t("dash.lessonsDone"), num(s.lessonsDone), Math.min(100, s.lessonsDone * 10), t("dash.completedOf", { done: num(s.lessonsDone), total: num(Store.allLessons().filter((l) => l.grade === u.grade).length) })) +
+        ringCard("chart", t("dash.quizAvg"), num(s.avgPct) + "%", s.avgPct, num(s.attempts) + " " + t("analytics.attempts")) +
+        ringCard("flame", t("dash.streak"), num(s.streak), Math.min(100, s.streak * 12), num(s.streak) + " " + t("common.days")) +
+      "</div>" +
+
+      '<div class="nx-dash-grid">' +
+
+        /* ---- current course ---- */
+        '<section class="card nx-course">' +
+          '<div class="card-head"><h3 class="card-title">' + esc(getLang() === "ar" ? "أكمل من حيث توقفت" : "Pick up where you left off") + "</h3>" +
+            '<a class="card-link" href="#/app/academy">' + esc(t("common.viewAll")) + "</a></div>" +
+          (course ?
+            '<a class="nx-course-row" href="#/app/course/' + course.id + '">' +
+              '<img src="img-course.jpg" alt="">' +
+              '<div class="nx-course-body"><b>' + esc(L(course, "ar", "en")) + "</b>" +
+                '<span class="nx-course-meta">' + esc(Store.subjectName(course.subjectId)) + " · " + esc(Store.gradeName(course.grade)) + " · " + num(courseLessons.length) + " " + esc(t("academy.lessons")) + "</span>" +
+                '<span class="nx-progress"><i style="width:' + coursePct + '%"></i></span>' +
+                '<span class="nx-course-pct">' + num(coursePct) + "% " + esc(getLang() === "ar" ? "مكتمل" : "complete") + "</span>" +
+              "</div>" +
+            "</a>" : emptyState("layers", t("common.empty"), t("common.emptyHint"))) +
+        "</section>" +
+
+        /* ---- exams ---- */
+        '<section class="card"><div class="card-head"><h3 class="card-title">' + esc(t("dash.upcomingExams")) + "</h3>" +
+          '<a class="card-link" href="#/app/planner">' + esc(t("common.viewAll")) + "</a></div>" + examHtml + "</section>" +
+
+        /* ---- achievements ---- */
+        '<section class="card nx-ach">' +
+          '<div class="card-head"><h3 class="card-title">' + esc(t("dash.achievements")) + "</h3>" +
+            '<span class="card-link muted">' + num(earned) + "/" + num(Store.badgeList.length) + "</span></div>" +
+          '<div class="nx-ach-art"><img src="img-badges.jpg" alt=""></div>' +
+          '<div class="grid g-2" style="gap:8px">' + badgeHtml + "</div></section>" +
+
+        /* ---- daily challenge ---- */
+        '<section class="card nx-challenge">' +
+          '<div class="card-head"><h3 class="card-title">' + esc(getLang() === "ar" ? "تحدي اليوم" : "Today\'s challenge") + "</h3></div>" +
+          '<div class="nx-challenge-row">' +
+            '<img src="img-gift.jpg" alt="">' +
+            '<div><b>' + esc(getLang() === "ar" ? "اختبار سريع — 5 أسئلة" : "Quick quiz — 5 questions") + "</b>" +
+              '<p>' + esc(getLang() === "ar" ? "أجب صح للحصول على نقاط XP وشارة جديدة." : "Answer correctly to earn XP and a new badge.") + "</p>" +
+              '<a class="nx-gold-btn sm" href="#/app/quizzes">' + Icon("flame") + esc(t("quiz.quickChallenge")) + "</a></div>" +
+          "</div></section>" +
+
+        /* ---- calendar ---- */
+        '<section class="card nx-cal">' +
+          '<div class="card-head"><h3 class="card-title">' + esc(fmtDate(today, { month: "long", year: "numeric" })) + "</h3></div>" +
+          monthCalendar(s.exams) + "</section>" +
+
+        /* ---- weekly chart ---- */
         '<section class="card span-2"><div class="card-head"><h3 class="card-title">' + esc(t("dash.weeklyProgress")) + "</h3>" +
           '<span class="card-link muted">' + esc(t("dash.weekHours")) + ": " + esc(fmtDuration(s.weekMinutes)) + "</span></div>" +
           barChart(weekItems, { label: t("dash.weeklyProgress"), height: 190 }) +
           '<div class="legend mt-2"><span><i></i>' + esc(t("dash.studyMinutes")) + "</span></div></section>" +
 
-        '<section class="card"><div class="card-head"><h3 class="card-title">' + esc(t("common.level")) + "</h3></div>" +
-          '<div class="row" style="gap:16px">' + ring(lvl.pct) +
-            '<div><div style="font-size:1.5rem;font-weight:900">' + num(lvl.level) + "</div>" +
-            '<div class="muted" style="font-size:.8rem">' + esc(t("level.name" + Math.min(5, lvl.level))) + " · " + num(u.xp) + " " + esc(t("common.xp")) + "</div>" +
-            '<div class="hint">' + num(lvl.need) + " " + esc(t("dash.xpToNext")) + "</div></div></div>" +
-          '<div class="progress mt-4"><i style="width:' + lvl.pct + '%"></i></div></section>' +
-
+        /* ---- tasks ---- */
         '<section class="card"><div class="card-head"><h3 class="card-title">' + esc(t("dash.todayTasks")) + "</h3>" +
           '<a class="card-link" href="#/app/planner">' + esc(t("common.viewAll")) + "</a></div>" + taskHtml + "</section>" +
 
-        '<section class="card"><div class="card-head"><h3 class="card-title">' + esc(t("dash.upcomingExams")) + "</h3></div>" + examHtml + "</section>" +
-
+        /* ---- recommendations ---- */
         '<section class="card"><div class="card-head"><h3 class="card-title">' + esc(t("dash.recommendations")) + "</h3></div>" +
           recHtml + '<p class="hint mt-3">' + esc(t("dash.recommendationsNote")) + "</p></section>" +
 
+        /* ---- recent lessons ---- */
         '<section class="card"><div class="card-head"><h3 class="card-title">' + esc(t("dash.recentLessons")) + "</h3></div>" + lessonHtml + "</section>" +
 
-        '<section class="card"><div class="card-head"><h3 class="card-title">' + esc(t("dash.achievements")) + "</h3></div>" +
-          '<div class="grid g-2" style="gap:8px">' + badgeHtml + "</div></section>" +
-
+        /* ---- quick access ---- */
         '<section class="card"><div class="card-head"><h3 class="card-title">' + esc(t("dash.quickAccess")) + "</h3></div>" +
           '<div class="grid g-2" style="gap:8px">' +
             quickLink("layers", "nav.academy", "#/app/academy") +
@@ -113,6 +192,29 @@
             quickLink("bot", "nav.assistant", "#/app/assistant") +
           "</div></section>" +
       "</div></div>";
+  }
+
+  function initials(name) {
+    const parts = String(name || "").trim().split(/\s+/).slice(0, 2);
+    return parts.map((p) => p.charAt(0)).join("");
+  }
+
+  function monthCalendar(exams) {
+    const now = new Date();
+    const y = now.getFullYear(), m = now.getMonth();
+    const days = new Date(y, m + 1, 0).getDate();
+    const startDow = new Date(y, m, 1).getDay();
+    const todayKey = Store.todayKey();
+    const mark = {};
+    exams.forEach((e) => { if (e.date && e.date.slice(0, 7) === todayKey.slice(0, 7)) mark[+e.date.slice(8, 10)] = true; });
+    const dows = getLang() === "ar" ? ["أحد", "اثن", "ثلا", "أرب", "خمي", "جمع", "سبت"] : ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+    let cells = "";
+    for (let i = 0; i < startDow; i++) cells += '<i class="cd empty"></i>';
+    for (let d = 1; d <= days; d++) {
+      const key = todayKey.slice(0, 8) + String(d).padStart(2, "0");
+      cells += '<i class="cd' + (key === todayKey ? " today" : "") + (mark[d] ? " has" : "") + '">' + num(d) + "</i>";
+    }
+    return '<div class="cd-head">' + dows.map((x) => "<b>" + esc(x) + "</b>").join("") + '</div><div class="cd-grid">' + cells + "</div>";
   }
 
   function quickLink(icon, label, href) {
