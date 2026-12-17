@@ -55,7 +55,8 @@
     edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
     save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
     filter: '<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',
-    heart: '<path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.6l-1-1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>'
+    heart: '<path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.6l-1-1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>',
+    retry: '<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>'
   };
 
   function Icon(name, cls) {
@@ -69,7 +70,7 @@
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
-  function num(n) { return new Intl.NumberFormat(getLang() === "ar" ? "ar-EG" : "en-US").format(n || 0); }
+  function num(n) { return new Intl.NumberFormat("en-US").format(n || 0); }
 
   function fmtDate(key, opts) {
     if (!key) return "";
@@ -178,4 +179,6 @@
 
   window.UI = { Icon, esc, num, fmtDate, fmtDateTime, fmtDuration, toast, modal, confirmDialog, barChart, ring, emptyState, statCard, badge, sampleBadge, field };
   window.Icon = Icon;
+  // Convenience globals so every view file can use the helpers directly.
+  Object.assign(window, { esc, num, fmtDate, fmtDateTime, fmtDuration, toast, modal, confirmDialog, barChart, ring, emptyState, statCard, badge, sampleBadge, field });
 })();
