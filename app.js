@@ -599,6 +599,10 @@
   Views.settings = { title: () => t("nav.settings"), render: (ctx) => App.settingsView(ctx), mount: (root, ctx) => App.mountSettings(root, ctx) };
   Views.assistant = { title: () => t("nav.assistant"), render: (ctx) => App.assistantView(ctx), mount: (root, ctx) => App.mountAssistant(root, ctx) };
 
+  /* Landing page lives in view-landing.js (navy + gold rebuild). */
+  App.landing = function () { return window.Landing ? window.Landing.render() : ""; };
+  App.mountLanding = function () { if (window.Landing) window.Landing.mount(this); };
+
   window.App = App;
   document.addEventListener("DOMContentLoaded", () => App.boot());
 })();
