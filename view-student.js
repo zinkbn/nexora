@@ -128,9 +128,9 @@
             '<a class="card-link" href="#/app/academy">' + esc(t("common.viewAll")) + "</a></div>" +
           (course ?
             '<a class="nx-course-row" href="#/app/course/' + course.id + '">' +
-              '<img src="img-course.jpg" alt="">' +
+              '<img class="nx-course-banner" src="img-course.jpg" alt="">' +
               '<div class="nx-course-body"><b>' + esc(L(course, "ar", "en")) + "</b>" +
-                '<span class="nx-course-meta">' + esc(Store.subjectName(course.subjectId)) + " · " + esc(Store.gradeName(course.grade)) + " · " + num(courseLessons.length) + " " + esc(t("academy.lessons")) + "</span>" +
+                '<span class="nx-course-meta">' + esc(Store.subjectName(course.subjectId)) + " · " + esc(Store.gradeName(course.grade)) + " · " + esc(t("academy.lessonsCount", { n: num(courseLessons.length) })) + "</span>" +
                 '<span class="nx-progress"><i style="width:' + coursePct + '%"></i></span>' +
                 '<span class="nx-course-pct">' + num(coursePct) + "% " + esc(getLang() === "ar" ? "مكتمل" : "complete") + "</span>" +
               "</div>" +
