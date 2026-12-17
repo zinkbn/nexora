@@ -229,6 +229,8 @@
       const saved = Store.where("saved", (s) => s.userId === u.id && s.lessonId === id).length > 0;
       const done = Store.where("completedLessons", (c) => c.userId === u.id && c.lessonId === id).length > 0;
       const notes = Store.where("notes", (n) => n.userId === u.id && n.lessonId === id);
+      const res = Store.where("resources", (r) => r.targetType === "lesson" && r.targetId === id);
+      const canManage = u.role === "teacher" || u.role === "admin";
       const body = (getLang() === "ar" ? l.bodyAr : l.bodyEn) || [];
       const bullets = (getLang() === "ar" ? l.bulletsAr : l.bulletsEn) || [];
 
@@ -252,6 +254,10 @@
             (l.sample ? '<div class="note-box mt-4">' + esc(t("common.sampleHint")) + "</div>" : "") +
           "</div></section>" +
           '<aside class="stack">' +
+            '<section class="card"><div class="card-head"><h3 class="card-title">' + esc(t("resource.title")) + "</h3>" +
+              (canManage ? '<button class="btn btn-ghost btn-sm" id="add-resource" style="margin-inline-start:auto">' + Icon("plus") + esc(t("resource.add")) + "</button>" : "") +
+              "</div>" + UI.resourceList(res, { canManage }) +
+              (canManage ? '<p class="hint mt-2">' + esc(t("resource.studentsSee")) + "</p>" : "") + "</section>" +
             '<section class="card"><div class="card-head"><h3 class="card-title">' + esc(t("library.myNotes")) + "</h3></div>" +
               (notes.length ? notes.map((n) => '<div class="kv"><span style="color:var(--text-2)">' + esc(n.text) + '</span><span class="muted" style="font-weight:400;font-size:.74rem">' + esc(fmtDate(Store.todayKey(n.at))) + "</span></div>").join("") : '<p class="hint">' + esc(t("library.noNotes")) + "</p>") +
               '<form id="note-form" class="mt-3"><textarea class="textarea" id="note-text" placeholder="' + esc(t("library.notePlaceholder")) + '"></textarea>' +
@@ -284,6 +290,11 @@
         } else toast(t("library.done"), "ok");
         App.render();
       });
+      const addRes = root.querySelector("#add-resource");
+      if (addRes) addRes.addEventListener("click", () => UI.resourceModal("lesson", id, () => App.render()));
+      root.querySelectorAll("[data-del-resource]").forEach((b) => b.addEventListener("click", () => {
+        Store.remove("resources", b.getAttribute("data-del-resource")); App.render();
+      }));
       const noteForm = root.querySelector("#note-form");
       if (noteForm) noteForm.addEventListener("submit", (e) => {
         e.preventDefault();
