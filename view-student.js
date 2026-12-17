@@ -1,6 +1,6 @@
 /* NEXORA — student views: dashboard, library, lesson, analytics, future skills. */
 (function () {
-  const { Icon, esc, num, fmtDate, fmtDateTime, fmtDuration, barChart, ring, statCard, badge, emptyState } = UI;
+  const { Icon, esc, uname, num, fmtDate, fmtDateTime, fmtDuration, barChart, ring, statCard, badge, emptyState } = UI;
   const D = window.NEXORA_DATA;
   window.Views = window.Views || {};
 
@@ -62,7 +62,7 @@
       (r.href ? '<a class="btn btn-sm btn-ghost" style="margin-inline-start:auto" href="' + r.href + '">' + esc(t("common.viewAll")) + "</a>" : "") + "</div>").join("");
 
     return '<div class="page">' +
-      '<div class="page-head"><div><h1>' + esc(t("dash.greeting")) + "، " + esc(u.name) + '</h1><p class="sub">' + esc(t("dash.greetingSub")) + "</p></div>" +
+      '<div class="page-head"><div><h1>' + esc(t("dash.greeting")) + (getLang() === "ar" ? "، " : ", ") + esc(uname(u)) + '</h1><p class="sub">' + esc(t("dash.greetingSub")) + "</p></div>" +
         '<div class="head-actions">' +
           '<a class="btn btn-ghost btn-sm" href="#/app/planner">' + Icon("calendar") + esc(t("dash.openPlanner")) + "</a>" +
           '<a class="btn btn-primary btn-sm" href="#/app/quizzes">' + Icon("checkCircle") + esc(t("quiz.quickChallenge")) + "</a>" +
