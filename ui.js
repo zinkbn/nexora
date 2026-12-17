@@ -70,6 +70,10 @@
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
+  function uname(u) {
+    if (!u) return "";
+    return getLang() === "en" ? (u.nameEn || u.name || "") : (u.name || u.nameEn || "");
+  }
   function num(n) { return new Intl.NumberFormat("en-US").format(n || 0); }
 
   function fmtDate(key, opts) {
@@ -177,8 +181,8 @@
       (hint ? '<div class="hint">' + esc(hint) + "</div>" : "") + '<div class="err-msg"></div></div>';
   }
 
-  window.UI = { Icon, esc, num, fmtDate, fmtDateTime, fmtDuration, toast, modal, confirmDialog, barChart, ring, emptyState, statCard, badge, sampleBadge, field };
+  window.UI = { Icon, esc, uname, num, fmtDate, fmtDateTime, fmtDuration, toast, modal, confirmDialog, barChart, ring, emptyState, statCard, badge, sampleBadge, field };
   window.Icon = Icon;
   // Convenience globals so every view file can use the helpers directly.
-  Object.assign(window, { esc, num, fmtDate, fmtDateTime, fmtDuration, toast, modal, confirmDialog, barChart, ring, emptyState, statCard, badge, sampleBadge, field });
+  Object.assign(window, { esc, uname, num, fmtDate, fmtDateTime, fmtDuration, toast, modal, confirmDialog, barChart, ring, emptyState, statCard, badge, sampleBadge, field });
 })();
