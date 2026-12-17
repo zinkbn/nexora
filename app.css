@@ -709,3 +709,7 @@ html[dir="ltr"] .nx-hero-art::after{background:linear-gradient(to right, rgba(5,
   .nx-dash-grid{grid-template-columns:1fr}
   .nx-dash-grid .span-2{grid-column:auto}
 }
+
+/* ===== Future skills: single-unit video lesson ===== */
+.skill-player{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);background:#000}
+.skill-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
