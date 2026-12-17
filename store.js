@@ -179,6 +179,10 @@
       this.db.customLessons = this.db.customLessons || [];
       this.db.customQuizzes = this.db.customQuizzes || [];
       this.db.assistantChat = this.db.assistantChat || [];
+      this.db.courseProgress = this.db.courseProgress || [];
+      this.db.subjects = this.db.subjects || D.SUBJECTS.map((x) => Object.assign({}, x));
+      this.db.grades = this.db.grades || D.GRADES.map((x) => Object.assign({}, x));
+      this.save();
       return this.db;
     },
     save() { lsSet(DB_KEY, JSON.stringify(this.db)); },
@@ -237,13 +241,36 @@
     where(name, fn) { return this.all(name).filter(fn); },
 
     /* --- content --- */
-    subject(id) { return D.SUBJECTS.find((s) => s.id === id) || { id: id || "other", ar: "أخرى", en: "Other", color: "#7b93ad" }; },
+    subjects() { return this.db.subjects || D.SUBJECTS; },
+    subject(id) {
+      const list = this.subjects();
+      return list.find((s) => s.id === id) || { id: id || "other", ar: "أخرى", en: "Other", icon: "book", color: "#7b93ad" };
+    },
     subjectName(id) { const s = this.subject(id); return getLang() === "ar" ? s.ar : s.en; },
-    gradeName(grade) { const g = D.GRADES.find((x) => x.grade === grade); return g ? (getLang() === "ar" ? g.ar : g.en) : ""; },
-    allLessons() { return D.LESSONS.concat(this.db.customLessons || []); },
+    grades() { return this.db.grades || D.GRADES; },
+    gradeName(grade) { const g = this.grades().find((x) => Number(x.grade) === Number(grade)); return g ? (getLang() === "ar" ? g.ar : g.en) : ""; },
+    allLessons() {
+      const custom = this.db.customLessons || [];
+      const ids = custom.map((c) => c.id);
+      return D.LESSONS.filter((l) => !ids.includes(l.id)).concat(custom);
+    },
     lesson(id) { return this.allLessons().find((l) => l.id === id) || null; },
-    allQuizzes() { return D.QUIZZES.concat(this.db.customQuizzes || []); },
+    allQuizzes() {
+      const custom = this.db.customQuizzes || [];
+      const ids = custom.map((c) => c.id);
+      return D.QUIZZES.filter((q) => !ids.includes(q.id)).concat(custom);
+    },
     quiz(id) { return this.allQuizzes().find((q) => q.id === id) || null; },
+
+    /* --- academy --- */
+    courses() { return D.COURSES || []; },
+    course(id) { return this.courses().find((c) => c.id === id) || null; },
+    courseLessons(course) { const out = []; (course.modules || []).forEach((m) => (m.lessons || []).forEach((l) => out.push(l))); return out; },
+    courseProgress(userId, courseId) {
+      let row = this.where("courseProgress", (c) => c.userId === userId && c.courseId === courseId)[0];
+      if (!row) row = this.add("courseProgress", { userId, courseId, doneLessonIds: [], startedAt: new Date().toISOString() });
+      return row;
+    },
 
     /* --- notifications / activity --- */
     notify(userId, titleAr, titleEn, bodyAr, bodyEn) {
