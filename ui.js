@@ -181,8 +181,72 @@
       (hint ? '<div class="hint">' + esc(hint) + "</div>" : "") + '<div class="err-msg"></div></div>';
   }
 
-  window.UI = { Icon, esc, uname, num, fmtDate, fmtDateTime, fmtDuration, toast, modal, confirmDialog, barChart, ring, emptyState, statCard, badge, sampleBadge, field };
+
+  /* ---- shared: teacher resource links ---- */
+  const RES_KIND_ICON = { video: "video", file: "save", drive: "layers", link: "link" };
+
+  function resourceList(resources, opts) {
+    opts = opts || {};
+    if (!resources.length) {
+      return '<p class="hint">' + esc(t("resource.empty")) + "</p>";
+    }
+    return '<div class="stack" style="gap:8px">' + resources.map((r) =>
+      '<div class="row between" style="padding:9px 0;border-bottom:1px solid var(--line)">' +
+        '<div class="row tight" style="min-width:0">' + Icon(RES_KIND_ICON[r.kind] || "link") +
+          '<div style="min-width:0"><b style="font-size:.88rem;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(r.title) + "</b>" +
+          '<div class="muted" style="font-size:.72rem">' + esc(t("resource.kind_" + (r.kind || "link"))) + " · " + esc(r.url) + "</div></div></div>" +
+        '<div class="row tight">' +
+          '<a class="btn btn-soft btn-sm" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + Icon("arrowRight") + esc(t("resource.open")) + "</a>" +
+          (opts.canManage ? '<button class="btn btn-ghost btn-sm" data-del-resource="' + r.id + '">' + Icon("trash") + "</button>" : "") +
+        "</div></div>").join("") + "</div>";
+  }
+
+  function normalizeUrl(raw) {
+    let u = String(raw || "").trim();
+    if (!u) return "";
+    if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+    return /^https?:\/\/[^\s]+\.[^\s]+/i.test(u) ? u : "";
+  }
+
+  function resourceModal(targetType, targetId, onSaved) {
+    const m = modal('<h3>' + esc(t("resource.add")) + "</h3><p class=\"muted\" style=\"font-size:.86rem\">" + esc(t("resource.addSub")) + "</p>" +
+      field(t("common.title"), '<input class="input" name="rtitle" placeholder="' + esc(t("common.title")) + '">', "", "rtitle") +
+      field(t("resource.url"), '<input class="input" name="rurl" inputmode="url" placeholder="https://…">', t("resource.urlHint"), "rurl") +
+      field(t("resource.kind"), '<select class="select" name="rkind">' + ["video", "file", "drive", "link"].map((k) =>
+        '<option value="' + k + '">' + esc(t("resource.kind_" + k)) + "</option>").join("") + "</select>") +
+      '<div class="banner" style="margin-top:4px">' + Icon("alert") + "<div>" + esc(t("resource.storageNotice")) + "</div></div>" +
+      '<div class="row between mt-4"><button class="btn btn-ghost" data-close>' + esc(t("common.cancel")) + "</button>" +
+      '<button class="btn btn-primary" id="res-save">' + esc(t("common.save")) + "</button></div>");
+    m.root.querySelector("#res-save").addEventListener("click", () => {
+      const titleEl = m.root.querySelector('[name="rtitle"]');
+      const urlEl = m.root.querySelector('[name="rurl"]');
+      const kindEl = m.root.querySelector('[name="rkind"]');
+      const url = normalizeUrl(urlEl.value);
+      m.root.querySelectorAll(".field").forEach((f) => f.classList.remove("invalid"));
+      if (!titleEl.value.trim()) {
+        titleEl.closest(".field").classList.add("invalid");
+        titleEl.closest(".field").querySelector(".err-msg").textContent = t("common.requiredField");
+        return;
+      }
+      if (!url) {
+        urlEl.closest(".field").classList.add("invalid");
+        urlEl.closest(".field").querySelector(".err-msg").textContent = t("resource.invalidUrl");
+        return;
+      }
+      Store.add("resources", {
+        targetType, targetId, title: titleEl.value.trim(), url,
+        kind: kindEl.value, ownerId: App.user ? App.user.id : null, createdAt: new Date().toISOString()
+      });
+      if (App.user) Store.logActivity(App.user.id, "resource", { targetType, targetId });
+      m.close();
+      toast(t("resource.added"), "ok");
+      if (onSaved) onSaved();
+    });
+  }
+
+
+  window.UI = { Icon, esc, uname, num, fmtDate, fmtDateTime, fmtDuration, toast, modal, confirmDialog, barChart, ring, emptyState, statCard, badge, sampleBadge, field, resourceList, resourceModal, normalizeUrl };
   window.Icon = Icon;
   // Convenience globals so every view file can use the helpers directly.
-  Object.assign(window, { esc, uname, num, fmtDate, fmtDateTime, fmtDuration, toast, modal, confirmDialog, barChart, ring, emptyState, statCard, badge, sampleBadge, field });
+  Object.assign(window, { esc, uname, num, resourceList, resourceModal, normalizeUrl, fmtDate, fmtDateTime, fmtDuration, toast, modal, confirmDialog, barChart, ring, emptyState, statCard, badge, sampleBadge, field });
 })();
