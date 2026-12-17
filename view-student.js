@@ -72,7 +72,7 @@
       '<div class="grid g-4 mb-4">' +
         statCard("clock", t("dash.studyMinutes"), num(s.weekMinutes), t("dash.weekHours")) +
         statCard("book", t("dash.lessonsDone"), num(s.lessonsDone), t("dash.completedOf", { done: num(s.lessonsDone), total: num(Store.allLessons().filter((l) => l.grade === u.grade).length) })) +
-        statCard("chart", t("dash.quizAvg"), num(s.avgPct) + "%", t("quiz.correctOf", { c: num(s.attempts), n: num(s.attempts) })) +
+        statCard("chart", t("dash.quizAvg"), num(s.avgPct) + "%", num(s.attempts) + " " + t("analytics.attempts")) +
         statCard("flame", t("dash.streak"), num(s.streak), t("common.days")) +
       "</div>" +
 
