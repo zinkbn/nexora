@@ -145,7 +145,7 @@
         '<section class="card nx-ach">' +
           '<div class="card-head"><h3 class="card-title">' + esc(t("dash.achievements")) + "</h3>" +
             '<span class="card-link muted">' + num(earned) + "/" + num(Store.badgeList.length) + "</span></div>" +
-          '<div class="nx-ach-art"><img src="img-badges.jpg" alt=""></div>' +
+          '<div class="nx-ach-art"><img src="img-badges-row.jpg" alt=""></div>' +
           '<div class="grid g-2" style="gap:8px">' + badgeHtml + "</div></section>" +
 
         /* ---- daily challenge ---- */
