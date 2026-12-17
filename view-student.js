@@ -104,6 +104,7 @@
 
         '<section class="card"><div class="card-head"><h3 class="card-title">' + esc(t("dash.quickAccess")) + "</h3></div>" +
           '<div class="grid g-2" style="gap:8px">' +
+            quickLink("layers", "nav.academy", "#/app/academy") +
             quickLink("book", "nav.library", "#/app/library") +
             quickLink("checkCircle", "nav.quizzes", "#/app/quizzes") +
             quickLink("calendar", "nav.planner", "#/app/planner") +
