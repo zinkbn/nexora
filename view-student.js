@@ -1,5 +1,15 @@
 /* NEXORA — student views: dashboard, library, lesson, analytics, future skills. */
 (function () {
+  /* Library lesson video: accept a YouTube link/id (embed + watch link) or a direct file URL. */
+  function libVideo(url) {
+    const raw = String(url || "").trim();
+    if (!raw) return null;
+    const yt = raw.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+    if (yt) return { kind: "youtube", id: yt[1], embed: "https://www.youtube.com/embed/" + yt[1], watch: "https://www.youtube.com/watch?v=" + yt[1] };
+    if (/^[A-Za-z0-9_-]{11}$/.test(raw)) return { kind: "youtube", id: raw, embed: "https://www.youtube.com/embed/" + raw, watch: "https://www.youtube.com/watch?v=" + raw };
+    return { kind: "file", src: raw };
+  }
+
   const { Icon, esc, uname, num, fmtDate, fmtDateTime, fmtDuration, barChart, ring, statCard, badge, emptyState } = UI;
   const D = window.NEXORA_DATA;
   window.Views = window.Views || {};
@@ -335,6 +345,13 @@
       const canManage = u.role === "teacher" || u.role === "admin";
       const body = (getLang() === "ar" ? l.bodyAr : l.bodyEn) || [];
       const bullets = (getLang() === "ar" ? l.bulletsAr : l.bulletsEn) || [];
+      const vid = l.videoUrl ? libVideo(l.videoUrl) : null;
+      const player = vid
+        ? (vid.kind === "youtube"
+          ? '<div class="skill-player" style="margin-bottom:14px"><iframe src="' + esc(vid.embed) + '?rel=0" title="' + esc(L(l, "ar", "en")) +
+            '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>'
+          : '<div style="margin-bottom:14px;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line)"><video controls playsinline style="width:100%;display:block" src="' + esc(vid.src) + '"></video></div>')
+        : "";
 
       return '<div class="page"><div class="page-head"><div>' +
         '<a class="muted" href="#/app/library" style="font-size:.82rem">← ' + esc(t("library.allLessons")) + "</a>" +
@@ -345,12 +362,13 @@
         '<span class="badge ghost">' + esc(t("common.unit") + " " + (l.unit || 1)) + "</span>" +
         (l.sample ? UI.sampleBadge() : "") + "</div></div>" +
         '<div class="head-actions">' +
+          (vid && vid.kind === "youtube" ? '<a class="btn btn-ghost btn-sm" href="' + esc(vid.watch) + '" target="_blank" rel="noopener">' + Icon("video") + esc(t("skills.openYouTube")) + "</a>" : "") +
           '<button class="btn btn-ghost btn-sm" id="btn-save">' + Icon("heart") + esc(t(saved ? "library.unsave" : "library.save")) + "</button>" +
           '<button class="btn ' + (done ? "btn-soft" : "btn-primary") + ' btn-sm" id="btn-done">' + Icon("check") + esc(t(done ? "library.done" : "library.markDone")) + "</button>" +
         "</div></div>" +
 
         '<div class="grid g-3">' +
-          '<section class="card span-2"><div class="lesson-body">' +
+          '<section class="card span-2"><div class="lesson-body">' + player +
             body.map((p) => "<p>" + esc(p) + "</p>").join("") +
             (bullets.length ? "<h4>" + esc(getLang() === "ar" ? "نقاط أساسية" : "Key points") + "</h4><ul>" + bullets.map((b) => "<li>" + esc(b) + "</li>").join("") + "</ul>" : "") +
             (l.sample ? '<div class="note-box mt-4">' + esc(t("common.sampleHint")) + "</div>" : "") +
