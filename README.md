@@ -12,12 +12,13 @@ A free, bilingual (Arabic-first / English) educational platform for students, te
 - **Student dashboard** — focus minutes, lessons completed, quiz average, day streak, today's tasks, upcoming exams, recent lessons, weekly chart, level/XP, badges and rule-based recommendations. Every number is computed from that user's saved rows.
 - **Quiz engine** — timed tests, instant grading, an explanation per answer, saved attempts, XP and badges. Results feed the analytics immediately.
 - **Smart study planner** — weekly timetable, tasks with priorities, exam calendar with countdowns, a real 25/5 focus timer that saves completed sessions, and study goals.
-- **Library and academy** — lessons by stage/grade/subject/term/unit, search and filters, saved lessons, personal notes, completion tracking.
+- **Academy** — full courses built from modules, each module holding text and video lessons, with per-lesson completion and course progress. Video lessons render a real player when a video URL is set; until one is, the lesson shows a labelled placeholder instead of a fake video.
+- **Library** — lessons by stage/grade/subject/term/unit, search and filters, saved lessons, personal notes, completion tracking.
 - **Progress analytics** — learning hours, per-subject performance, strong and weak areas, recent attempts, all from real saved data.
 - **Future skills** — eight learning paths (AI, Python, web, design, digital creativity, critical thinking, research, content creation) with saved progress.
 - **Teacher** — classes with join codes, assignments, submission grading and feedback, student progress inside the teacher's own classes.
 - **Parent** — links a child with the student's link code, then sees a progress summary only; a parent cannot edit the student's data.
-- **Administration** — users and roles, content, quizzes, platform stats and an activity log.
+- **Administration** — users and roles, content, subjects and grades management (add a subject or a grade and it appears everywhere in the platform), a full quiz builder (questions, options, the correct answer, explanations, time limit), platform stats and an activity log. Editing a sample quiz creates your own copy.
 
 ## Demo accounts
 
@@ -50,5 +51,7 @@ app.js            router, shell, landing, auth, settings, assistant
 view-student.js   dashboard, library, lesson, analytics, future skills
 view-quiz.js      quiz list, timed runner, grading, results
 view-planner.js   timetable, tasks, exams, focus timer, goals
+view-academy.js   courses, modules, text and video lessons
 view-roles.js     teacher, parent and admin views
+view-admin.js     subjects and grades management, quiz builder
 ```
