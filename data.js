@@ -408,7 +408,7 @@
                        "Solving an equation means finding the value of the variable that makes the sentence true. In x + 3 = 7, x = 4 makes it true."]
             },
             {
-              id: "co-algebra-1-2", type: "video", mins: 8, videoUrl: "",
+              id: "co-algebra-1-2", type: "video", mins: 6, videoUrl: "https://www.youtube.com/watch?v=KKvifHpJAo8",
               ar: "فيديو: خطوات عزل المتغير", en: "Video: isolating the variable",
               bodyAr: ["الفيديو يشرح الخطوات الأربع لعزل المتغير: التبسيط، ثم نقل الحدود، ثم القسمة على المعامل، ثم التحقق بالتعويض."],
               bodyEn: ["The video walks through the four steps of isolating a variable: simplify, move terms, divide by the coefficient, then check by substitution."]
@@ -427,7 +427,7 @@
                        "Example: 2(x + 3) = 14 → 2x + 6 = 14 → 2x = 8 → x = 4."]
             },
             {
-              id: "co-algebra-2-2", type: "video", mins: 9, videoUrl: "",
+              id: "co-algebra-2-2", type: "video", mins: 18, videoUrl: "https://www.youtube.com/watch?v=sHZGblsIizo",
               ar: "فيديو: حل مسائل كلامية", en: "Video: solving word problems",
               bodyAr: ["تحويل المسألة الكلامية إلى معادلة: حدد المجهول، اكتب العلاقة، حل، ثم تحقق من منطقية الناتج."],
               bodyEn: ["Turning a word problem into an equation: name the unknown, write the relationship, solve, then check that the answer makes sense."]
@@ -454,7 +454,7 @@
                        "The nucleus carries the genetic material, and mitochondria release energy."]
             },
             {
-              id: "co-science-1-2", type: "video", mins: 7, videoUrl: "",
+              id: "co-science-1-2", type: "video", mins: 7, videoUrl: "https://www.youtube.com/watch?v=QBRBsCzoqpA",
               ar: "فيديو: رحلة داخل الخلية", en: "Video: a tour inside the cell",
               bodyAr: ["جولة مرئية في مكونات الخلية ووظيفة كل جزء."],
               bodyEn: ["A visual tour of the cell's parts and what each one does."]
@@ -494,7 +494,7 @@
                        "With he/she/it we add s to the verb."]
             },
             {
-              id: "co-english-1-2", type: "video", mins: 6, videoUrl: "",
+              id: "co-english-1-2", type: "video", mins: 8, videoUrl: "https://www.youtube.com/watch?v=L3KtpO2XUtU",
               ar: "فيديو: البسيط أم المستمر؟", en: "Video: simple or continuous?",
               bodyAr: ["متى نستخدم كل زمن، وأهم الكلمات الدالة عليه."],
               bodyEn: ["When to use each tense, and the time markers that signal them."]
