@@ -92,6 +92,8 @@
       const prev = idx > 0 ? all[idx - 1] : null;
       const next = idx < all.length - 1 ? all[idx + 1] : null;
       const body = (getLang() === "ar" ? lesson.bodyAr : lesson.bodyEn) || [];
+      const res = Store.where("resources", (r) => r.targetType === "lesson" && r.targetId === lesson.id);
+      const canManage = u.role === "teacher" || u.role === "admin";
 
       const player = lesson.type === "video"
         ? (lesson.videoUrl
@@ -114,6 +116,9 @@
           '<section class="card"><div class="card-head"><h3 class="card-title">' + esc(t("academy.transcript")) + "</h3></div>" +
           '<div class="lesson-body">' + body.map((p) => "<p>" + esc(p) + "</p>").join("") + "</div>" +
           (course.sample ? '<div class="note-box mt-4">' + esc(t("common.sampleHint")) + "</div>" : "") + "</section>" +
+          '<section class="card"><div class="card-head"><h3 class="card-title">' + esc(t("resource.title")) + "</h3>" +
+            (canManage ? '<button class="btn btn-ghost btn-sm" id="add-resource" style="margin-inline-start:auto">' + Icon("plus") + esc(t("resource.add")) + "</button>" : "") +
+            "</div>" + UI.resourceList(res, { canManage }) + "</section>" +
         "</div>" +
         '<aside class="card"><div class="card-head"><h3 class="card-title">' + esc(t("common.lessons")) + "</h3></div>" +
           all.map((l, i) => {
@@ -127,6 +132,12 @@
         "</aside></div></div>";
     },
     mount: (root, ctx) => {
+      const lessonId = ctx.params[1];
+      const addRes = root.querySelector("#add-resource");
+      if (addRes) addRes.addEventListener("click", () => UI.resourceModal("lesson", lessonId, () => App.render()));
+      root.querySelectorAll("[data-del-resource]").forEach((b) => b.addEventListener("click", () => {
+        Store.remove("resources", b.getAttribute("data-del-resource")); App.render();
+      }));
       const btn = root.querySelector("#mark-done");
       if (!btn) return;
       btn.addEventListener("click", () => {
