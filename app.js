@@ -135,6 +135,7 @@
           ] },
           { section: "nav.tools", items: [
             { key: "activity", label: "nav.activity", icon: "clock" },
+            { key: "reports2", label: "nav.reports", icon: "chart" },
             { key: "analytics", label: "nav.analytics", icon: "chart" },
             { key: "academy", label: "nav.academy", icon: "sparkles" }
           ] }
