@@ -43,7 +43,7 @@
   /* ---- Sample lessons (illustrative only) ---- */
   const LESSONS = [
     {
-      id: "l-math-s2-linear", grade: 10, subjectId: "math", term: 1, unit: 1, mins: 12, sample: true,
+      id: "l-math-s2-linear", grade: 10, subjectId: "math", term: 1, unit: 1, mins: 10, videoUrl: "https://www.youtube.com/watch?v=HL7X6QreRhk", sample: true,
       ar: "حل المعادلات الخطية في متغير واحد",
       en: "Solving linear equations in one variable",
       bodyAr: [
@@ -68,7 +68,7 @@
       ]
     },
     {
-      id: "l-sci-p3-photo", grade: 9, subjectId: "science", term: 1, unit: 2, mins: 10, sample: true,
+      id: "l-sci-p3-photo", grade: 9, subjectId: "science", term: 1, unit: 2, mins: 45, videoUrl: "https://www.youtube.com/watch?v=Z59aTNj8fU0", sample: true,
       ar: "البناء الضوئي في النبات",
       en: "Photosynthesis in plants",
       bodyAr: [
@@ -93,7 +93,7 @@
       ]
     },
     {
-      id: "l-ar-p1-grammar", grade: 7, subjectId: "arabic", term: 1, unit: 1, mins: 8, sample: true,
+      id: "l-ar-p1-grammar", grade: 7, subjectId: "arabic", term: 1, unit: 1, mins: 16, videoUrl: "https://www.youtube.com/watch?v=RiUQ7-s-tm8", sample: true,
       ar: "الجملة الاسمية والفعلية",
       en: "Nominal and verbal sentences",
       bodyAr: [
@@ -118,7 +118,7 @@
       ]
     },
     {
-      id: "l-eng-s2-tenses", grade: 10, subjectId: "english", term: 1, unit: 1, mins: 9, sample: true,
+      id: "l-eng-s2-tenses", grade: 10, subjectId: "english", term: 1, unit: 1, mins: 12, videoUrl: "https://www.youtube.com/watch?v=U3a8730teMk", sample: true,
       ar: "الأزمنة: المضارع البسيط والمضارع المستمر",
       en: "Present simple vs present continuous",
       bodyAr: [
@@ -135,7 +135,7 @@
       bulletsEn: ["Add s to the verb with he/she/it in present simple.", "Present continuous = am/is/are + verb-ing.", "State verbs like know are rarely used in continuous."]
     },
     {
-      id: "l-chem-s3-bond", grade: 12, subjectId: "chemistry", term: 1, unit: 3, mins: 14, sample: true,
+      id: "l-chem-s3-bond", grade: 12, subjectId: "chemistry", term: 1, unit: 3, mins: 7, videoUrl: "https://www.youtube.com/watch?v=TqgqQmbQvuU", sample: true,
       ar: "الروابط الكيميائية: الأيونية والتساهمية",
       en: "Chemical bonds: ionic and covalent",
       bodyAr: [
@@ -152,7 +152,7 @@
       bulletsEn: ["Metals lose electrons (cations).", "Non-metals gain electrons (anions).", "Covalent bonds can be polar or non-polar."]
     },
     {
-      id: "l-soc-p2-geo", grade: 8, subjectId: "social", term: 1, unit: 1, mins: 11, sample: true,
+      id: "l-soc-p2-geo", grade: 8, subjectId: "social", term: 1, unit: 1, mins: 12, videoUrl: "https://www.youtube.com/watch?v=cbI71PFmOSE", sample: true,
       ar: "موقع مصر الجغرافي وأثره",
       en: "Egypt's geographic position and its impact",
       bodyAr: [
@@ -169,7 +169,7 @@
       bulletsEn: ["Astronomically between 22° and 31° north.", "Mild winters, hot dry summers.", "The position made Egypt a hub of world trade."]
     },
     {
-      id: "l-ict-p1-computer", grade: 7, subjectId: "ict", term: 1, unit: 1, mins: 7, sample: true,
+      id: "l-ict-p1-computer", grade: 7, subjectId: "ict", term: 1, unit: 1, mins: 11, videoUrl: "https://www.youtube.com/watch?v=kiRd-o5cpeg", sample: true,
       ar: "مكونات الحاسب الأساسية",
       en: "Basic computer components",
       bodyAr: [
@@ -186,7 +186,7 @@
       bulletsEn: ["RAM is volatile.", "The CPU executes instructions.", "The operating system manages hardware and programs."]
     },
     {
-      id: "l-phys-s3-newton", grade: 12, subjectId: "physics", term: 1, unit: 2, mins: 13, sample: true,
+      id: "l-phys-s3-newton", grade: 12, subjectId: "physics", term: 1, unit: 2, mins: 11, videoUrl: "https://www.youtube.com/watch?v=0YRzkblUbTM", sample: true,
       ar: "قوانين نيوتن للحركة",
       en: "Newton's laws of motion",
       bodyAr: [
@@ -203,7 +203,7 @@
       bulletsEn: ["Force is a vector.", "The unit is the newton.", "Mass is constant; weight changes with gravity."]
     },
     {
-      id: "l-bio-p3-cell", grade: 9, subjectId: "biology", term: 1, unit: 1, mins: 10, sample: true,
+      id: "l-bio-p3-cell", grade: 9, subjectId: "biology", term: 1, unit: 1, mins: 38, videoUrl: "https://www.youtube.com/watch?v=VeHeUAbl5Xk", sample: true,
       ar: "الخلية: وحدة بناء الكائن الحي",
       en: "The cell: unit of life",
       bodyAr: [
@@ -220,7 +220,7 @@
       bulletsEn: ["Mitochondria are the power house.", "The plasma membrane controls what enters and leaves.", "Ribosomes build proteins."]
     },
     {
-      id: "l-math-p2-fractions", grade: 8, subjectId: "math", term: 1, unit: 2, mins: 8, sample: true,
+      id: "l-math-p2-fractions", grade: 8, subjectId: "math", term: 1, unit: 2, mins: 9, videoUrl: "https://www.youtube.com/watch?v=WGEvh0HWCmE", sample: true,
       ar: "جمع وطرح الكسور",
       en: "Adding and subtracting fractions",
       bodyAr: [
@@ -237,7 +237,7 @@
       bulletsEn: ["Never add the denominators.", "Unify denominators first.", "Always simplify the answer."]
     },
     {
-      id: "l-ar-s2-rhetoric", grade: 10, subjectId: "arabic", term: 1, unit: 2, mins: 9, sample: true,
+      id: "l-ar-s2-rhetoric", grade: 10, subjectId: "arabic", term: 1, unit: 2, mins: 8, videoUrl: "https://www.youtube.com/watch?v=ZoMNu44sr5Q", sample: true,
       ar: "التشبيه والاستعارة",
       en: "Simile and metaphor",
       bodyAr: [
@@ -254,7 +254,7 @@
       bulletsEn: ["A simile has four parts.", "Metaphor can be explicit or implied.", "Metaphor usually lands harder than a plain simile."]
     },
     {
-      id: "l-phil-s3-logic", grade: 12, subjectId: "philosophy", term: 1, unit: 1, mins: 11, sample: true,
+      id: "l-phil-s3-logic", grade: 12, subjectId: "philosophy", term: 1, unit: 1, mins: 31, videoUrl: "https://www.youtube.com/watch?v=aBTEdSNnIko", sample: true,
       ar: "مبادئ المنطق: القياس",
       en: "Logic basics: the syllogism",
       bodyAr: [
