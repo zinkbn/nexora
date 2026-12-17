@@ -502,6 +502,10 @@ html[dir="rtl"] .note-box{border-radius:var(--r-sm) 0 0 var(--r-sm)}
   .card{padding:16px;border-radius:var(--r-md)}
   .week{grid-template-columns:1fr}
   .hero h1{font-size:2rem}
+  .task{flex-wrap:wrap}
+  .task>.input{width:100% !important}
+  table.table{min-width:0}
+  .table th,.table td{padding:9px 10px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms !important;transition-duration:.001ms !important}
