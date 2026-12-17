@@ -190,7 +190,7 @@
             "</div>" +
             '<button class="user-chip" data-action="toggle-user">' +
               '<span class="avatar">' + esc((u.name || "N").slice(0, 1)) + "</span>" +
-              '<span style="text-align:start"><span class="nm">' + esc(u.name) + '</span><br><span class="rl">' + esc(t("role." + u.role)) + "</span></span>" +
+              '<span class="chip-text" style="text-align:start"><span class="nm">' + esc(u.name) + '</span><br><span class="rl">' + esc(t("role." + u.role)) + "</span></span>" +
             "</button>" +
           "</header>" +
           '<main id="main">' + inner + "</main>" +
