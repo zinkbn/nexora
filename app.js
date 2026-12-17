@@ -86,7 +86,7 @@
       const ctx = { user: this.user, params: parts.slice(2), key, app: this };
       let out;
       try { out = view.render(ctx); } catch (e) { console.error(e); out = { html: '<div class="page"><div class="banner">' + Icon("alert") + "<div>" + esc(t("common.error")) + "</div></div></div>" }; }
-      const content = typeof out === "string" ? { html: out } : out;
+      const content = typeof out === "string" ? { html: out, mount: view.mount } : out;
       root.innerHTML = this.shell(content.html, key, (view.title ? view.title(ctx) : t("nav.dashboard")));
       if (content.mount) { try { content.mount(root, ctx); } catch (e) { console.error(e); } }
       this.mountChrome(root);
