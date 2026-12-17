@@ -1,5 +1,15 @@
 /* NEXORA — academy: courses, modules, text and video lessons with progress. */
 (function () {
+  /* Video links: accept a YouTube link/id (canonical embed + watch link) or a direct file URL. */
+  function videoInfo(url) {
+    const raw = String(url || "").trim();
+    if (!raw) return null;
+    const yt = raw.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+    if (yt) return { kind: "youtube", id: yt[1], embed: "https://www.youtube.com/embed/" + yt[1], watch: "https://www.youtube.com/watch?v=" + yt[1] };
+    if (/^[A-Za-z0-9_-]{11}$/.test(raw)) return { kind: "youtube", id: raw, embed: "https://www.youtube.com/embed/" + raw, watch: "https://www.youtube.com/watch?v=" + raw };
+    return { kind: "file", src: raw };
+  }
+
   const { Icon, esc, num, emptyState, statCard } = UI;
   window.Views = window.Views || {};
 
@@ -95,9 +105,13 @@
       const res = Store.where("resources", (r) => r.targetType === "lesson" && r.targetId === lesson.id);
       const canManage = u.role === "teacher" || u.role === "admin";
 
+      const vid = lesson.type === "video" ? videoInfo(lesson.videoUrl) : null;
       const player = lesson.type === "video"
-        ? (lesson.videoUrl
-          ? '<div style="border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line)"><video controls playsinline style="width:100%;display:block" src="' + esc(lesson.videoUrl) + '"></video></div>'
+        ? (vid
+          ? (vid.kind === "youtube"
+            ? '<div class="skill-player"><iframe src="' + esc(vid.embed) + '?rel=0" title="' + esc(L(lesson, "ar", "en")) +
+              '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>'
+            : '<div style="border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line)"><video controls playsinline style="width:100%;display:block" src="' + esc(vid.src) + '"></video></div>')
           : '<div class="card" style="border-style:dashed;background:transparent"><div class="empty">' + Icon("video") +
             "<strong>" + esc(t("academy.video")) + "</strong><span class=\"muted\" style=\"max-width:52ch\">" + esc(t("academy.videoPending")) + "</span>" +
             '<span class="badge warn mt-2">' + esc(t("common.needsService")) + "</span></div></div>")
@@ -110,7 +124,9 @@
           '<span class="badge ghost">' + esc(t(lesson.type === "video" ? "academy.video" : "academy.text")) + "</span>" +
           '<span class="badge ghost">' + esc(t("library.duration", { n: num(lesson.mins || 8) })) + "</span>" +
           (done ? '<span class="badge ok">' + Icon("check") + esc(t("academy.done")) + "</span>" : "") + "</div></div>" +
-          '<div class="head-actions"><button class="btn ' + (done ? "btn-soft" : "btn-primary") + ' btn-sm" id="mark-done">' +
+          '<div class="head-actions">' + (vid && vid.kind === "youtube"
+            ? '<a class="btn btn-ghost btn-sm" href="' + esc(vid.watch) + '" target="_blank" rel="noopener">' + Icon("video") + esc(t("skills.openYouTube")) + "</a>"
+            : "") + '<button class="btn ' + (done ? "btn-soft" : "btn-primary") + ' btn-sm" id="mark-done">' +
           Icon("check") + esc(done ? t("academy.done") : t("academy.markDone")) + "</button></div></div>" +
         '<div class="grid g-3"><div class="span-2 stack">' + player +
           '<section class="card"><div class="card-head"><h3 class="card-title">' + esc(t("academy.transcript")) + "</h3></div>" +
