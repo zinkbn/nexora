@@ -676,8 +676,8 @@ html[dir="ltr"] .nx-hero-art::after{background:linear-gradient(to right, rgba(5,
 
 .nx-dash-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
 .nx-dash-grid .span-2{grid-column:span 2}
-.nx-course-row{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;text-decoration:none;color:inherit}
-.nx-course-row img{width:120px;height:auto;border-radius:10px;border:1px solid rgba(233,180,76,.25);display:block}
+.nx-course-row{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit}
+.nx-course-banner{width:100%;height:auto;border-radius:10px;border:1px solid rgba(233,180,76,.25);display:block;object-fit:cover}
 .nx-course-body{display:flex;flex-direction:column;gap:5px;min-width:0}
 .nx-course-body b{font-size:.92rem}
 .nx-course-meta{font-size:.72rem;color:#a9bcd4}
