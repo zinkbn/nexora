@@ -142,9 +142,8 @@
       { id: uid("nt"), userId: "u_parent", titleAr: "مريم أكملت اختبار العلوم بنسبة 80%", titleEn: "Mariam scored 80% on the science quiz", bodyAr: "", bodyEn: "", read: false, at: iso(86400000 * 1) }
     ];
 
-    const skillProgress = [
-      { id: uid("sp"), userId: "u_student", pathId: "sk-ai", doneModules: [1, 2], startedAt: iso(86400000 * 5) }
-    ];
+    /* Future skills are one video unit each now, so the demo student starts with none marked done. */
+    const skillProgress = [];
 
     const activity = [
       { id: uid("ac"), userId: "u_student", type: "quiz", at: iso(86400000 * 1), meta: { quizId: "q-eng-tenses", pct: 100 } },
@@ -186,6 +185,11 @@
       if (this.db.gradesVersion !== 2) {
         this.db.grades = D.GRADES.map((x) => Object.assign({}, x));
         this.db.gradesVersion = 2;
+      }
+      if (this.db.skillsVersion !== 1) {
+        /* Skills were collapsed from 6+ modules to a single video unit: drop the old multi-module progress. */
+        this.db.skillProgress = (this.db.skillProgress || []).filter((r) => (r.doneModules || []).length <= 1);
+        this.db.skillsVersion = 1;
       }
       this.save();
       return this.db;
