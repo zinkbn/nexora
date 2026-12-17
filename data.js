@@ -372,8 +372,126 @@
       descAr: "الكتابة للجمهور، السرد، والنشر بمسؤولية.", descEn: "Writing for an audience, storytelling and publishing responsibly." }
   ];
 
+
+  /* ---- Academy courses (sample structure, clearly labelled) ---- */
+  const COURSES = [
+    {
+      id: "co-algebra", grade: 10, subjectId: "math", sample: true, level: "beginner", hours: 3,
+      ar: "أساسيات الجبر", en: "Algebra foundations",
+      descAr: "مسار متدرج من المعادلات البسيطة إلى المعادلات متعددة الخطوات، بدروس نصية وفيديو.",
+      descEn: "A step-by-step path from simple equations to multi-step equations, with text and video lessons.",
+      modules: [
+        {
+          ar: "الوحدة الأولى: المعادلات البسيطة", en: "Module 1: Simple equations",
+          lessons: [
+            {
+              id: "co-algebra-1-1", type: "text", mins: 10,
+              ar: "ما هي المعادلة؟", en: "What is an equation?",
+              bodyAr: ["المعادلة جملة رياضية تحتوي علامة يساوي، وتقول إن الطرفين متساويان في القيمة.",
+                       "حل المعادلة يعني إيجاد قيمة المتغير التي تجعل العبارة صحيحة. مثلاً في x + 3 = 7، القيمة x = 4 تجعل العبارة صحيحة."],
+              bodyEn: ["An equation is a mathematical sentence with an equals sign; it states that both sides have the same value.",
+                       "Solving an equation means finding the value of the variable that makes the sentence true. In x + 3 = 7, x = 4 makes it true."]
+            },
+            {
+              id: "co-algebra-1-2", type: "video", mins: 8, videoUrl: "",
+              ar: "فيديو: خطوات عزل المتغير", en: "Video: isolating the variable",
+              bodyAr: ["الفيديو يشرح الخطوات الأربع لعزل المتغير: التبسيط، ثم نقل الحدود، ثم القسمة على المعامل، ثم التحقق بالتعويض."],
+              bodyEn: ["The video walks through the four steps of isolating a variable: simplify, move terms, divide by the coefficient, then check by substitution."]
+            }
+          ]
+        },
+        {
+          ar: "الوحدة الثانية: معادلات متعددة الخطوات", en: "Module 2: Multi-step equations",
+          lessons: [
+            {
+              id: "co-algebra-2-1", type: "text", mins: 12,
+              ar: "المعادلات ذات الأقواس", en: "Equations with brackets",
+              bodyAr: ["ابدأ بفك الأقواس باستخدام خاصية التوزيع، ثم اجمع الحدود المتشابهة، وبعدها اعزل المتغير.",
+                       "مثال: 2(x + 3) = 14 ← 2x + 6 = 14 ← 2x = 8 ← x = 4."],
+              bodyEn: ["Start by expanding the brackets with the distributive property, collect like terms, then isolate the variable.",
+                       "Example: 2(x + 3) = 14 → 2x + 6 = 14 → 2x = 8 → x = 4."]
+            },
+            {
+              id: "co-algebra-2-2", type: "video", mins: 9, videoUrl: "",
+              ar: "فيديو: حل مسائل كلامية", en: "Video: solving word problems",
+              bodyAr: ["تحويل المسألة الكلامية إلى معادلة: حدد المجهول، اكتب العلاقة، حل، ثم تحقق من منطقية الناتج."],
+              bodyEn: ["Turning a word problem into an equation: name the unknown, write the relationship, solve, then check that the answer makes sense."]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "co-science", grade: 9, subjectId: "science", sample: true, level: "beginner", hours: 2,
+      ar: "مدخل إلى علم الأحياء", en: "Introduction to biology",
+      descAr: "الخلية، البناء الضوئي، وأساسيات الطاقة في الكائنات الحية.",
+      descEn: "The cell, photosynthesis, and the basics of energy in living things.",
+      modules: [
+        {
+          ar: "الوحدة الأولى: الخلية", en: "Module 1: The cell",
+          lessons: [
+            {
+              id: "co-science-1-1", type: "text", mins: 9,
+              ar: "الخلية وحدها", en: "The cell alone",
+              bodyAr: ["الخلية وحدة البناء والوظيفة في الكائن الحي. الخلية النباتية تختلف عن الحيوانية في الجدار الخلوي والبلاستيدات.",
+                       "النواة تحمل المادة الوراثية، والميتوكوندريا تنتج الطاقة."],
+              bodyEn: ["The cell is the unit of structure and function in a living thing. Plant cells differ from animal cells in the cell wall and chloroplasts.",
+                       "The nucleus carries the genetic material, and mitochondria release energy."]
+            },
+            {
+              id: "co-science-1-2", type: "video", mins: 7, videoUrl: "",
+              ar: "فيديو: رحلة داخل الخلية", en: "Video: a tour inside the cell",
+              bodyAr: ["جولة مرئية في مكونات الخلية ووظيفة كل جزء."],
+              bodyEn: ["A visual tour of the cell's parts and what each one does."]
+            }
+          ]
+        },
+        {
+          ar: "الوحدة الثانية: البناء الضوئي", en: "Module 2: Photosynthesis",
+          lessons: [
+            {
+              id: "co-science-2-1", type: "text", mins: 10,
+              ar: "كيف تصنع النبتة غذاءها؟", en: "How a plant makes its food",
+              bodyAr: ["النبات يستخدم الماء وثاني أكسيد الكربون وضوء الشمس لصنع الجلوكوز، ويطلق الأكسجين.",
+                       "الكلوروفيل هو الصباغ الذي يلتقط الضوء داخل البلاستيدات الخضراء."],
+              bodyEn: ["Plants use water, carbon dioxide and sunlight to make glucose, and release oxygen.",
+                       "Chlorophyll is the pigment inside chloroplasts that captures light."]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "co-english", grade: 10, subjectId: "english", sample: true, level: "intermediate", hours: 2,
+      ar: "الأزمنة في الإنجليزية", en: "English tenses",
+      descAr: "المضارع البسيط والمستمر والماضي، مع تدريب على الاختيار الصحيح.",
+      descEn: "Present simple, present continuous and past simple, with practice choosing the right one.",
+      modules: [
+        {
+          ar: "Module 1: Present", en: "Module 1: Present",
+          lessons: [
+            {
+              id: "co-english-1-1", type: "text", mins: 8,
+              ar: "المضارع البسيط", en: "Present simple",
+              bodyAr: ["نستخدم المضارع البسيط للعادات والحقائق: He studies every day.",
+                       "مع he/she/it نضيف s للفعل."],
+              bodyEn: ["We use the present simple for habits and facts: He studies every day.",
+                       "With he/she/it we add s to the verb."]
+            },
+            {
+              id: "co-english-1-2", type: "video", mins: 6, videoUrl: "",
+              ar: "فيديو: البسيط أم المستمر؟", en: "Video: simple or continuous?",
+              bodyAr: ["متى نستخدم كل زمن، وأهم الكلمات الدالة عليه."],
+              bodyEn: ["When to use each tense, and the time markers that signal them."]
+            }
+          ]
+        }
+      ]
+    }
+  ];
+
   const DAYS_AR = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
   const DAYS_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
-  window.NEXORA_DATA = { STAGES, GRADES, SUBJECTS, TERMS, LESSONS, QUIZZES, SKILL_PATHS, DAYS_AR, DAYS_EN };
+  window.NEXORA_DATA = { STAGES, GRADES, SUBJECTS, TERMS, LESSONS, QUIZZES, SKILL_PATHS, COURSES, DAYS_AR, DAYS_EN };
 })();
