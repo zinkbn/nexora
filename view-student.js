@@ -459,45 +459,95 @@
   };
 
   /* =============== future skills =============== */
+  function skillPct(u, p) {
+    const mine = Store.where("skillProgress", (x) => x.userId === u.id && x.pathId === p.id)[0];
+    const done = mine ? mine.doneModules.length : 0;
+    return { pct: Math.round((Math.min(done, p.modules) / p.modules) * 100), done: done >= p.modules };
+  }
+
   window.Views.skills = {
     title: () => t("nav.skills"),
     render: (ctx) => {
       const u = ctx.user;
-      const prog = Store.where("skillProgress", (p) => p.userId === u.id);
       const cards = D.SKILL_PATHS.map((p) => {
-        const mine = prog.find((x) => x.pathId === p.id);
-        const doneCount = mine ? mine.doneModules.length : 0;
-        const pct = Math.round((doneCount / p.modules) * 100);
+        const st = skillPct(u, p);
         return '<article class="lesson-card"><div class="lesson-thumb">' + Icon(p.icon || "sparkles") + "</div>" +
           '<div class="row tight"><span class="badge ghost">' + esc(t("skills.level" + p.level.charAt(0).toUpperCase() + p.level.slice(1))) + "</span>" +
-          '<span class="badge ghost">' + esc(t("skills.modules", { n: num(p.modules) })) + "</span></div>" +
+          '<span class="badge ghost">' + esc(t("skills.unitOne")) + "</span>" +
+          (st.done ? '<span class="badge ok">' + Icon("check") + esc(t("academy.done")) + "</span>" : "") + "</div>" +
           "<h4>" + esc(getLang() === "ar" ? p.ar : p.en) + "</h4>" +
           '<p class="hint" style="margin:0">' + esc(getLang() === "ar" ? p.descAr : p.descEn) + "</p>" +
-          '<div class="progress thin"><i style="width:' + pct + '%"></i></div>' +
-          '<div class="row between"><span class="hint">' + num(pct) + "%</span>" +
-          '<button class="btn btn-sm btn-soft" data-skill="' + p.id + '">' + esc(doneCount ? t("planner.focusResume") : t("skills.start")) + "</button></div></article>";
+          '<div class="progress thin"><i style="width:' + st.pct + '%"></i></div>' +
+          '<div class="row between"><span class="hint">' + num(st.pct) + "%</span>" +
+          '<a class="btn btn-sm btn-primary" href="#/app/skill/' + p.id + '">' + Icon("play") + esc(t("skills.watch")) + "</a></div></article>";
       }).join("");
       return '<div class="page">' +
         '<div class="page-head"><div><h1>' + esc(t("skills.title")) + '</h1><p class="sub">' + esc(t("skills.sub")) + "</p></div></div>" +
         '<div class="grid g-auto">' + cards + "</div>" +
         '<p class="hint mt-4">' + esc(t("skills.progressNote")) + "</p></div>";
+    }
+  };
+
+  window.Views.skill = {
+    title: (ctx) => {
+      const p = D.SKILL_PATHS.find((x) => x.id === (ctx.params[0] || ""));
+      return p ? (getLang() === "ar" ? p.ar : p.en) : t("nav.skills");
+    },
+    render: (ctx) => {
+      const u = ctx.user;
+      const idx = D.SKILL_PATHS.findIndex((x) => x.id === (ctx.params[0] || ""));
+      const p = D.SKILL_PATHS[idx];
+      if (!p) return { html: '<div class="page">' + emptyState("sparkles", t("common.empty"), "", '<a class="btn btn-sm btn-soft" href="#/app/skills">' + esc(t("skills.title")) + "</a>") + "</div>" };
+      const st = skillPct(u, p);
+      const v = p.video || {};
+      const body = (getLang() === "ar" ? v.bodyAr : v.bodyEn) || [];
+      const next = D.SKILL_PATHS[idx + 1] || null;
+
+      const player = v.embed
+        ? '<div class="skill-player"><iframe src="' + esc(v.embed) + '?rel=0" title="' + esc(getLang() === "ar" ? v.titleAr : v.titleEn) +
+          '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>'
+        : '<div class="card" style="border-style:dashed;background:transparent"><div class="empty">' + Icon("video") +
+          "<strong>" + esc(t("academy.video")) + '</strong><span class="muted">' + esc(t("academy.videoPending")) + "</span></div></div>";
+
+      return '<div class="page">' +
+        '<div class="page-head"><div><a class="muted" href="#/app/skills" style="font-size:.82rem">← ' + esc(t("skills.back")) + "</a>" +
+          '<h1 style="margin-top:6px">' + esc(getLang() === "ar" ? p.ar : p.en) + "</h1>" +
+          '<div class="row tight mt-2"><span class="badge ghost">' + esc(t("academy.module", { n: num(1) })) + "</span>" +
+          '<span class="badge ghost">' + Icon("video") + esc(t("skills.videoLesson")) + "</span>" +
+          '<span class="badge ghost">' + esc(t("skills.level" + p.level.charAt(0).toUpperCase() + p.level.slice(1))) + "</span>" +
+          (st.done ? '<span class="badge ok">' + Icon("check") + esc(t("academy.done")) + "</span>" : "") + "</div></div>" +
+          '<div class="head-actions"><a class="btn btn-ghost btn-sm" href="' + esc(v.watch || "#") + '" target="_blank" rel="noopener">' + Icon("video") + esc(t("skills.openYouTube")) + "</a>" +
+          '<button class="btn ' + (st.done ? "btn-soft" : "btn-primary") + ' btn-sm" id="skill-done">' + Icon("check") + esc(st.done ? t("skills.unitDone") : t("skills.markUnitDone")) + "</button></div></div>" +
+        '<div class="grid g-3"><div class="span-2 stack">' + player +
+          '<section class="card"><div class="card-head"><h3 class="card-title">' + esc(t("skills.about")) + "</h3></div>" +
+            body.map((par) => '<p style="line-height:1.9;color:var(--text-2)">' + esc(par) + "</p>").join("") +
+          "</section></div>" +
+          '<div class="stack"><section class="card"><div class="card-head"><h3 class="card-title">' + esc(t("academy.progress")) + "</h3></div>" +
+            '<div class="row between" style="font-size:.86rem;font-weight:800"><span>' + esc(t("skills.unitOne")) + "</span><span>" + num(st.pct) + "%</span></div>" +
+            '<div class="progress mt-2"><i style="width:' + st.pct + '%"></i></div>' +
+            '<p class="hint mt-3">' + esc(t("skills.progressNote")) + "</p>" +
+            (next ? '<a class="btn btn-soft btn-sm mt-2" href="#/app/skill/' + next.id + '">' + esc(t("skills.next")) + " · " + esc(getLang() === "ar" ? next.ar : next.en) + "</a>" : "") +
+          "</section></div>" +
+        "</div></div>";
     },
     mount: (root, ctx) => {
-      const u = ctx.user;
-      root.querySelectorAll("[data-skill]").forEach((b) => b.addEventListener("click", () => {
-        const pathId = b.getAttribute("data-skill");
-        const path = D.SKILL_PATHS.find((p) => p.id === pathId);
-        let mine = Store.where("skillProgress", (p) => p.userId === u.id && p.pathId === pathId)[0];
-        if (!mine) mine = Store.add("skillProgress", { userId: u.id, pathId, doneModules: [], startedAt: new Date().toISOString() });
-        if (mine.doneModules.length < path.modules) {
-          mine.doneModules.push(mine.doneModules.length + 1);
+      const btn = root.querySelector("#skill-done");
+      if (!btn) return;
+      btn.addEventListener("click", () => {
+        const p = D.SKILL_PATHS.find((x) => x.id === (ctx.params[0] || ""));
+        if (!p) return;
+        const u = ctx.user;
+        let mine = Store.where("skillProgress", (x) => x.userId === u.id && x.pathId === p.id)[0];
+        if (!mine) mine = Store.add("skillProgress", { userId: u.id, pathId: p.id, doneModules: [], startedAt: new Date().toISOString() });
+        if (!mine.doneModules.length) {
+          mine.doneModules.push(1);
           Store.save();
           Store.awardXp(u.id, 15);
-          Store.logActivity(u.id, "skill", { pathId });
+          Store.logActivity(u.id, "skill", { pathId: p.id });
           toast("+" + 15 + " " + t("common.xp"), "ok");
         } else toast(t("common.saved"), "ok");
         App.render();
-      }));
+      });
     }
   };
 })();
