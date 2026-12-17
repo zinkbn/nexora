@@ -106,7 +106,9 @@
           { section: "nav.tools", items: [
             { key: "students", label: "nav.students", icon: "graduation" },
             { key: "analytics", label: "nav.analytics", icon: "chart" },
-            { key: "library", label: "nav.library", icon: "layers" }
+            { key: "academy", label: "nav.academy", icon: "layers" },
+            { key: "quizedit", label: "nav.quizEditor", icon: "edit" },
+            { key: "library", label: "nav.library", icon: "book" }
           ] }
         ];
       }
@@ -128,17 +130,20 @@
             { key: "dashboard", label: "nav.dashboard", icon: "grid" },
             { key: "users", label: "nav.users", icon: "users" },
             { key: "content", label: "nav.content", icon: "book" },
-            { key: "quizzes", label: "nav.quizzes", icon: "checkCircle" }
+            { key: "subjects", label: "nav.subjects", icon: "layers" },
+            { key: "quizedit", label: "nav.quizEditor", icon: "edit" }
           ] },
           { section: "nav.tools", items: [
             { key: "activity", label: "nav.activity", icon: "clock" },
-            { key: "analytics", label: "nav.analytics", icon: "chart" }
+            { key: "analytics", label: "nav.analytics", icon: "chart" },
+            { key: "academy", label: "nav.academy", icon: "sparkles" }
           ] }
         ];
       }
       return [
         { section: "nav.main", items: [
           { key: "dashboard", label: "nav.dashboard", icon: "grid" },
+          { key: "academy", label: "nav.academy", icon: "layers" },
           { key: "library", label: "nav.library", icon: "book" },
           { key: "quizzes", label: "nav.quizzes", icon: "checkCircle" },
           { key: "planner", label: "nav.planner", icon: "calendar" }
