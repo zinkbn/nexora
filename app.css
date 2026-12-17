@@ -636,8 +636,7 @@ html[dir="ltr"] .nx-hero-art::after{background:linear-gradient(to right, rgba(5,
    NEXORA — student dashboard (navy + gold)
    ========================================================================== */
 .nx-dash-top{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;margin-bottom:16px;align-items:start}
-html[dir="rtl"] .nx-dash-top>.nx-welcome{order:2}
-.nx-welcome{display:grid;grid-template-columns:1fr 250px;gap:16px;align-items:center;border-radius:18px;padding:18px 20px;position:relative;overflow:hidden;
+.nx-welcome{display:grid;grid-template-columns:1fr 210px;gap:16px;align-items:stretch;border-radius:18px;padding:18px 20px;position:relative;overflow:hidden;
   background:radial-gradient(120% 140% at 0% 0%, rgba(233,180,76,.16), transparent 55%), linear-gradient(160deg,#101F38,#070E1C);
   border:1px solid rgba(233,180,76,.26);box-shadow:0 24px 60px -46px rgba(0,0,0,.9)}
 .nx-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgba(233,180,76,.14);border:1px solid rgba(233,180,76,.35);color:var(--gold-2);font-size:.74rem;font-weight:800;margin-bottom:10px}
@@ -645,8 +644,8 @@ html[dir="rtl"] .nx-dash-top>.nx-welcome{order:2}
 .nx-welcome h1{font-size:clamp(1.1rem,1.6vw,1.45rem);margin:0 0 8px;line-height:1.4;font-weight:900}
 .nx-welcome h1 .gold{color:var(--gold)}
 .nx-welcome p{margin:0 0 14px;color:#c3d2e6;font-size:.86rem;line-height:1.75;max-width:44ch}
-.nx-welcome-art{border-radius:14px;overflow:hidden;border:1px solid rgba(233,180,76,.2);width:250px}
-.nx-welcome-art img{display:block;width:100%;height:auto}
+.nx-welcome-art{border-radius:14px;overflow:hidden;border:1px solid rgba(233,180,76,.2);align-self:stretch;min-height:150px}
+.nx-welcome-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 
 .nx-profile{border-radius:18px;padding:18px;background:linear-gradient(160deg,#131F36,#0A1426);border:1px solid rgba(233,180,76,.24);display:flex;flex-direction:column;gap:12px}
 .nx-profile-head{display:flex;align-items:center;gap:10px}
@@ -701,7 +700,6 @@ html[dir="rtl"] .nx-dash-top>.nx-welcome{order:2}
 
 @media (max-width:1180px){
   .nx-dash-top{grid-template-columns:1fr}
-  html[dir="rtl"] .nx-dash-top>.nx-welcome{order:0}
   .nx-dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .nx-rings{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
