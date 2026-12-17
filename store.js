@@ -180,6 +180,7 @@
       this.db.customQuizzes = this.db.customQuizzes || [];
       this.db.assistantChat = this.db.assistantChat || [];
       this.db.courseProgress = this.db.courseProgress || [];
+      this.db.resources = this.db.resources || [];
       this.db.subjects = this.db.subjects || D.SUBJECTS.map((x) => Object.assign({}, x));
       this.db.grades = this.db.grades || D.GRADES.map((x) => Object.assign({}, x));
       if (this.db.gradesVersion !== 2) {
