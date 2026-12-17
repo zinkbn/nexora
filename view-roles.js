@@ -1,6 +1,6 @@
 /* NEXORA — teacher, parent and admin views. Role-guarded. */
 (function () {
-  const { Icon, esc, num, fmtDate, fmtDateTime, fmtDuration, barChart, statCard, badge, emptyState, sampleBadge } = UI;
+  const { Icon, esc, uname, num, fmtDate, fmtDateTime, fmtDuration, barChart, statCard, badge, emptyState, sampleBadge } = UI;
   const D = window.NEXORA_DATA;
   window.Views = window.Views || {};
 
@@ -26,7 +26,7 @@
       const st = classStudents(c);
       return '<article class="lesson-card"><div class="row between"><b>' + esc(c.name) + '</b><span class="badge ghost">' + esc(Store.subjectName(c.subjectId)) + "</span></div>" +
         '<div class="meta"><span>' + esc(t("teacher.studentsCount", { n: num(st.length) })) + "</span><span>·</span><span>" + esc(t("common.code")) + ": " + esc(c.code) + "</span></div>" +
-        '<div class="row tight">' + st.slice(0, 5).map((s) => '<span class="avatar sm" title="' + esc(s.name) + '">' + esc(s.name.slice(0, 1)) + "</span>").join("") + "</div>" +
+        '<div class="row tight">' + st.slice(0, 5).map((s) => '<span class="avatar sm" title="' + esc(uname(s)) + '">' + esc(uname(s).slice(0, 1)) + "</span>").join("") + "</div>" +
         '<a class="btn btn-sm btn-soft mt-2" href="#/app/students">' + esc(t("nav.students")) + "</a></article>";
     }).join("") : emptyState("users", t("common.empty"), t("common.emptyHint"), '<button class="btn btn-sm btn-primary" id="new-class">' + esc(t("teacher.newClass")) + "</button>");
 
@@ -93,7 +93,7 @@
           '<div class="table-wrap mt-3"><table class="table"><thead><tr><th>' + esc(t("common.name")) + "</th><th>" + esc(t("analytics.avgScore")) + "</th><th>" + esc(t("common.progress")) + "</th></tr></thead><tbody>" +
           (st.length ? st.map((s) => {
             const ss = Store.stats(s.id);
-            return "<tr><td>" + esc(s.name) + '</td><td><span class="badge ' + (ss.avgPct >= 80 ? "ok" : ss.avgPct >= 50 ? "warn" : "danger") + '">' + num(ss.avgPct) + "%</span></td><td>" + num(ss.lessonsDone) + " " + esc(t("common.lessons")) + "</td></tr>";
+            return "<tr><td>" + esc(uname(s)) + '</td><td><span class="badge ' + (ss.avgPct >= 80 ? "ok" : ss.avgPct >= 50 ? "warn" : "danger") + '">' + num(ss.avgPct) + "%</span></td><td>" + num(ss.lessonsDone) + " " + esc(t("common.lessons")) + "</td></tr>";
           }).join("") : '<tr><td colspan="3" class="muted">' + esc(t("common.empty")) + "</td></tr>") +
           "</tbody></table></div></section>";
       }).join("");
@@ -120,7 +120,7 @@
           '<span class="badge ghost">' + esc(t("teacher.submissions")) + ": " + num(subs.length) + "</span></div>" +
           (subs.length ? subs.map((s) => {
             const st = Store.user(s.studentId);
-            return '<div class="task"><div style="flex:1"><div class="task-title">' + esc(st ? st.name : "—") + "</div>" +
+            return '<div class="task"><div style="flex:1"><div class="task-title">' + esc(st ? uname(st) : "—") + "</div>" +
               '<div class="task-meta"><span>' + esc(fmtDateTime(s.at)) + "</span><span>" + esc(s.text || "") + "</span></div></div>" +
               '<input class="input" type="number" min="0" max="100" placeholder="0-100" value="' + (s.grade === null || s.grade === undefined ? "" : s.grade) + '" style="width:90px" data-grade="' + a.id + ':' + s.studentId + '">' +
               '<input class="input" placeholder="' + esc(t("teacher.feedback")) + '" value="' + esc(s.feedback || "") + '" style="width:170px" data-feedback="' + a.id + ':' + s.studentId + '">' +
@@ -180,7 +180,7 @@
       else Store.usersByRole("student").forEach((s) => ids.push(s.id));
       const rows = ids.map((id) => Store.user(id)).filter(Boolean).map((s) => {
         const st = Store.stats(s.id);
-        return "<tr><td><div class=\"row tight\"><span class=\"avatar sm\">" + esc(s.name.slice(0, 1)) + "</span>" + esc(s.name) + "</div></td>" +
+        return "<tr><td><div class=\"row tight\"><span class=\"avatar sm\">" + esc(uname(s).slice(0, 1)) + "</span>" + esc(uname(s)) + "</div></td>" +
           "<td>" + esc(Store.gradeName(s.grade)) + "</td>" +
           '<td><span class="badge ' + (st.avgPct >= 80 ? "ok" : st.avgPct >= 50 ? "warn" : "danger") + '">' + num(st.avgPct) + "%</span></td>" +
           "<td>" + num(st.attempts) + "</td><td>" + esc(fmtDuration(st.focusMinutes)) + "</td>" +
@@ -198,8 +198,8 @@
     const kids = (u.childIds || []).map((id) => Store.user(id)).filter(Boolean);
     const cards = kids.length ? kids.map((k) => {
       const st = Store.stats(k.id);
-      return '<section class="card"><div class="card-head"><span class="avatar">' + esc(k.name.slice(0, 1)) + "</span>" +
-        '<div><h3 class="card-title">' + esc(k.name) + '</h3><div class="card-sub">' + esc(Store.gradeName(k.grade)) + "</div></div>" +
+      return '<section class="card"><div class="card-head"><span class="avatar">' + esc(uname(k).slice(0, 1)) + "</span>" +
+        '<div><h3 class="card-title">' + esc(uname(k)) + '</h3><div class="card-sub">' + esc(Store.gradeName(k.grade)) + "</div></div>" +
         '<a class="card-link" href="#/app/analytics/' + k.id + '">' + esc(t("parent.viewProgress")) + "</a></div>" +
         '<div class="grid g-3" style="gap:8px">' +
           statCard("chart", t("analytics.avgScore"), num(st.avgPct) + "%", "") +
@@ -232,8 +232,8 @@
       const kids = (u.childIds || []).map((id) => Store.user(id)).filter(Boolean);
       const cards = kids.length ? kids.map((k) => {
         const st = Store.stats(k.id);
-        return '<section class="card"><div class="card-head"><span class="avatar lg">' + esc(k.name.slice(0, 1)) + "</span>" +
-          '<div><h3 class="card-title">' + esc(k.name) + '</h3><div class="card-sub">' + esc(Store.gradeName(k.grade)) + " · " + esc(k.email) + "</div></div></div>" +
+        return '<section class="card"><div class="card-head"><span class="avatar lg">' + esc(uname(k).slice(0, 1)) + "</span>" +
+          '<div><h3 class="card-title">' + esc(uname(k)) + '</h3><div class="card-sub">' + esc(Store.gradeName(k.grade)) + " · " + esc(k.email) + "</div></div></div>" +
           '<div class="kv"><span>' + esc(t("analytics.avgScore")) + "</span><span>" + num(st.avgPct) + "%</span></div>" +
           '<div class="kv"><span>' + esc(t("dash.lessonsDone")) + "</span><span>" + num(st.lessonsDone) + "</span></div>" +
           '<div class="kv"><span>' + esc(t("dash.studyMinutes")) + "</span><span>" + esc(fmtDuration(st.weekMinutes)) + "</span></div>" +
@@ -279,7 +279,7 @@
       const cards = kids.map((k) => {
         const st = Store.stats(k.id);
         const items = st.week.map((w) => ({ label: new Date(w.key + "T00:00:00").toLocaleDateString(getLang() === "ar" ? "ar-EG" : "en-GB", { weekday: "short" }), value: w.minutes }));
-        return '<section class="card"><div class="card-head"><h3 class="card-title">' + esc(k.name) + "</h3>" +
+        return '<section class="card"><div class="card-head"><h3 class="card-title">' + esc(uname(k)) + "</h3>" +
           '<span class="badge">' + num(st.avgPct) + "%</span></div>" + barChart(items, { height: 140 }) + "</section>";
       }).join("");
       return '<div class="page"><div class="page-head"><div><h1>' + esc(t("nav.reports")) + '</h1><p class="sub">' + esc(t("analytics.sub")) + "</p></div></div>" +
@@ -318,7 +318,7 @@
         '<a class="card-link" href="#/app/activity">' + esc(t("common.viewAll")) + "</a></div>" +
         (activity.length ? activity.map((a) => {
           const usr = Store.user(a.userId);
-          return '<div class="tl-item"><div class="t">' + esc((usr ? usr.name : "—") + " · " + a.type) + '</div><div class="d">' + esc(fmtDateTime(a.at)) + "</div></div>";
+          return '<div class="tl-item"><div class="t">' + esc((usr ? uname(usr) : "—") + " · " + a.type) + '</div><div class="d">' + esc(fmtDateTime(a.at)) + "</div></div>";
         }).join("") : '<p class="hint">' + esc(t("admin.noActivity")) + "</p>") +
       "</section></div>";
   }
@@ -329,7 +329,7 @@
     render: (ctx) => {
       if (ctx.user.role !== "admin") return denied();
       const rows = Store.all("users").map((x) =>
-        "<tr><td><div class=\"row tight\"><span class=\"avatar sm\">" + esc(x.name.slice(0, 1)) + "</span>" + esc(x.name) + "</div></td>" +
+        "<tr><td><div class=\"row tight\"><span class=\"avatar sm\">" + esc(uname(x).slice(0, 1)) + "</span>" + esc(uname(x)) + "</div></td>" +
         "<td>" + esc(x.email) + "</td>" +
         '<td><select class="select" data-role="' + x.id + '" style="padding:5px 8px;font-size:.8rem">' +
         ["student", "teacher", "parent", "admin"].map((r) => '<option value="' + r + '" ' + (x.role === r ? "selected" : "") + ">" + esc(t("role." + r)) + "</option>").join("") + "</select></td>" +
@@ -401,7 +401,7 @@
       return '<div class="page"><div class="page-head"><div><h1>' + esc(t("admin.activityLog")) + "</h1></div></div>" +
         '<div class="card">' + (list.length ? '<div class="tl">' + list.map((a) => {
           const usr = Store.user(a.userId);
-          return '<div class="tl-item"><div class="t">' + esc((usr ? usr.name : "—") + " · " + a.type) + '</div><div class="d">' + esc(fmtDateTime(a.at)) + "</div></div>";
+          return '<div class="tl-item"><div class="t">' + esc((usr ? uname(usr) : "—") + " · " + a.type) + '</div><div class="d">' + esc(fmtDateTime(a.at)) + "</div></div>";
         }).join("") + "</div>" : '<p class="hint">' + esc(t("admin.noActivity")) + "</p>") + "</div></div>";
     }
   };
