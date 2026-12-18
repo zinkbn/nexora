@@ -254,6 +254,9 @@ html[data-theme="gold"] .btn-primary{color:#0b0903}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:var(--r-pill);border:1px solid var(--line);font-size:.78rem;font-weight:700;cursor:pointer;background:transparent;color:var(--text-2);transition:all var(--t-fast)}
 .chip:hover{border-color:var(--line-strong);color:var(--text)}
 .chip.active{background:var(--grad-soft);border-color:var(--line-strong);color:var(--text)}
+.chip-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:6px;margin-bottom:var(--sp-3)}
+.chip-row::-webkit-scrollbar{display:none}
+.chip-row .chip{flex:none;white-space:nowrap}
 
 /* ---------- Progress ---------- */
 .progress{height:8px;border-radius:var(--r-pill);background:color-mix(in oklab, var(--text) 10%, transparent);overflow:hidden}
