@@ -1,7 +1,7 @@
 /* NEXORA — app shell: theme/language, router, navigation, landing, auth, settings, assistant. */
 (function () {
   /* Interface build. Bump together with the ?v= tags in index.html on every deploy. */
-  const BUILD = "2026-12-18.2";
+  const BUILD = "2026-12-18.3";
   window.NEXORA_BUILD = BUILD;
   /* Platform key slot: empty means a visitor must paste their own key on the AI page.
      A key cannot live in a public repository: GitHub blocks the commit and the key would be
@@ -530,8 +530,9 @@
     async geminiPickModel(key) {
       const cached = this.assistantModel();
       if (cached) return cached;
-      /* Used only when ListModels itself cannot be reached. Keep this short and current. */
-      const FALLBACK = ["gemini-2.5-flash", "gemini-2.0-flash"];
+      /* Used only when ListModels itself cannot be reached. gemini-3.5-flash-lite is proven
+         against the platform key; gemini-2.5-flash is dead for new keys, so it stays out. */
+      const FALLBACK = ["gemini-3.5-flash-lite", "gemini-3.5-flash"];
       let list = [];
       try {
         const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key=" + encodeURIComponent(key));
@@ -540,15 +541,18 @@
           list = (data.models || [])
             .filter((m) => (m.supportedGenerationMethods || []).indexOf("generateContent") > -1)
             .map((m) => String(m.name || "").replace(/^models\//, ""))
-            .filter((n) => n && !/embedding|aqa|imagen|veo|tts|live|audio|image|vision/i.test(n));
+            /* Anything that is not a plain text chat model is out: TTS, image, audio, live,
+               embedding, custom tools and the older aqa/vision variants all fail a text call. */
+            .filter((n) => n && !/tts|image|imagen|audio|live|embed|customtools|aqa|vision|veo/i.test(n));
         }
       } catch (e) { list = []; }
       if (!list.length) list = FALLBACK.slice();
+      /* Current generation first, then plain flash, then flash-lite, then other flash-like, then pro. */
       const score = (n) => {
         const v = parseFloat((n.match(/gemini-(\d+(?:\.\d+)?)/) || [0, 0])[1]) || 0;
-        const kind = /flash/.test(n) ? 2 : (/pro/.test(n) ? 1 : 0);
-        const lite = /lite/.test(n) ? -1 : 0;
-        return v * 10 + kind + lite;
+        const tier = /flash-lite/.test(n) ? 2 : (/flash/.test(n) ? 3 : (/pro/.test(n) ? 1 : 0));
+        const current = v >= 3 ? 100 : 0;
+        return current + tier * 10 + v;
       };
       list.sort((a, b) => score(b) - score(a));
       const pick = list[0];
@@ -589,7 +593,7 @@
       }
       let msg = "";
       try { const j = JSON.parse(await res.text()); msg = (j.error && j.error.message) || ""; } catch (e) { msg = ""; }
-      const err = new Error(this.geminiErrorText(res.status, msg));
+      const err = new Error(this.geminiErrorText(res.status, msg) + " [" + model + (msg ? " · " + msg : "") + "]");
       err.kind = "http"; err.status = res.status; err.raw = msg;
       throw err;
     },
