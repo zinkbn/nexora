@@ -1,7 +1,7 @@
 /* NEXORA — app shell: theme/language, router, navigation, landing, auth, settings, assistant. */
 (function () {
   /* Interface build. Bump together with the ?v= tags in index.html on every deploy. */
-  const BUILD = "2026-12-18.3";
+  const BUILD = "2026-12-18.4";
   window.NEXORA_BUILD = BUILD;
   /* Platform key slot: empty means a visitor must paste their own key on the AI page.
      A key cannot live in a public repository: GitHub blocks the commit and the key would be
@@ -526,13 +526,14 @@
     assistantModel() { try { return localStorage.getItem("nexora.geminiModel") || ""; } catch (e) { return ""; } },
     setAssistantModel(m) { try { if (m) localStorage.setItem("nexora.geminiModel", m); else localStorage.removeItem("nexora.geminiModel"); } catch (e) {} },
 
-    /* Ask the API which models this key may use, so a renamed or retired model cannot break the page. */
+    /* One primary model, proven against the platform key. Discovery runs only after a failure. */
+    PRIMARY_MODEL: "gemini-3.5-flash-lite",
+    FALLBACK_MODELS: ["gemini-3.5-flash"],
+
+    /* Only called when the primary model actually fails: ask the API what this key may use. */
     async geminiPickModel(key) {
       const cached = this.assistantModel();
       if (cached) return cached;
-      /* Used only when ListModels itself cannot be reached. gemini-3.5-flash-lite is proven
-         against the platform key; gemini-2.5-flash is dead for new keys, so it stays out. */
-      const FALLBACK = ["gemini-3.5-flash-lite", "gemini-3.5-flash"];
       let list = [];
       try {
         const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key=" + encodeURIComponent(key));
@@ -541,23 +542,18 @@
           list = (data.models || [])
             .filter((m) => (m.supportedGenerationMethods || []).indexOf("generateContent") > -1)
             .map((m) => String(m.name || "").replace(/^models\//, ""))
-            /* Anything that is not a plain text chat model is out: TTS, image, audio, live,
-               embedding, custom tools and the older aqa/vision variants all fail a text call. */
             .filter((n) => n && !/tts|image|imagen|audio|live|embed|customtools|aqa|vision|veo/i.test(n));
         }
       } catch (e) { list = []; }
-      if (!list.length) list = FALLBACK.slice();
-      /* Current generation first, then plain flash, then flash-lite, then other flash-like, then pro. */
+      if (!list.length) list = [this.PRIMARY_MODEL].concat(this.FALLBACK_MODELS);
       const score = (n) => {
         const v = parseFloat((n.match(/gemini-(\d+(?:\.\d+)?)/) || [0, 0])[1]) || 0;
         const tier = /flash-lite/.test(n) ? 2 : (/flash/.test(n) ? 3 : (/pro/.test(n) ? 1 : 0));
-        const current = v >= 3 ? 100 : 0;
-        return current + tier * 10 + v;
+        return (v >= 3 ? 100 : 0) + tier * 10 + v;
       };
       list.sort((a, b) => score(b) - score(a));
-      const pick = list[0];
-      this.setAssistantModel(pick);
-      return pick;
+      this.setAssistantModel(list[0]);
+      return list[0];
     },
 
     geminiErrorText(status, msg) {
@@ -572,37 +568,72 @@
       return t("assistant.callFailed") + " " + (m || ("HTTP " + status));
     },
 
-    async geminiPost(key, model, body) {
-      const url = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(key);
+    /* Streams the answer so words appear as they arrive; 30s hard stop. */
+    async geminiStream(key, model, body, onText) {
+      const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 30000) : null;
+      const url = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":streamGenerateContent?alt=sse&key=" + encodeURIComponent(key);
       let res = null;
       try {
-        res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+        res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+          signal: ctrl ? ctrl.signal : undefined
+        });
       } catch (e) {
-        const err = new Error(t("assistant.errNetwork")); err.kind = "network"; throw err;
+        if (timer) clearTimeout(timer);
+        const err = new Error(e && e.name === "AbortError" ? t("assistant.errTimeout") : t("assistant.errNetwork"));
+        err.kind = e && e.name === "AbortError" ? "timeout" : "network";
+        throw err;
       }
-      if (res.ok) {
-        let data = null;
-        try { data = await res.json(); } catch (e) { data = null; }
-        const cand = data && data.candidates && data.candidates[0];
-        const parts = (cand && cand.content && cand.content.parts) || [];
-        const text = parts.map((p) => p.text || "").join("").trim();
-        if (text) return text;
-        const blocked = cand && cand.finishReason;
-        const err = new Error(t("assistant.emptyAnswer") + (blocked ? " (" + blocked + ")" : ""));
-        err.kind = "empty"; err.status = res.status; throw err;
+      if (!res.ok) {
+        if (timer) clearTimeout(timer);
+        let msg = "";
+        try { const j = JSON.parse(await res.text()); msg = (j.error && j.error.message) || ""; } catch (e) { msg = ""; }
+        const err = new Error(this.geminiErrorText(res.status, msg) + " [" + model + (msg ? " · " + msg : "") + "]");
+        err.kind = "http"; err.status = res.status; err.raw = msg;
+        throw err;
       }
-      let msg = "";
-      try { const j = JSON.parse(await res.text()); msg = (j.error && j.error.message) || ""; } catch (e) { msg = ""; }
-      const err = new Error(this.geminiErrorText(res.status, msg) + " [" + model + (msg ? " · " + msg : "") + "]");
-      err.kind = "http"; err.status = res.status; err.raw = msg;
-      throw err;
+      let full = "";
+      try {
+        const reader = res.body.getReader();
+        const dec = new TextDecoder();
+        let buf = "";
+        while (true) {
+          const chunk = await reader.read();
+          if (chunk.done) break;
+          buf += dec.decode(chunk.value, { stream: true });
+          const lines = buf.split("\n");
+          buf = lines.pop();
+          for (let i = 0; i < lines.length; i++) {
+            const line = lines[i].trim();
+            if (line.indexOf("data:") !== 0) continue;
+            const payload = line.slice(5).trim();
+            if (!payload || payload === "[DONE]") continue;
+            let j = null;
+            try { j = JSON.parse(payload); } catch (e) { continue; }
+            const cand = (j.candidates || [])[0] || {};
+            const parts = (cand.content && cand.content.parts) || [];
+            const t2 = parts.map((x) => x.text || "").join("");
+            if (t2) { full += t2; if (onText) onText(full); }
+          }
+        }
+      } catch (e) {
+        if (timer) clearTimeout(timer);
+        if (e && e.name === "AbortError") { const er = new Error(t("assistant.errTimeout")); er.kind = "timeout"; throw er; }
+        if (full) return full;
+        const er = new Error(t("assistant.errNetwork")); er.kind = "network"; throw er;
+      }
+      if (timer) clearTimeout(timer);
+      if (full) return full;
+      const er = new Error(t("assistant.emptyAnswer")); er.kind = "empty"; throw er;
     },
 
-    async geminiAnswer(key, history, question) {
+    async geminiAnswer(key, history, question, onText) {
       const subjects = Store.subjects().map((x) => x.ar).join("، ");
-      const sys = "أنت «نيكسورا AI»، مساعد دراسي داخل منصة تعليمية مصرية تغطي من الصف الأول الابتدائي حتى الثالث الثانوي. " +
-        "أجب بالعربية الواضحة وبإيجاز مفيد، واشرح خطوة بخطوة عند الحاجة. المواد المتاحة في المنصة: " + subjects + ". " +
-        "إن سأل المستخدم عن شيء خارج الدراسة، أعده بلطف إلى ما يمكنك مساعدته فيه. لا تخترع مصادر أو أرقام صفحات أو معلومات لا تعرفها.";
+      const sys = "أنت «نيكسورا AI»، مساعد دراسي لمنصة تعليمية مصرية (من الصف الأول الابتدائي حتى الثالث الثانوي). " +
+        "أجب بالعربية بوضوح وبإيجاز، واشرح خطوة بخطوة عند الحاجة. المواد: " + subjects + ". لا تخترع مصادر أو معلومات.";
       const contents = [];
       (history || []).slice(-6).forEach((m) => {
         if (!m.text) return;
@@ -612,19 +643,22 @@
       const body = {
         system_instruction: { parts: [{ text: sys }] },
         contents: contents,
-        generationConfig: { temperature: 0.4, maxOutputTokens: 900 }
+        generationConfig: { temperature: 0.4, maxOutputTokens: 600 }
       };
-      const model = await this.geminiPickModel(key);
+      const cached = this.assistantModel();
+      const primary = cached || this.PRIMARY_MODEL;
       try {
-        return await this.geminiPost(key, model, body);
+        return await this.geminiStream(key, primary, body, onText);
       } catch (err) {
-        /* A model that has just been retired shows up as 404: re-pick once, then report the first error. */
-        if (err && err.kind === "http" && err.status === 404) {
-          this.setAssistantModel("");
-          const again = await this.geminiPickModel(key);
-          if (again && again !== model) return await this.geminiPost(key, again, body);
+        if (!(err && err.kind === "http" && (err.status === 404 || err.status === 400))) throw err;
+        this.setAssistantModel("");
+        const again = await this.geminiPickModel(key);
+        if (!again || again === primary) {
+          const fb = this.FALLBACK_MODELS[0];
+          if (!fb || fb === primary) throw err;
+          return await this.geminiStream(key, fb, body, onText);
         }
-        throw err;
+        return await this.geminiStream(key, again, body, onText);
       }
     },
 
@@ -729,11 +763,17 @@
         const key = App.assistantKey();
         if (!key) { bubble("bot", t("assistant.noKeyReply")); return; }
         const slot = bubble("bot", t("assistant.thinking"));
+        slot.parentNode.classList.add("is-thinking");
         const btn = form.querySelector("button[type=submit]");
         if (btn) btn.disabled = true;
         try {
           const history = ((Store.db.assistantChat || []).find((c) => c.userId === u.id) || {}).messages || [];
-          const answer = await App.geminiAnswer(key, history.slice(0, -1), q);
+          const answer = await App.geminiAnswer(key, history.slice(0, -1), q, (partial) => {
+            if (slot.parentNode.classList.contains("is-thinking")) slot.parentNode.classList.remove("is-thinking");
+            slot.textContent = partial;
+            scroll();
+          });
+          slot.parentNode.classList.remove("is-thinking");
           slot.textContent = answer;
           saveMsg("bot", answer);
         } catch (err) {
