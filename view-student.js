@@ -309,7 +309,7 @@
 
       return '<div class="page">' +
         '<div class="page-head"><div><h1>' + esc(t("library.title")) + '</h1><p class="sub">' + esc(t("library.sub")) + "</p></div>" +
-        '<div class="head-actions"><span class="badge sample">' + esc(t("common.sample")) + "</span></div></div>" +
+        '<div class="head-actions">' + (list.some((l) => l.sample) ? '<span class="badge sample">' + esc(t("common.sample")) + "</span>" : "") + "</div></div>" +
         '<div class="card mb-4"><div class="tabs">' + tabs + "</div>" +
           '<div class="chip-row" role="group" aria-label="' + esc(t("common.grade")) + '">' +
             '<button class="chip ' + (libState.grade === "all" ? "active" : "") + '" data-lib-grade="all">' + esc(t("common.all")) + "</button>" +
