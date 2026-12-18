@@ -317,7 +317,7 @@
       bodyEn: ["This lesson slot is for ICT. No video link has been added yet; the player appears here as soon as the link is added."]
     },
     {
-      id: "l-g2-arabic", grade: 2, subjectId: "arabic", term: 1, unit: 1, mins: 18, videoUrl: "https://www.youtube.com/watch?v=UvbOhezE_XE", sample: false, videoSlot: true,
+      id: "l-g2-arabic", grade: 2, subjectId: "arabic", term: 1, unit: 1, mins: 18, videoUrl: "https://www.youtube.com/watch?v=rTIcQ1oKqH4", sample: false, videoSlot: true,
       ar: "اللغة العربية",
       en: "Arabic",
       bodyAr: ["هذا الدرس مخصص لمادة اللغة العربية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
