@@ -40,9 +40,9 @@
 
       return '<div class="page">' +
         '<div class="page-head"><div><h1>' + esc(t("academy.title")) + '</h1><p class="sub">' + esc(t("academy.sub")) + "</p></div>" +
-          '<div class="head-actions"><span class="badge sample">' + esc(t("common.sample")) + "</span></div></div>" +
+          '<div class="head-actions">' + (courses.some((c) => c.sample) ? '<span class="badge sample">' + esc(t("common.sample")) + "</span>" : "") + "</div></div>" +
         (courses.length ? '<div class="grid g-auto">' + cards + "</div>" : emptyState("layers", t("academy.empty"), "")) +
-        '<p class="hint mt-4">' + esc(t("academy.sampleNote")) + "</p></div>";
+        (courses.some((c) => c.sample) ? '<p class="hint mt-4">' + esc(t("academy.sampleNote")) + "</p>" : "") + "</div>";
     }
   };
 
