@@ -271,7 +271,7 @@
   }
 
   /* =============== library =============== */
-  let libState = { q: "", subject: "all", tab: "all" };
+  let libState = { q: "", subject: "all", tab: "all", grade: "all" };
 
   window.Views.library = {
     title: () => t("nav.library"),
@@ -284,6 +284,7 @@
       const subjects = Array.from(new Set(lessons.map((l) => l.subjectId)));
 
       let list = lessons.slice();
+      if (libState.grade !== "all") list = list.filter((l) => String(l.grade) === libState.grade);
       if (libState.subject !== "all") list = list.filter((l) => l.subjectId === libState.subject);
       if (libState.q) {
         const q = libState.q.toLowerCase();
@@ -310,6 +311,10 @@
         '<div class="page-head"><div><h1>' + esc(t("library.title")) + '</h1><p class="sub">' + esc(t("library.sub")) + "</p></div>" +
         '<div class="head-actions"><span class="badge sample">' + esc(t("common.sample")) + "</span></div></div>" +
         '<div class="card mb-4"><div class="tabs">' + tabs + "</div>" +
+          '<div class="chip-row" role="group" aria-label="' + esc(t("common.grade")) + '">' +
+            '<button class="chip ' + (libState.grade === "all" ? "active" : "") + '" data-lib-grade="all">' + esc(t("common.all")) + "</button>" +
+            Store.grades().map((g) => '<button class="chip ' + (libState.grade === String(g.grade) ? "active" : "") + '" data-lib-grade="' + g.grade + '">' + esc(g.ar) + "</button>").join("") +
+          "</div>" +
           '<div class="row" style="gap:10px">' +
             '<div style="position:relative;flex:1;min-width:200px">' + Icon("search", "") +
               '<input class="input" id="lib-search" placeholder="' + esc(t("library.search")) + '" value="' + esc(libState.q) + '" style="padding-inline-start:38px">' +
@@ -327,6 +332,7 @@
       const sel = root.querySelector("#lib-subject");
       if (sel) sel.addEventListener("change", () => { libState.subject = sel.value; App.render(); });
       root.querySelectorAll("[data-lib-tab]").forEach((b) => b.addEventListener("click", () => { libState.tab = b.getAttribute("data-lib-tab"); App.render(); }));
+      root.querySelectorAll("[data-lib-grade]").forEach((b) => b.addEventListener("click", () => { libState.grade = b.getAttribute("data-lib-grade"); App.render(); }));
     }
   };
 
