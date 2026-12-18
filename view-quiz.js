@@ -55,7 +55,7 @@
 
       return '<div class="page">' +
         '<div class="page-head"><div><h1>' + esc(t("quiz.title")) + '</h1><p class="sub">' + esc(t("quiz.sub")) + "</p></div>" +
-          '<div class="head-actions"><span class="badge sample">' + esc(t("common.sample")) + "</span></div></div>" +
+          '<div class="head-actions">' + (Store.allQuizzes().some((x) => x.sample) ? '<span class="badge sample">' + esc(t("common.sample")) + "</span>" : "") + "</div></div>" +
         '<div class="card mb-4"><div class="row between">' +
           '<div><b>' + esc(t("quiz.quickChallenge")) + '</b><div class="hint">' + esc(t("quiz.quickChallengeSub")) + "</div></div>" +
           '<button class="btn btn-primary" id="quick-challenge">' + Icon("sparkles") + esc(t("quiz.quickChallenge")) + "</button></div></div>" +
