@@ -299,7 +299,7 @@
           '<div class="row tight"><span class="badge ghost">' + esc(Store.subjectName(l.subjectId)) + "</span>" +
           (l.sample ? UI.sampleBadge() : "") + (done ? '<span class="badge ok">' + Icon("check") + "</span>" : "") + "</div>" +
           "<h4>" + esc(L(l, "ar", "en")) + "</h4>" +
-          '<div class="meta"><span>' + esc(Store.gradeName(l.grade)) + "</span><span>·</span><span>" + esc(t("library.duration", { n: num(l.mins || 10) })) + "</span></div>" +
+          '<div class="meta"><span>' + esc(Store.gradeName(l.grade)) + "</span><span>·</span><span>" + esc(t("library.duration", { n: (l.mins ? num(l.mins) : "—") })) + "</span></div>" +
           '<a class="btn btn-sm btn-soft mt-2" href="#/app/lesson/' + l.id + '">' + esc(t("library.readLesson")) + "</a></article>";
       }).join("");
 
@@ -346,12 +346,16 @@
       const body = (getLang() === "ar" ? l.bodyAr : l.bodyEn) || [];
       const bullets = (getLang() === "ar" ? l.bulletsAr : l.bulletsEn) || [];
       const vid = l.videoUrl ? libVideo(l.videoUrl) : null;
+      const slotPanel = l.videoSlot && !vid
+        ? '<div class="card" style="border-style:dashed;background:transparent;margin-bottom:14px"><div class="empty">' + Icon("video") +
+          "<strong>" + esc(t("academy.awaitingLink")) + '</strong><span class="muted" style="max-width:52ch">' + esc(t("academy.videoPending")) + "</span></div></div>"
+        : "";
       const player = vid
         ? (vid.kind === "youtube"
           ? '<div class="skill-player" style="margin-bottom:14px"><iframe src="' + esc(vid.embed) + '?rel=0" title="' + esc(L(l, "ar", "en")) +
             '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>'
           : '<div style="margin-bottom:14px;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line)"><video controls playsinline style="width:100%;display:block" src="' + esc(vid.src) + '"></video></div>')
-        : "";
+        : slotPanel;
 
       return '<div class="page"><div class="page-head"><div>' +
         '<a class="muted" href="#/app/library" style="font-size:.82rem">← ' + esc(t("library.allLessons")) + "</a>" +
@@ -385,7 +389,7 @@
             '<section class="card"><div class="card-head"><h3 class="card-title">' + esc(t("common.details")) + "</h3></div>" +
               '<div class="kv"><span>' + esc(t("common.subject")) + "</span><span>" + esc(Store.subjectName(l.subjectId)) + "</span></div>" +
               '<div class="kv"><span>' + esc(t("common.grade")) + "</span><span>" + esc(Store.gradeName(l.grade)) + "</span></div>" +
-              '<div class="kv"><span>' + esc(t("common.time")) + "</span><span>" + esc(t("library.duration", { n: num(l.mins || 10) })) + "</span></div>" +
+              '<div class="kv"><span>' + esc(t("common.time")) + "</span><span>" + esc(t("library.duration", { n: (l.mins ? num(l.mins) : "—") })) + "</span></div>" +
               '<a class="btn btn-soft btn-block mt-3" href="#/app/quizzes">' + Icon("checkCircle") + esc(t("nav.quizzes")) + "</a></section>" +
           "</aside></div></div>";
     },
