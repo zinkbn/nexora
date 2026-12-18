@@ -315,7 +315,8 @@
           '<div class="kv"><span>' + esc(t("admin.lessonsCount", { n: "" })) + "</span><span>" + num(Store.allLessons().length) + "</span></div>" +
           '<div class="kv"><span>' + esc(t("common.teachers")) + "</span><span>" + num(users.filter((x) => x.role === "teacher").length) + "</span></div>" +
           '<div class="kv"><span>' + esc(t("common.parents")) + "</span><span>" + num(users.filter((x) => x.role === "parent").length) + "</span></div>" +
-          '<div class="kv"><span>' + esc(t("nav.classes")) + "</span><span>" + num(Store.all("classes").length) + "</span></div></section>" +
+          '<div class="kv"><span>' + esc(t("nav.classes")) + "</span><span>" + num(Store.all("classes").length) + "</span></div>" +
+          '<div class="kv"><span>' + esc(t("admin.emptySlots")) + '</span><span class="badge warn">' + num(Store.allLessons().filter((l) => (l.videoSlot || l.type === "video") && !l.videoUrl).length) + "</span></div></section>" +
         '<section class="card"><div class="card-head"><h3 class="card-title">' + esc(t("admin.integrations")) + "</h3></div>" +
           '<p class="hint">' + esc(t("admin.integrationsNote")) + "</p>" +
           '<div class="kv"><span>Supabase (auth + database)</span><span class="badge warn">' + esc(t("common.notConnected")) + "</span></div>" +
