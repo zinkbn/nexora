@@ -66,7 +66,7 @@
             '<div class="task-meta"><span>' + esc(t(l.type === "video" ? "academy.video" : "academy.text")) + "</span><span>·</span><span>" +
             esc(t("library.duration", { n: num(l.mins || 8) })) + "</span>" +
             (l.type === "video" && !l.videoUrl ? "<span>·</span><span>" + esc(t("common.needsService")) + "</span>" : "") + "</div></div>" +
-            (done ? '<span class="badge ok">' + Icon("check") + esc(t("academy.done")) + "</span>" : '<span class="badge ghost">' + esc(t("library.readLesson")) + "</span>") + "</a>";
+            (done ? '<span class="badge ok">' + Icon("check") + esc(t("academy.done")) + "</span>" : '<span class="badge ghost">' + esc(t(l.type === "video" && l.videoUrl ? "library.watchLesson" : "library.readLesson")) + "</span>") + "</a>";
         }).join("");
         return '<section class="card mb-4"><div class="card-head"><h3 class="card-title">' + esc(L(m, "ar", "en")) + "</h3>" +
           '<span class="card-link muted">' + num(m.lessons.length) + " " + esc(t("common.lessons")) + "</span></div>" + rows + "</section>";
