@@ -46,7 +46,7 @@
   /* ---- Sample lessons (illustrative only) ---- */
   const LESSONS = [
     {
-      id: "l-math-s2-linear", grade: 10, subjectId: "math", term: 1, unit: 1, mins: 10, videoUrl: "https://www.youtube.com/watch?v=HL7X6QreRhk", sample: true,
+      id: "l-math-s2-linear", grade: 10, subjectId: "math", term: 1, unit: 1, mins: 46, videoUrl: "https://www.youtube.com/watch?v=SFrZ-xuTZdM", sample: true,
       ar: "حل المعادلات الخطية في متغير واحد",
       en: "Solving linear equations in one variable",
       bodyAr: [
@@ -71,7 +71,7 @@
       ]
     },
     {
-      id: "l-sci-p3-photo", grade: 9, subjectId: "science", term: 1, unit: 2, mins: 45, videoUrl: "https://www.youtube.com/watch?v=Z59aTNj8fU0", sample: true,
+      id: "l-sci-p3-photo", grade: 9, subjectId: "science", term: 1, unit: 2, mins: 32, videoUrl: "https://www.youtube.com/watch?v=XrJKSIj7CYw", sample: true,
       ar: "البناء الضوئي في النبات",
       en: "Photosynthesis in plants",
       bodyAr: [
@@ -121,7 +121,7 @@
       ]
     },
     {
-      id: "l-eng-s2-tenses", grade: 10, subjectId: "english", term: 1, unit: 1, mins: 12, videoUrl: "https://www.youtube.com/watch?v=U3a8730teMk", sample: true,
+      id: "l-eng-s2-tenses", grade: 10, subjectId: "english", term: 1, unit: 1, mins: 32, videoUrl: "https://www.youtube.com/watch?v=7IpIX0lx3tM", sample: true,
       ar: "الأزمنة: المضارع البسيط والمضارع المستمر",
       en: "Present simple vs present continuous",
       bodyAr: [
@@ -138,7 +138,7 @@
       bulletsEn: ["Add s to the verb with he/she/it in present simple.", "Present continuous = am/is/are + verb-ing.", "State verbs like know are rarely used in continuous."]
     },
     {
-      id: "l-chem-s3-bond", grade: 12, subjectId: "chemistry", term: 1, unit: 3, mins: 7, videoUrl: "https://www.youtube.com/watch?v=TqgqQmbQvuU", sample: true,
+      id: "l-chem-s3-bond", grade: 12, subjectId: "chemistry", term: 1, unit: 3, mins: 70, videoUrl: "https://www.youtube.com/watch?v=JrO70584yj0", sample: true,
       ar: "الروابط الكيميائية: الأيونية والتساهمية",
       en: "Chemical bonds: ionic and covalent",
       bodyAr: [
@@ -155,7 +155,7 @@
       bulletsEn: ["Metals lose electrons (cations).", "Non-metals gain electrons (anions).", "Covalent bonds can be polar or non-polar."]
     },
     {
-      id: "l-soc-p2-geo", grade: 8, subjectId: "social", term: 1, unit: 1, mins: 12, videoUrl: "https://www.youtube.com/watch?v=cbI71PFmOSE", sample: true,
+      id: "l-soc-p2-geo", grade: 8, subjectId: "social", term: 1, unit: 1, mins: 45, videoUrl: "https://www.youtube.com/watch?v=FhYBN3E9DmI", sample: true,
       ar: "موقع مصر الجغرافي وأثره",
       en: "Egypt's geographic position and its impact",
       bodyAr: [
@@ -172,7 +172,7 @@
       bulletsEn: ["Astronomically between 22° and 31° north.", "Mild winters, hot dry summers.", "The position made Egypt a hub of world trade."]
     },
     {
-      id: "l-ict-p1-computer", grade: 7, subjectId: "ict", term: 1, unit: 1, mins: 11, videoUrl: "https://www.youtube.com/watch?v=kiRd-o5cpeg", sample: true,
+      id: "l-ict-p1-computer", grade: 7, subjectId: "ict", term: 1, unit: 1, mins: 41, videoUrl: "https://www.youtube.com/watch?v=EmVOTuGMBp0", sample: true,
       ar: "مكونات الحاسب الأساسية",
       en: "Basic computer components",
       bodyAr: [
@@ -189,7 +189,7 @@
       bulletsEn: ["RAM is volatile.", "The CPU executes instructions.", "The operating system manages hardware and programs."]
     },
     {
-      id: "l-phys-s3-newton", grade: 12, subjectId: "physics", term: 1, unit: 2, mins: 11, videoUrl: "https://www.youtube.com/watch?v=0YRzkblUbTM", sample: true,
+      id: "l-phys-s3-newton", grade: 12, subjectId: "physics", term: 1, unit: 2, mins: 49, videoUrl: "https://www.youtube.com/watch?v=kx8H2LUpykw", sample: true,
       ar: "قوانين نيوتن للحركة",
       en: "Newton's laws of motion",
       bodyAr: [
@@ -206,7 +206,7 @@
       bulletsEn: ["Force is a vector.", "The unit is the newton.", "Mass is constant; weight changes with gravity."]
     },
     {
-      id: "l-bio-p3-cell", grade: 9, subjectId: "biology", term: 1, unit: 1, mins: 38, videoUrl: "https://www.youtube.com/watch?v=VeHeUAbl5Xk", sample: true,
+      id: "l-bio-p3-cell", grade: 9, subjectId: "biology", term: 1, unit: 1, mins: 43, videoUrl: "https://www.youtube.com/watch?v=88Bjb0ZJT8g", sample: true,
       ar: "الخلية: وحدة بناء الكائن الحي",
       en: "The cell: unit of life",
       bodyAr: [
@@ -223,7 +223,7 @@
       bulletsEn: ["Mitochondria are the power house.", "The plasma membrane controls what enters and leaves.", "Ribosomes build proteins."]
     },
     {
-      id: "l-math-p2-fractions", grade: 8, subjectId: "math", term: 1, unit: 2, mins: 9, videoUrl: "https://www.youtube.com/watch?v=WGEvh0HWCmE", sample: true,
+      id: "l-math-p2-fractions", grade: 8, subjectId: "math", term: 1, unit: 2, mins: 37, videoUrl: "https://www.youtube.com/watch?v=BFmXcH3ctu8", sample: true,
       ar: "جمع وطرح الكسور",
       en: "Adding and subtracting fractions",
       bodyAr: [
@@ -240,7 +240,7 @@
       bulletsEn: ["Never add the denominators.", "Unify denominators first.", "Always simplify the answer."]
     },
     {
-      id: "l-ar-s2-rhetoric", grade: 10, subjectId: "arabic", term: 1, unit: 2, mins: 8, videoUrl: "https://www.youtube.com/watch?v=ZoMNu44sr5Q", sample: true,
+      id: "l-ar-s2-rhetoric", grade: 10, subjectId: "arabic", term: 1, unit: 2, mins: 42, videoUrl: "https://www.youtube.com/watch?v=13EWls3Jf58", sample: true,
       ar: "التشبيه والاستعارة",
       en: "Simile and metaphor",
       bodyAr: [
@@ -888,7 +888,7 @@
                        "Solving an equation means finding the value of the variable that makes the sentence true. In x + 3 = 7, x = 4 makes it true."]
             },
             {
-              id: "co-algebra-1-2", type: "video", mins: 6, videoUrl: "https://www.youtube.com/watch?v=KKvifHpJAo8",
+              id: "co-algebra-1-2", type: "video", mins: 38, videoUrl: "https://www.youtube.com/watch?v=pnCcFp8fG1w",
               ar: "فيديو: خطوات عزل المتغير", en: "Video: isolating the variable",
               bodyAr: ["الفيديو يشرح الخطوات الأربع لعزل المتغير: التبسيط، ثم نقل الحدود، ثم القسمة على المعامل، ثم التحقق بالتعويض."],
               bodyEn: ["The video walks through the four steps of isolating a variable: simplify, move terms, divide by the coefficient, then check by substitution."]
@@ -907,7 +907,7 @@
                        "Example: 2(x + 3) = 14 → 2x + 6 = 14 → 2x = 8 → x = 4."]
             },
             {
-              id: "co-algebra-2-2", type: "video", mins: 18, videoUrl: "https://www.youtube.com/watch?v=sHZGblsIizo",
+              id: "co-algebra-2-2", type: "video", mins: 44, videoUrl: "https://www.youtube.com/watch?v=J9LKmEFjJac",
               ar: "فيديو: حل مسائل كلامية", en: "Video: solving word problems",
               bodyAr: ["تحويل المسألة الكلامية إلى معادلة: حدد المجهول، اكتب العلاقة، حل، ثم تحقق من منطقية الناتج."],
               bodyEn: ["Turning a word problem into an equation: name the unknown, write the relationship, solve, then check that the answer makes sense."]
@@ -934,7 +934,7 @@
                        "The nucleus carries the genetic material, and mitochondria release energy."]
             },
             {
-              id: "co-science-1-2", type: "video", mins: 7, videoUrl: "https://www.youtube.com/watch?v=QBRBsCzoqpA",
+              id: "co-science-1-2", type: "video", mins: 43, videoUrl: "https://www.youtube.com/watch?v=88Bjb0ZJT8g",
               ar: "فيديو: رحلة داخل الخلية", en: "Video: a tour inside the cell",
               bodyAr: ["جولة مرئية في مكونات الخلية ووظيفة كل جزء."],
               bodyEn: ["A visual tour of the cell's parts and what each one does."]
@@ -974,7 +974,7 @@
                        "With he/she/it we add s to the verb."]
             },
             {
-              id: "co-english-1-2", type: "video", mins: 8, videoUrl: "https://www.youtube.com/watch?v=L3KtpO2XUtU",
+              id: "co-english-1-2", type: "video", mins: 15, videoUrl: "https://www.youtube.com/watch?v=WlZa-z3iEcc",
               ar: "فيديو: البسيط أم المستمر؟", en: "Video: simple or continuous?",
               bodyAr: ["متى نستخدم كل زمن، وأهم الكلمات الدالة عليه."],
               bodyEn: ["When to use each tense, and the time markers that signal them."]
