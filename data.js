@@ -46,54 +46,42 @@
   /* ---- Sample lessons (illustrative only) ---- */
   const LESSONS = [
     {
-      id: "l-math-s2-linear", grade: 10, subjectId: "math", term: 1, unit: 1, mins: 46, videoUrl: "https://www.youtube.com/watch?v=SFrZ-xuTZdM", sample: true,
+      id: "l-math-s2-linear", grade: 10, subjectId: "math", term: 1, unit: 1, mins: 46, videoUrl: "https://www.youtube.com/watch?v=SFrZ-xuTZdM", sample: false,
       ar: "حل المعادلة من الدرجة الثانية في متغير واحد",
       en: "Solving a quadratic equation in one variable",
       bodyAr: [
-        "المعادلة الخطية في متغير واحد هي معادلة على الصورة ax + b = c، حيث a لا يساوي صفرًا.",
-        "الهدف من الحل هو عزل المتغير x في طرف واحد. نستخدم عمليات متكافئة: نجمع أو نطرح نفس العدد من الطرفين، ثم نقسم على معامل x.",
-        "خطوات الحل: 1) بسّط كل طرف. 2) اجمع حدود x في طرف والأعداد في الطرف الآخر. 3) اقسم على معامل x. 4) تحقق بالتعويض في المعادلة الأصلية."
+        "هذا الدرس مخصص لحل معادلة من الدرجة الثانية في متغير واحد، وهي معادلة يظهر فيها المتغير مرفوعًا للأس الثاني.",
+        "الفيديو هو أول درس رياضيات للصف الأول الثانوي في المنهج الحالي، ويشرح طريقة الحل خطوة بخطوة.",
+        "بعد الدرس يستطيع الطالب التعرف على شكل المعادلة التربيعية وبدء حلها بالطريقة التي يعرضها الفيديو.",
+        "الشرح الكامل والأمثلة في الفيديو أعلى الصفحة."
       ],
-      bulletsAr: [
-        "المعادلة المتكافئة تحافظ على نفس مجموعة الحل.",
-        "القسمة على صفر غير معرّفة، لذلك نتحقق أن معامل x ≠ 0.",
-        "التحقق بالتعويض خطوة أساسية لا تُهمل."
-      ],
+      bulletsAr: [],
       bodyEn: [
-        "A linear equation in one variable has the form ax + b = c, where a is not zero.",
-        "The goal is to isolate x on one side using equivalent operations: add or subtract the same number on both sides, then divide by the coefficient of x.",
-        "Steps: 1) simplify each side; 2) gather x-terms on one side and numbers on the other; 3) divide by the coefficient of x; 4) check by substituting back."
+        "This lesson covers solving a quadratic equation in one variable, where the variable appears raised to the second power.",
+        "The video is the first mathematics lesson of the current first-year secondary curriculum and works through the method step by step.",
+        "After it, the student should recognise the form of a quadratic equation and start solving it the way the video shows.",
+        "The full explanation and worked examples are in the video at the top of the page."
       ],
-      bulletsEn: [
-        "Equivalent equations keep the same solution set.",
-        "Division by zero is undefined, so the coefficient of x must not be zero.",
-        "Substituting back to check is a required step."
-      ]
+      bulletsEn: [],
     },
     {
-      id: "l-sci-p3-photo", grade: 8, subjectId: "science", term: 1, unit: 2, mins: 32, videoUrl: "https://www.youtube.com/watch?v=XrJKSIj7CYw", sample: true,
+      id: "l-sci-p3-photo", grade: 8, subjectId: "science", term: 1, unit: 2, mins: 32, videoUrl: "https://www.youtube.com/watch?v=XrJKSIj7CYw", sample: false,
       ar: "البناء الضوئي في النبات",
       en: "Photosynthesis in plants",
       bodyAr: [
-        "البناء الضوئي عملية تصنع فيها النباتات الغذاء من ثاني أكسيد الكربون والماء باستخدام ضوء الشمس.",
-        "يحدث داخل البلاستيدات الخضراء التي تحتوي على الكلوروفيل، وهو الصباغ الذي يمتص الضوء.",
-        "النواتج: الجلوكوز (غذاء النبات) والأكسجين الذي يُطلق في الهواء."
+        "هذا الدرس عن البناء الضوئي في النبات: كيف تصنع النبتة غذاءها.",
+        "الفيديو هو الدرس الأول من الوحدة الثالثة في منهج العلوم للصف الثاني الإعدادي.",
+        "بعد الدرس يستطيع الطالب شرح فكرة البناء الضوئي كما عرضها الفيديو.",
+        "الشرح الكامل في الفيديو أعلى الصفحة."
       ],
-      bulletsAr: [
-        "المعادلة العامة: ماء + ثاني أكسيد كربون + ضوء ← جلوكوز + أكسجين.",
-        "الكلوروفيل يمتص الضوء الأخضر أقل من غيره، لذلك تبدو النباتات خضراء.",
-        "البناء الضوئي يحوّل الطاقة الضوئية إلى طاقة كيميائية."
-      ],
+      bulletsAr: [],
       bodyEn: [
-        "Photosynthesis is how plants make food from carbon dioxide and water using sunlight.",
-        "It happens inside chloroplasts, which contain chlorophyll, the pigment that absorbs light.",
-        "Products: glucose (plant food) and oxygen, released into the air."
+        "This lesson is about photosynthesis in plants: how a plant makes its own food.",
+        "The video is the first lesson of unit three in the second-year preparatory science curriculum.",
+        "After it, the student should be able to explain photosynthesis as the video presents it.",
+        "The full explanation is in the video at the top of the page."
       ],
-      bulletsEn: [
-        "Overall: water + carbon dioxide + light → glucose + oxygen.",
-        "Chlorophyll absorbs green light least, which is why leaves look green.",
-        "Photosynthesis converts light energy into chemical energy."
-      ]
+      bulletsEn: [],
     },
     {
       id: "l-ar-p1-grammar", grade: 7, subjectId: "arabic", term: 1, unit: 1, mins: 16, videoUrl: "https://www.youtube.com/watch?v=RiUQ7-s-tm8", sample: true,
@@ -138,89 +126,99 @@
       bulletsEn: ["Add s to the verb with he/she/it in present simple.", "Present continuous = am/is/are + verb-ing.", "State verbs like know are rarely used in continuous."]
     },
     {
-      id: "l-chem-s3-bond", grade: 7, subjectId: "science", term: 1, unit: 3, mins: 70, videoUrl: "https://www.youtube.com/watch?v=JrO70584yj0", sample: true,
+      id: "l-chem-s3-bond", grade: 7, subjectId: "science", term: 1, unit: 3, mins: 70, videoUrl: "https://www.youtube.com/watch?v=JrO70584yj0", sample: false,
       ar: "الروابط الكيميائية: الأيونية والتساهمية",
       en: "Chemical bonds: ionic and covalent",
       bodyAr: [
-        "الرابطة الأيونية تنشأ من انتقال إلكترونات بين فلز ولا فلز، فيتكوّن أيون موجب وأيون سالب يتجاذبان.",
-        "الرابطة التساهمية تنشأ من مشاركة زوج إلكترونات بين ذرتين لافلزيتين.",
-        "المركبات الأيونية تذوب في الماء وتوصل الكهرباء، بينما معظم التساهمية لا تفعل ذلك."
+        "هذا الدرس يعرض نوعي الروابط الكيميائية: الرابطة الأيونية والرابطة التساهمية.",
+        "الفيديو هو الدرس الرابع في منهج العلوم للصف الأول الإعدادي.",
+        "بعد الدرس يستطيع الطالب التمييز بين الرابطتين كما شرحهما الفيديو.",
+        "الشرح الكامل في الفيديو أعلى الصفحة."
       ],
-      bulletsAr: ["الفلزات تفقد إلكترونات (كاتيون).", "اللافلزات تكسب إلكترونات (أنيون).", "الرابطة التساهمية قد تكون قطبية أو غير قطبية."],
+      bulletsAr: [],
       bodyEn: [
-        "Ionic bonds form when electrons transfer between a metal and a non-metal, creating oppositely charged ions that attract.",
-        "Covalent bonds form when two non-metal atoms share an electron pair.",
-        "Ionic compounds dissolve in water and conduct electricity; most covalent ones do not."
+        "This lesson presents the two kinds of chemical bond: the ionic bond and the covalent bond.",
+        "The video is the fourth lesson in the first-year preparatory science curriculum.",
+        "After it, the student should be able to tell the two bonds apart as the video explains them.",
+        "The full explanation is in the video at the top of the page."
       ],
-      bulletsEn: ["Metals lose electrons (cations).", "Non-metals gain electrons (anions).", "Covalent bonds can be polar or non-polar."]
+      bulletsEn: [],
     },
     {
-      id: "l-soc-p2-geo", grade: 8, subjectId: "social", term: 1, unit: 1, mins: 45, videoUrl: "https://www.youtube.com/watch?v=FhYBN3E9DmI", sample: true,
+      id: "l-soc-p2-geo", grade: 8, subjectId: "social", term: 1, unit: 1, mins: 45, videoUrl: "https://www.youtube.com/watch?v=FhYBN3E9DmI", sample: false,
       ar: "موقع ومظاهر سطح قارتي آسيا وأوروبا",
       en: "Location and landforms of Asia and Europe",
       bodyAr: [
-        "تقع مصر في الركن الشمالي الشرقي من قارة أفريقيا، ويحدها البحر المتوسط شمالًا والبحر الأحمر شرقًا.",
-        "موقع مصر جعلها جسرًا بين أفريقيا وآسيا وأوروبا، وهو ما أثر في التجارة والثقافة عبر التاريخ.",
-        "قناة السويس مثال حديث على أهمية الموقع في التجارة العالمية."
+        "هذا الدرس عن موقع قارتي آسيا وأوروبا ومظاهر سطحهما.",
+        "الفيديو من منهج الدراسات الاجتماعية للصف الثاني الإعدادي في المنهج الجديد.",
+        "بعد الدرس يستطيع الطالب وصف موقع القارتين وأهم مظاهر السطح كما يعرضها الفيديو.",
+        "الشرح الكامل في الفيديو أعلى الصفحة."
       ],
-      bulletsAr: ["الموقع الفلكي بين خطي عرض 22 و31 شمالًا.", "المناخ معتدل شتاءً حار جاف صيفًا.", "الموقع جعل مصر مركزًا للتجارة العالمية."],
+      bulletsAr: [],
       bodyEn: [
-        "Egypt sits in the north-east corner of Africa, bordered by the Mediterranean to the north and the Red Sea to the east.",
-        "Its position made it a bridge between Africa, Asia and Europe, shaping trade and culture through history.",
-        "The Suez Canal is a modern example of how much that position matters to global trade."
+        "This lesson covers the location of Asia and Europe and the main features of their surface.",
+        "The video is from the second-year preparatory social studies curriculum.",
+        "After it, the student should be able to describe where the two continents lie and their main landforms as the video shows.",
+        "The full explanation is in the video at the top of the page."
       ],
-      bulletsEn: ["Astronomically between 22° and 31° north.", "Mild winters, hot dry summers.", "The position made Egypt a hub of world trade."]
+      bulletsEn: [],
     },
     {
-      id: "l-ict-p1-computer", grade: 7, subjectId: "ict", term: 1, unit: 1, mins: 41, videoUrl: "https://www.youtube.com/watch?v=EmVOTuGMBp0", sample: true,
+      id: "l-ict-p1-computer", grade: 7, subjectId: "ict", term: 1, unit: 1, mins: 41, videoUrl: "https://www.youtube.com/watch?v=EmVOTuGMBp0", sample: false,
       ar: "التكنولوجيا الخضراء",
       en: "Green technology",
       bodyAr: [
-        "يتكون الحاسب من مكونات مادية (Hardware) وبرمجية (Software).",
-        "وحدة المعالجة المركزية CPU هي عقل الحاسب، والذاكرة العشوائية RAM ذاكرة مؤقتة تفقد محتواها عند إغلاق الجهاز.",
-        "التخزين الدائم مثل القرص الصلب يحتفظ بالبيانات بعد الإغلاق."
+        "هذا الدرس عن التكنولوجيا الخضراء.",
+        "الفيديو هو الدرس الأول في مادة الكمبيوتر وتكنولوجيا المعلومات للصف الأول الإعدادي.",
+        "بعد الدرس يستطيع الطالب شرح معنى التكنولوجيا الخضراء كما ورد في الفيديو.",
+        "الشرح الكامل في الفيديو أعلى الصفحة."
       ],
-      bulletsAr: ["RAM ذاكرة مؤقتة.", "CPU تنفذ التعليمات.", "نظام التشغيل برنامج يدير العتاد والبرامج."],
+      bulletsAr: [],
       bodyEn: [
-        "A computer has hardware and software.",
-        "The CPU is the brain; RAM is temporary memory that loses its contents when the device shuts down.",
-        "Permanent storage such as a hard disk keeps data after shutdown."
+        "This lesson is about green technology.",
+        "The video is the first lesson in the first-year preparatory computer and ICT course.",
+        "After it, the student should be able to explain what green technology means as the video sets it out.",
+        "The full explanation is in the video at the top of the page."
       ],
-      bulletsEn: ["RAM is volatile.", "The CPU executes instructions.", "The operating system manages hardware and programs."]
+      bulletsEn: [],
     },
     {
-      id: "l-phys-s3-newton", grade: 10, subjectId: "physics", term: 1, unit: 2, mins: 49, videoUrl: "https://www.youtube.com/watch?v=kx8H2LUpykw", sample: true,
+      id: "l-phys-s3-newton", grade: 10, subjectId: "physics", term: 1, unit: 2, mins: 49, videoUrl: "https://www.youtube.com/watch?v=kx8H2LUpykw", sample: false,
       ar: "قوانين نيوتن للحركة",
       en: "Newton's laws of motion",
       bodyAr: [
-        "القانون الأول: الجسم الساكن يبقى ساكنًا، والمتحرك بسرعة ثابتة يبقى كذلك، ما لم تؤثر عليه قوة محصلة.",
-        "القانون الثاني: القوة المحصلة تساوي الكتلة مضروبة في العجلة (F = ma).",
-        "القانون الثالث: لكل فعل رد فعل مساوٍ له في المقدار ومضاد له في الاتجاه."
+        "هذا الدرس عن قوانين نيوتن للحركة.",
+        "الفيديو من مقرر الفيزياء للصف الأول الثانوي ويشرح قوانين نيوتن.",
+        "بعد الدرس يستطيع الطالب ذكر القوانين وتطبيقها على أمثلة كما في الفيديو.",
+        "الشرح الكامل في الفيديو أعلى الصفحة."
       ],
-      bulletsAr: ["القوة كمية متجهة.", "الوحدة نيوتن.", "الكتلة ثابتة، والوزن يتغير بتغير الجاذبية."],
+      bulletsAr: [],
       bodyEn: [
-        "First law: an object at rest stays at rest and one in motion keeps moving at constant velocity unless a net force acts.",
-        "Second law: net force equals mass times acceleration (F = ma).",
-        "Third law: every action has an equal and opposite reaction."
+        "This lesson is about Newton's laws of motion.",
+        "The video is from the first-year secondary physics course and explains Newton's laws.",
+        "After it, the student should be able to state the laws and apply them to examples as the video does.",
+        "The full explanation is in the video at the top of the page."
       ],
-      bulletsEn: ["Force is a vector.", "The unit is the newton.", "Mass is constant; weight changes with gravity."]
+      bulletsEn: [],
     },
     {
-      id: "l-bio-p3-cell", grade: 7, subjectId: "science", term: 1, unit: 1, mins: 43, videoUrl: "https://www.youtube.com/watch?v=88Bjb0ZJT8g", sample: true,
+      id: "l-bio-p3-cell", grade: 7, subjectId: "science", term: 1, unit: 1, mins: 43, videoUrl: "https://www.youtube.com/watch?v=88Bjb0ZJT8g", sample: false,
       ar: "الخلية: وحدة بناء الكائن الحي",
       en: "The cell: unit of life",
       bodyAr: [
-        "الخلية هي أصغر وحدة تركيبية ووظيفية في الكائن الحي.",
-        "الخلية النباتية تحتوي على جدار خلوي وبلاستيدات خضراء، أما الخلية الحيوانية فلا تحتوي عليهما.",
-        "النواة تحتوي على المادة الوراثية DNA وتنظم نشاط الخلية."
+        "هذا الدرس عن الخلية بوصفها وحدة بناء الكائن الحي.",
+        "الفيديو هو الدرس الأول من الوحدة الثالثة في منهج العلوم للصف الأول الإعدادي.",
+        "بعد الدرس يستطيع الطالب وصف الخلية ومكانها في بناء الكائن الحي كما يعرضها الفيديو.",
+        "الشرح الكامل في الفيديو أعلى الصفحة."
       ],
-      bulletsAr: ["الميتوكوندريا مركز الطاقة.", "الغشاء البلازمي ينظم دخول وخروج المواد.", "الرايبوسومات تبني البروتين."],
+      bulletsAr: [],
       bodyEn: [
-        "The cell is the smallest structural and functional unit of a living organism.",
-        "Plant cells have a cell wall and chloroplasts; animal cells do not.",
-        "The nucleus holds DNA and controls cell activity."
+        "This lesson is about the cell as the building unit of a living organism.",
+        "The video is the first lesson of unit three in the first-year preparatory science curriculum.",
+        "After it, the student should be able to describe the cell and its place in the organism's structure as the video shows.",
+        "The full explanation is in the video at the top of the page."
       ],
-      bulletsEn: ["Mitochondria are the power house.", "The plasma membrane controls what enters and leaves.", "Ribosomes build proteins."]
+      bulletsEn: [],
     },
     {
       id: "l-math-p2-fractions", grade: 8, subjectId: "math", term: 1, unit: 2, mins: 37, videoUrl: "https://www.youtube.com/watch?v=BFmXcH3ctu8", sample: true,
