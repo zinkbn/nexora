@@ -84,46 +84,42 @@
       bulletsEn: [],
     },
     {
-      id: "l-ar-p1-grammar", grade: 7, subjectId: "arabic", term: 1, unit: 1, mins: 16, videoUrl: "https://www.youtube.com/watch?v=RiUQ7-s-tm8", sample: true,
+      id: "l-ar-p1-grammar", grade: 7, subjectId: "arabic", term: 1, unit: 1, mins: 16, videoUrl: "https://www.youtube.com/watch?v=RiUQ7-s-tm8", sample: false,
       ar: "الجملة الاسمية والفعلية",
       en: "Nominal and verbal sentences",
       bodyAr: [
-        "الجملة في العربية نوعان: جملة اسمية تبدأ باسم، وجملة فعلية تبدأ بفعل.",
-        "الجملة الاسمية تتكون من مبتدأ وخبر، مثل: العلمُ نورٌ.",
-        "الجملة الفعلية تتكون من فعل وفاعل ومفعول به أحيانًا، مثل: كتبَ الطالبُ الدرسَ."
+        "هذا الدرس في النحو عن نوعي الجملة في العربية: الجملة الاسمية التي تبدأ باسم، والجملة الفعلية التي تبدأ بفعل.",
+        "الفيديو هو الدرس الثالث في النحو للصف الأول الإعدادي، ويشرح الجملتين مع إعراب ما فيهما.",
+        "بعد الدرس يستطيع الطالب تمييز الجملة الاسمية من الفعلية وإعراب أركان كل منهما كما في الفيديو.",
+        "الشرح الكامل والأمثلة في الفيديو أعلى الصفحة."
       ],
-      bulletsAr: [
-        "المبتدأ مرفوع والخبر مرفوع.",
-        "الفاعل مرفوع دائمًا.",
-        "المفعول به منصوب."
-      ],
+      bulletsAr: [],
       bodyEn: [
-        "Arabic sentences are either nominal (starting with a noun) or verbal (starting with a verb).",
-        "A nominal sentence is subject (mubtada) + predicate (khabar), e.g. العلمُ نورٌ.",
-        "A verbal sentence is verb + doer + optional object, e.g. كتبَ الطالبُ الدرسَ."
+        "This grammar lesson covers the two kinds of Arabic sentence: the nominal sentence, which begins with a noun, and the verbal sentence, which begins with a verb.",
+        "The video is lesson three of the first-year preparatory grammar course and explains both, including the case endings of their parts.",
+        "After it, the student should be able to tell a nominal sentence from a verbal one and parse the parts of each as the video does.",
+        "The full explanation and examples are in the video at the top of the page."
       ],
-      bulletsEn: [
-        "Mubtada and khabar are both in the nominative case.",
-        "The doer (fa'il) is always nominative.",
-        "The object (maf'ul bihi) is accusative."
-      ]
+      bulletsEn: [],
     },
     {
-      id: "l-eng-s2-tenses", grade: 10, subjectId: "english", term: 1, unit: 1, mins: 32, videoUrl: "https://www.youtube.com/watch?v=7IpIX0lx3tM", sample: true,
+      id: "l-eng-s2-tenses", grade: 10, subjectId: "english", term: 1, unit: 1, mins: 32, videoUrl: "https://www.youtube.com/watch?v=7IpIX0lx3tM", sample: false,
       ar: "الأزمنة: المضارع البسيط والمضارع المستمر",
       en: "Present simple vs present continuous",
       bodyAr: [
-        "المضارع البسيط يُستخدم للعادات والحقائق: He studies every day.",
-        "المضارع المستمر يُستخدم لأمر يحدث الآن أو ترتيب مؤكد: He is studying now.",
-        "كلمات مثل every day, usually ترشدك للمضارع البسيط، و now, at the moment للمستمر."
+        "هذا الدرس عن المضارع البسيط في اللغة الإنجليزية.",
+        "الفيديو من الوحدة الثامنة في منهج الصف الأول الثانوي، ويشرح المضارع البسيط وقواعده.",
+        "بعد الدرس يستطيع الطالب تكوين جمل صحيحة بالمضارع البسيط كما في الفيديو.",
+        "الشرح الكامل في الفيديو أعلى الصفحة."
       ],
-      bulletsAr: ["أضف s للفعل مع he/she/it في المضارع البسيط.", "المضارع المستمر: am/is/are + فعل + ing.", "أفعال الحالة مثل know لا تُستخدم عادة في المستمر."],
+      bulletsAr: [],
       bodyEn: [
-        "Present simple is for habits and facts: He studies every day.",
-        "Present continuous is for actions happening now or fixed arrangements: He is studying now.",
-        "Time markers like every day and usually point to simple; now and at the moment point to continuous."
+        "This lesson is about the present simple in English.",
+        "The video is from unit eight of the first-year secondary course and explains the present simple and its rules.",
+        "After it, the student should be able to form correct present simple sentences as the video shows.",
+        "The full explanation is in the video at the top of the page."
       ],
-      bulletsEn: ["Add s to the verb with he/she/it in present simple.", "Present continuous = am/is/are + verb-ing.", "State verbs like know are rarely used in continuous."]
+      bulletsEn: [],
     },
     {
       id: "l-chem-s3-bond", grade: 7, subjectId: "science", term: 1, unit: 3, mins: 70, videoUrl: "https://www.youtube.com/watch?v=JrO70584yj0", sample: false,
@@ -255,29 +251,23 @@
       bulletsEn: ["A simile has four parts.", "Metaphor can be explicit or implied.", "Metaphor usually lands harder than a plain simile."]
     },
     {
-      id: "l-phil-s3-logic", grade: 12, subjectId: "philosophy", term: 1, unit: 1, mins: 31, videoUrl: "https://www.youtube.com/watch?v=aBTEdSNnIko", sample: true,
+      id: "l-phil-s3-logic", grade: 12, subjectId: "philosophy", term: 1, unit: 1, mins: 31, videoUrl: "https://www.youtube.com/watch?v=aBTEdSNnIko", sample: false,
       ar: "مبادئ المنطق: القياس",
       en: "Logic basics: the syllogism",
       bodyAr: [
-        "القياس استدلال يتكوّن من مقدمتين ونتيجة تلزم عنهما.",
-        "مثال: كل إنسان فانٍ، سقراط إنسان، إذن سقراط فانٍ.",
-        "صحة القياس تعتمد على صحة المقدمات وصحة الشكل المنطقي معًا."
+        "هذا الدرس في المنطق عن القياس، وهو استدلال ينتقل فيه الذهن من مقدمتين إلى نتيجة تلزم عنهما.",
+        "الفيديو هو الدرس الخامس في مقرر المنطق للصف الثالث الثانوي، ويشرح القياس بوصفه استدلالًا غير مباشر.",
+        "بعد الدرس يستطيع الطالب التعرف على صورة القياس وتمييز مقدماته من نتيجته كما يعرضها الفيديو.",
+        "الشرح الكامل والأمثلة في الفيديو أعلى الصفحة."
       ],
-      bulletsAr: ["المقدمة الكبرى تحتوي الحد الأكبر.", "المقدمة الصغرى تحتوي الحد الأصغر.", "النتيجة تربط بينهما."],
+      bulletsAr: [],
       bodyEn: [
-        "A syllogism is an argument with two premises and a conclusion that follows from them.",
-        "Example: all humans are mortal; Socrates is human; therefore Socrates is mortal.",
-        "A sound argument needs true premises and a valid form."
+        "This logic lesson is about the syllogism: reasoning that moves from two premises to a conclusion that follows from them.",
+        "The video is lesson five of the third-year secondary logic course and explains the syllogism as indirect inference.",
+        "After it, the student should be able to recognise the form of a syllogism and tell its premises from its conclusion as the video shows.",
+        "The full explanation and examples are in the video at the top of the page."
       ],
-      bulletsEn: ["The major premise holds the major term.", "The minor premise holds the minor term.", "The conclusion links them."]
-    }
-,
-    {
-      id: "l-g1-arabic", grade: 1, subjectId: "arabic", term: 1, unit: 1, mins: 24, videoUrl: "https://www.youtube.com/watch?v=gb_-8cRO3Qs", sample: false, videoSlot: true,
-      ar: "اللغة العربية",
-      en: "Arabic",
-      bodyAr: ["هذا الدرس مخصص لمادة اللغة العربية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Arabic. No video link has been added yet; the player appears here as soon as the link is added."]
+      bulletsEn: [],
     },
     {
       id: "l-g1-english", grade: 1, subjectId: "english", term: 1, unit: 1, mins: 15, videoUrl: "https://www.youtube.com/watch?v=OfMmXNrrp-g", sample: false, videoSlot: true,
