@@ -508,6 +508,77 @@
       try { return localStorage.getItem("nexora.geminiKey") || ""; } catch (e) { return ""; }
     },
 
+    assistantModel() { try { return localStorage.getItem("nexora.geminiModel") || ""; } catch (e) { return ""; } },
+    setAssistantModel(m) { try { if (m) localStorage.setItem("nexora.geminiModel", m); else localStorage.removeItem("nexora.geminiModel"); } catch (e) {} },
+
+    /* Ask the API which models this key may use, so a renamed or retired model cannot break the page. */
+    async geminiPickModel(key) {
+      const cached = this.assistantModel();
+      if (cached) return cached;
+      /* Used only when ListModels itself cannot be reached. Keep this short and current. */
+      const FALLBACK = ["gemini-2.5-flash", "gemini-2.0-flash"];
+      let list = [];
+      try {
+        const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key=" + encodeURIComponent(key));
+        if (res.ok) {
+          const data = await res.json();
+          list = (data.models || [])
+            .filter((m) => (m.supportedGenerationMethods || []).indexOf("generateContent") > -1)
+            .map((m) => String(m.name || "").replace(/^models\//, ""))
+            .filter((n) => n && !/embedding|aqa|imagen|veo|tts|live|audio|image|vision/i.test(n));
+        }
+      } catch (e) { list = []; }
+      if (!list.length) list = FALLBACK.slice();
+      const score = (n) => {
+        const v = parseFloat((n.match(/gemini-(\d+(?:\.\d+)?)/) || [0, 0])[1]) || 0;
+        const kind = /flash/.test(n) ? 2 : (/pro/.test(n) ? 1 : 0);
+        const lite = /lite/.test(n) ? -1 : 0;
+        return v * 10 + kind + lite;
+      };
+      list.sort((a, b) => score(b) - score(a));
+      const pick = list[0];
+      this.setAssistantModel(pick);
+      return pick;
+    },
+
+    geminiErrorText(status, msg) {
+      const m = String(msg || "");
+      if (status === 400 || status === 401 || status === 403) {
+        if (/api key not valid|api_key_invalid|invalid api key|api key expired/i.test(m)) return t("assistant.errKey");
+        return t("assistant.errKeyGeneric") + (m ? " (" + m + ")" : "");
+      }
+      if (status === 429) return t("assistant.errQuota");
+      if (status === 404) return t("assistant.errModel");
+      if (status >= 500) return t("assistant.errServer");
+      return t("assistant.callFailed") + " " + (m || ("HTTP " + status));
+    },
+
+    async geminiPost(key, model, body) {
+      const url = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(key);
+      let res = null;
+      try {
+        res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      } catch (e) {
+        const err = new Error(t("assistant.errNetwork")); err.kind = "network"; throw err;
+      }
+      if (res.ok) {
+        let data = null;
+        try { data = await res.json(); } catch (e) { data = null; }
+        const cand = data && data.candidates && data.candidates[0];
+        const parts = (cand && cand.content && cand.content.parts) || [];
+        const text = parts.map((p) => p.text || "").join("").trim();
+        if (text) return text;
+        const blocked = cand && cand.finishReason;
+        const err = new Error(t("assistant.emptyAnswer") + (blocked ? " (" + blocked + ")" : ""));
+        err.kind = "empty"; err.status = res.status; throw err;
+      }
+      let msg = "";
+      try { const j = JSON.parse(await res.text()); msg = (j.error && j.error.message) || ""; } catch (e) { msg = ""; }
+      const err = new Error(this.geminiErrorText(res.status, msg));
+      err.kind = "http"; err.status = res.status; err.raw = msg;
+      throw err;
+    },
+
     async geminiAnswer(key, history, question) {
       const subjects = Store.subjects().map((x) => x.ar).join("، ");
       const sys = "أنت «نيكسورا AI»، مساعد دراسي داخل منصة تعليمية مصرية تغطي من الصف الأول الابتدائي حتى الثالث الثانوي. " +
@@ -515,8 +586,8 @@
         "إن سأل المستخدم عن شيء خارج الدراسة، أعده بلطف إلى ما يمكنك مساعدته فيه. لا تخترع مصادر أو أرقام صفحات أو معلومات لا تعرفها.";
       const contents = [];
       (history || []).slice(-6).forEach((m) => {
-        const role = m.role === "user" ? "user" : "model";
-        if (m.text) contents.push({ role: role, parts: [{ text: String(m.text) }] });
+        if (!m.text) return;
+        contents.push({ role: m.role === "user" ? "user" : "model", parts: [{ text: String(m.text) }] });
       });
       contents.push({ role: "user", parts: [{ text: question }] });
       const body = {
@@ -524,36 +595,18 @@
         contents: contents,
         generationConfig: { temperature: 0.4, maxOutputTokens: 900 }
       };
-      const models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
-      let lastErr = "";
-      for (let i = 0; i < models.length; i++) {
-        const url = "https://generativelanguage.googleapis.com/v1beta/models/" + models[i] + ":generateContent?key=" + encodeURIComponent(key);
-        let res = null;
-        try {
-          res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-        } catch (e) {
-          lastErr = t("assistant.networkError");
-          continue;
+      const model = await this.geminiPickModel(key);
+      try {
+        return await this.geminiPost(key, model, body);
+      } catch (err) {
+        /* A model that has just been retired shows up as 404: re-pick once, then report the first error. */
+        if (err && err.kind === "http" && err.status === 404) {
+          this.setAssistantModel("");
+          const again = await this.geminiPickModel(key);
+          if (again && again !== model) return await this.geminiPost(key, again, body);
         }
-        if (res.ok) {
-          let data = null;
-          try { data = await res.json(); } catch (e) { data = null; }
-          const cand = data && data.candidates && data.candidates[0];
-          const parts = (cand && cand.content && cand.content.parts) || [];
-          const text = parts.map((p) => p.text || "").join("").trim();
-          if (text) return text;
-          lastErr = t("assistant.emptyAnswer");
-          continue;
-        }
-        let msg = "";
-        try {
-          const j = JSON.parse(await res.text());
-          msg = (j.error && j.error.message) || "";
-        } catch (e) { msg = ""; }
-        if (res.status === 400 || res.status === 401 || res.status === 403) throw new Error(msg || t("assistant.badKey"));
-        lastErr = msg || ("HTTP " + res.status);
+        throw err;
       }
-      throw new Error(lastErr || t("assistant.callFailed"));
     },
 
     assistantView(ctx) {
@@ -581,7 +634,8 @@
             '<button class="btn btn-primary btn-sm" id="ai-key-save">' + Icon("key") + esc(t("assistant.keySave")) + "</button>" +
             (key ? '<button class="btn btn-ghost btn-sm" id="ai-key-clear">' + Icon("trash") + esc(t("assistant.keyClear")) + "</button>" : "") +
           "</div>" +
-          '<p class="hint mt-2">' + esc(t("assistant.keyNote")) + "</p></section>" +
+          '<p class="hint mt-2">' + esc(t("assistant.keyNote")) +
+            (key && this.assistantModel() ? " · " + esc(t("assistant.modelLabel")) + esc(this.assistantModel()) : "") + "</p></section>" +
         '<div class="card"><div class="stack" id="chat-log" style="max-height:52vh;overflow:auto">' + bubbles + "</div>" +
           '<form id="chat-form" class="row mt-4" style="gap:8px">' +
             '<input class="input" id="chat-input" placeholder="' + esc(t("assistant.placeholder")) + '" autocomplete="off" style="flex:1">' +
@@ -624,14 +678,14 @@
       if (kSave) kSave.addEventListener("click", () => {
         const v = String((kIn && kIn.value) || "").trim();
         if (!v) { toast(t("assistant.keyEmpty"), "err"); return; }
-        try { localStorage.setItem("nexora.geminiKey", v); } catch (e) { toast(t("assistant.keySaveFailed"), "err"); return; }
+        try { localStorage.setItem("nexora.geminiKey", v); localStorage.removeItem("nexora.geminiModel"); } catch (e) { toast(t("assistant.keySaveFailed"), "err"); return; }
         if (kIn) kIn.value = "";
         toast(t("assistant.keySaved"), "ok");
         App.render();
       });
       const kClear = root.querySelector("#ai-key-clear");
       if (kClear) kClear.addEventListener("click", () => {
-        try { localStorage.removeItem("nexora.geminiKey"); } catch (e) {}
+        try { localStorage.removeItem("nexora.geminiKey"); localStorage.removeItem("nexora.geminiModel"); } catch (e) {}
         toast(t("assistant.keyCleared"), "ok");
         App.render();
       });
