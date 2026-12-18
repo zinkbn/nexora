@@ -503,12 +503,65 @@
       });
     },
 
-    /* ---------- assistant ---------- */
+    /* ---------- assistant (Gemini with a key kept in this browser) ---------- */
+    assistantKey() {
+      try { return localStorage.getItem("nexora.geminiKey") || ""; } catch (e) { return ""; }
+    },
+
+    async geminiAnswer(key, history, question) {
+      const subjects = Store.subjects().map((x) => x.ar).join("، ");
+      const sys = "أنت «نيكسورا AI»، مساعد دراسي داخل منصة تعليمية مصرية تغطي من الصف الأول الابتدائي حتى الثالث الثانوي. " +
+        "أجب بالعربية الواضحة وبإيجاز مفيد، واشرح خطوة بخطوة عند الحاجة. المواد المتاحة في المنصة: " + subjects + ". " +
+        "إن سأل المستخدم عن شيء خارج الدراسة، أعده بلطف إلى ما يمكنك مساعدته فيه. لا تخترع مصادر أو أرقام صفحات أو معلومات لا تعرفها.";
+      const contents = [];
+      (history || []).slice(-6).forEach((m) => {
+        const role = m.role === "user" ? "user" : "model";
+        if (m.text) contents.push({ role: role, parts: [{ text: String(m.text) }] });
+      });
+      contents.push({ role: "user", parts: [{ text: question }] });
+      const body = {
+        system_instruction: { parts: [{ text: sys }] },
+        contents: contents,
+        generationConfig: { temperature: 0.4, maxOutputTokens: 900 }
+      };
+      const models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
+      let lastErr = "";
+      for (let i = 0; i < models.length; i++) {
+        const url = "https://generativelanguage.googleapis.com/v1beta/models/" + models[i] + ":generateContent?key=" + encodeURIComponent(key);
+        let res = null;
+        try {
+          res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+        } catch (e) {
+          lastErr = t("assistant.networkError");
+          continue;
+        }
+        if (res.ok) {
+          let data = null;
+          try { data = await res.json(); } catch (e) { data = null; }
+          const cand = data && data.candidates && data.candidates[0];
+          const parts = (cand && cand.content && cand.content.parts) || [];
+          const text = parts.map((p) => p.text || "").join("").trim();
+          if (text) return text;
+          lastErr = t("assistant.emptyAnswer");
+          continue;
+        }
+        let msg = "";
+        try {
+          const j = JSON.parse(await res.text());
+          msg = (j.error && j.error.message) || "";
+        } catch (e) { msg = ""; }
+        if (res.status === 400 || res.status === 401 || res.status === 403) throw new Error(msg || t("assistant.badKey"));
+        lastErr = msg || ("HTTP " + res.status);
+      }
+      throw new Error(lastErr || t("assistant.callFailed"));
+    },
+
     assistantView(ctx) {
       const u = ctx.user;
+      const key = this.assistantKey();
       const convo = (Store.db.assistantChat || []).filter((c) => c.userId === u.id);
-      const msgs = convo.length ? convo : [{ role: "bot", text: t("assistant.notConnected"), at: new Date().toISOString() }];
-      const bubbles = msgs.map((m) =>
+      const first = convo.length ? convo : [{ role: "bot", text: t(key ? "assistant.readyHint" : "assistant.notConnected"), at: new Date().toISOString() }];
+      const bubbles = first.map((m) =>
         '<div class="card pad-sm" style="align-self:' + (m.role === "user" ? "flex-end" : "flex-start") + ";max-width:min(640px,92%);background:" +
         (m.role === "user" ? "color-mix(in oklab, var(--primary) 14%, var(--surface))" : "color-mix(in oklab, var(--surface) 80%, transparent)") + '">' +
         '<div style="font-size:.72rem;color:var(--muted);font-weight:800;margin-bottom:4px">' + esc(m.role === "user" ? uname(u) : "NEXORA AI") + "</div>" +
@@ -516,8 +569,19 @@
       ).join("");
       return '<div class="page">' +
         '<div class="page-head"><div><h1>' + esc(t("assistant.title")) + '</h1><p class="sub">' + esc(t("assistant.sub")) + "</p></div>" +
-          '<div class="head-actions"><span class="badge warn">' + Icon("alert") + esc(t("common.notConnected")) + '</span><button class="btn btn-ghost btn-sm" id="clear-chat">' + Icon("trash") + esc(t("assistant.clear")) + "</button></div></div>" +
-        '<div class="banner">' + Icon("alert") + "<div>" + esc(t("assistant.notConnected")) + "</div></div>" +
+          '<div class="head-actions">' + (key
+            ? '<span class="badge ok">' + Icon("check") + esc(t("assistant.connected")) + "</span>"
+            : '<span class="badge warn">' + Icon("alert") + esc(t("common.notConnected")) + "</span>") +
+            '<button class="btn btn-ghost btn-sm" id="clear-chat">' + Icon("trash") + esc(t("assistant.clear")) + "</button></div></div>" +
+        (key ? "" : '<div class="banner">' + Icon("alert") + "<div>" + esc(t("assistant.notConnected")) + "</div></div>") +
+        '<section class="card mb-4"><div class="card-head"><h3 class="card-title">' + esc(t("assistant.keyTitle")) + "</h3>" +
+          (key ? '<span class="badge ghost" style="margin-inline-start:auto">' + esc(t("common.savedLocally")) + "</span>" : "") + "</div>" +
+          '<div class="row" style="gap:10px;flex-wrap:wrap">' +
+            '<input class="input" id="ai-key" type="password" autocomplete="off" placeholder="' + esc(t("assistant.keyPlaceholder")) + '" style="flex:1;min-width:220px">' +
+            '<button class="btn btn-primary btn-sm" id="ai-key-save">' + Icon("key") + esc(t("assistant.keySave")) + "</button>" +
+            (key ? '<button class="btn btn-ghost btn-sm" id="ai-key-clear">' + Icon("trash") + esc(t("assistant.keyClear")) + "</button>" : "") +
+          "</div>" +
+          '<p class="hint mt-2">' + esc(t("assistant.keyNote")) + "</p></section>" +
         '<div class="card"><div class="stack" id="chat-log" style="max-height:52vh;overflow:auto">' + bubbles + "</div>" +
           '<form id="chat-form" class="row mt-4" style="gap:8px">' +
             '<input class="input" id="chat-input" placeholder="' + esc(t("assistant.placeholder")) + '" autocomplete="off" style="flex:1">' +
@@ -535,52 +599,73 @@
       const scroll = () => { if (log) log.scrollTop = log.scrollHeight; };
       scroll();
 
-      const push = (role, text) => {
+      const saveMsg = (role, text) => {
         let convo = (Store.db.assistantChat || []).find((c) => c.userId === u.id);
-        if (!convo) { convo = { userId: u.id, messages: [] }; Store.db.assistantChat.push(convo); }
-        convo.messages.push({ role, text, at: new Date().toISOString() });
+        if (!convo) { convo = { userId: u.id, messages: [] }; Store.db.assistantChat = Store.db.assistantChat || []; Store.db.assistantChat.push(convo); }
+        convo.messages.push({ role: role, text: text, at: new Date().toISOString() });
         Store.save();
-        const div = document.createElement("div");
-        div.className = "card pad-sm";
-        div.style.alignSelf = role === "user" ? "flex-end" : "flex-start";
-        div.style.maxWidth = "min(640px,92%)";
-        div.innerHTML = '<div style="font-size:.72rem;color:var(--muted);font-weight:800;margin-bottom:4px">' + esc(role === "user" ? uname(u) : "NEXORA AI") + "</div>" +
-          '<div style="font-size:.9rem;line-height:1.7">' + esc(text).replace(/\n/g, "<br>") + "</div>";
-        log.appendChild(div);
+      };
+      const bubble = (role, text) => {
+        const wrap = document.createElement("div");
+        wrap.className = "card pad-sm";
+        wrap.style.alignSelf = role === "user" ? "flex-end" : "flex-start";
+        wrap.style.maxWidth = "min(640px,92%)";
+        wrap.innerHTML = '<div style="font-size:.72rem;color:var(--muted);font-weight:800;margin-bottom:4px">' +
+          esc(role === "user" ? uname(u) : "NEXORA AI") + "</div>" +
+          '<div class="ai-body" style="font-size:.9rem;line-height:1.7"></div>';
+        wrap.querySelector(".ai-body").textContent = text;
+        log.appendChild(wrap);
         scroll();
+        return wrap.querySelector(".ai-body");
       };
 
-      const localAnswer = (q) => {
-        const query = q.toLowerCase();
-        const lessons = Store.allLessons().filter((l) => {
-          const hay = (l.ar + " " + l.en + " " + (l.bodyAr || []).join(" ") + " " + (l.bodyEn || []).join(" ")).toLowerCase();
-          return query.split(/\s+/).filter((w) => w.length > 2).some((w) => hay.includes(w));
-        }).slice(0, 3);
-        const quizzes = Store.allQuizzes().filter((qz) => {
-          const hay = (qz.ar + " " + qz.en).toLowerCase();
-          return query.split(/\s+/).filter((w) => w.length > 2).some((w) => hay.includes(w));
-        }).slice(0, 2);
-        let out = t("assistant.offlineReply") + "\n\n";
-        if (lessons.length) {
-          out += (getLang() === "ar" ? "دروس مرتبطة:" : "Related lessons:") + "\n" + lessons.map((l) => "• " + (getLang() === "ar" ? l.ar : l.en) + " (" + Store.subjectName(l.subjectId) + ")").join("\n") + "\n\n";
-        }
-        if (quizzes.length) {
-          out += (getLang() === "ar" ? "اختبارات مرتبطة:" : "Related quizzes:") + "\n" + quizzes.map((qz) => "• " + (getLang() === "ar" ? qz.ar : qz.en)).join("\n");
-        }
-        if (!lessons.length && !quizzes.length) out += getLang() === "ar" ? "لم أجد محتوى مطابقًا في المكتبة. جرّب كلمة أخرى مثل: رياضيات، معادلات، بناء ضوئي، نيوتن." : "I found no matching content in the library. Try another word, e.g. math, equations, photosynthesis, Newton.";
-        return out;
-      };
-
-      if (form) form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const q = String(input.value || "").trim(); if (!q) return;
-        push("user", q); input.value = "";
-        setTimeout(() => push("bot", localAnswer(q)), 320);
+      const kSave = root.querySelector("#ai-key-save");
+      const kIn = root.querySelector("#ai-key");
+      if (kSave) kSave.addEventListener("click", () => {
+        const v = String((kIn && kIn.value) || "").trim();
+        if (!v) { toast(t("assistant.keyEmpty"), "err"); return; }
+        try { localStorage.setItem("nexora.geminiKey", v); } catch (e) { toast(t("assistant.keySaveFailed"), "err"); return; }
+        if (kIn) kIn.value = "";
+        toast(t("assistant.keySaved"), "ok");
+        App.render();
       });
+      const kClear = root.querySelector("#ai-key-clear");
+      if (kClear) kClear.addEventListener("click", () => {
+        try { localStorage.removeItem("nexora.geminiKey"); } catch (e) {}
+        toast(t("assistant.keyCleared"), "ok");
+        App.render();
+      });
+
+      if (form) form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const q = String((input && input.value) || "").trim();
+        if (!q) return;
+        bubble("user", q);
+        saveMsg("user", q);
+        if (input) input.value = "";
+        const key = App.assistantKey();
+        if (!key) { bubble("bot", t("assistant.noKeyReply")); return; }
+        const slot = bubble("bot", t("assistant.thinking"));
+        const btn = form.querySelector("button[type=submit]");
+        if (btn) btn.disabled = true;
+        try {
+          const history = ((Store.db.assistantChat || []).find((c) => c.userId === u.id) || {}).messages || [];
+          const answer = await App.geminiAnswer(key, history.slice(0, -1), q);
+          slot.textContent = answer;
+          saveMsg("bot", answer);
+        } catch (err) {
+          slot.textContent = t("assistant.callFailed") + " " + ((err && err.message) || "");
+        } finally {
+          if (btn) btn.disabled = false;
+          scroll();
+        }
+      });
+
       const clear = root.querySelector("#clear-chat");
       if (clear) clear.addEventListener("click", () => {
         Store.db.assistantChat = (Store.db.assistantChat || []).filter((c) => c.userId !== u.id);
-        Store.save(); this.render();
+        Store.save();
+        this.render();
       });
     }
   };
