@@ -758,75 +758,93 @@
 
   const QUIZZES = [
     {
-      id: "q-math-linear", grade: 10, subjectId: "math", mins: 8, sample: true,
-      ar: "المعادلات الخطية — اختبار تجريبي",
-      en: "Linear equations — sample quiz",
+      id: "q-math-linear", grade: 10, subjectId: "math", mins: 8, sample: false,
+      ar: "حل معادلة ومتباينة من الدرجة الثانية في متغير واحد",
+      en: "Solving a quadratic equation and inequality in one variable",
       questions: [
-        q("1", "حل المعادلة: 2x + 6 = 14", "Solve: 2x + 6 = 14", ["x = 4", "x = 10", "x = 8", "x = 2"], ["x = 4", "x = 10", "x = 8", "x = 2"], 0, "اطرح 6 من الطرفين: 2x = 8، ثم اقسم على 2: x = 4.", "Subtract 6: 2x = 8, then divide by 2: x = 4."),
-        q("2", "ما قيمة x في 3x − 9 = 0؟", "What is x in 3x − 9 = 0?", ["3", "−3", "9", "0"], ["3", "−3", "9", "0"], 0, "3x = 9 إذن x = 3.", "3x = 9 so x = 3."),
-        q("3", "أي معادلة تكافئ 5x = 20؟", "Which equation is equivalent to 5x = 20?", ["x = 4", "x = 25", "x = 15", "x = 100"], ["x = 4", "x = 25", "x = 15", "x = 100"], 0, "اقسم الطرفين على 5.", "Divide both sides by 5."),
-        q("4", "حل: x/2 + 3 = 7", "Solve: x/2 + 3 = 7", ["x = 8", "x = 5", "x = 20", "x = 2"], ["x = 8", "x = 5", "x = 20", "x = 2"], 0, "x/2 = 4 إذن x = 8.", "x/2 = 4 so x = 8."),
-        q("5", "معادلة ليس لها حل في الأعداد الحقيقية:", "An equation with no real solution:", ["0x = 5", "x + 0 = x", "2x = 0", "x = −x"], ["0x = 5", "x + 0 = x", "2x = 0", "x = −x"], 0, "0x = 5 تناقض لأن 0 ≠ 5.", "0x = 5 is a contradiction since 0 ≠ 5.")
+        q("1", "الصورة العامة لمعادلة من الدرجة الثانية في متغير واحد هي", "الصورة العامة لمعادلة من الدرجة الثانية في متغير واحد هي", ["ax + b = 0", "ax² + bx + c = 0 حيث أ لا تساوي صفرًا", "ax² + bx + c = 0 حيث أ = 0", "ax³ + bx = 0"], ["ax + b = 0", "ax² + bx + c = 0 حيث أ لا تساوي صفرًا", "ax² + bx + c = 0 حيث أ = 0", "ax³ + bx = 0"], 1, "معادلة الدرجة الثانية لازم فيها حد تربيعي ومعامله لا يساوي صفرًا.", "معادلة الدرجة الثانية لازم فيها حد تربيعي ومعامله لا يساوي صفرًا."),
+        q("2", "حلول المعادلة x² − 5x + 6 = 0 هي", "حلول المعادلة x² − 5x + 6 = 0 هي", ["−2 و −3", "1 و 6", "2 و 3", "−1 و −6"], ["−2 و −3", "1 و 6", "2 و 3", "−1 و −6"], 2, "لأن x² − 5x + 6 = (x − 2)(x − 3)، فيكون x = 2 أو x = 3.", "لأن x² − 5x + 6 = (x − 2)(x − 3)، فيكون x = 2 أو x = 3."),
+        q("3", "المميز في المعادلة ax² + bx + c = 0 يساوي", "المميز في المعادلة ax² + bx + c = 0 يساوي", ["b² + 4ac", "b² − 4ac", "4ac − b²", "b − 4ac"], ["b² + 4ac", "b² − 4ac", "4ac − b²", "b − 4ac"], 1, "المميز = b² − 4ac، وبنستخدمه لتحديد نوع جذري المعادلة.", "المميز = b² − 4ac، وبنستخدمه لتحديد نوع جذري المعادلة."),
+        q("4", "إذا كان المميز أقل من صفر فإن المعادلة", "إذا كان المميز أقل من صفر فإن المعادلة", ["لها جذران مختلفان", "لها جذر واحد مكرر", "ليس لها حل في الأعداد الحقيقية", "لها عدد لا نهائي من الحلول"], ["لها جذران مختلفان", "لها جذر واحد مكرر", "ليس لها حل في الأعداد الحقيقية", "لها عدد لا نهائي من الحلول"], 2, "لأن جذر عدد سالب غير حقيقي، فمفيش حل حقيقي.", "لأن جذر عدد سالب غير حقيقي، فمفيش حل حقيقي."),
+        q("5", "إذا كان المميز يساوي صفرًا فإن المعادلة", "إذا كان المميز يساوي صفرًا فإن المعادلة", ["لها جذر حقيقي واحد مكرر", "ليس لها حل", "لها جذران مختلفان", "لها ثلاثة جذور"], ["لها جذر حقيقي واحد مكرر", "ليس لها حل", "لها جذران مختلفان", "لها ثلاثة جذور"], 0, "لما المميز يساوي صفرًا الجذران يتساويان فيكون جذر واحد مكرر.", "لما المميز يساوي صفرًا الجذران يتساويان فيكون جذر واحد مكرر."),
+        q("6", "حل المعادلة x² − 9 = 0 هو", "حل المعادلة x² − 9 = 0 هو", ["x = 3 فقط", "x = −3 فقط", "x = 9", "x = 3 أو x = −3"], ["x = 3 فقط", "x = −3 فقط", "x = 9", "x = 3 أو x = −3"], 3, "لأن x² = 9، فالجذران 3 و −3.", "لأن x² = 9، فالجذران 3 و −3."),
+        q("7", "حل المتباينة x² − 4 < 0 هو", "حل المتباينة x² − 4 < 0 هو", ["−2 < x < 2", "x < −2 أو x > 2", "x > 2 فقط", "x < 2"], ["−2 < x < 2", "x < −2 أو x > 2", "x > 2 فقط", "x < 2"], 0, "لأن (x − 2)(x + 2) < 0 تتحقق فقط بين الجذرين −2 و 2.", "لأن (x − 2)(x + 2) < 0 تتحقق فقط بين الجذرين −2 و 2."),
+        q("8", "القانون العام لحل معادلة من الدرجة الثانية هو", "القانون العام لحل معادلة من الدرجة الثانية هو", ["x = (b ± جذر(b² − 4ac)) / 2a", "x = (−b ± جذر(b² − 4ac)) / 2a", "x = (−b ± جذر(b² + 4ac)) / a", "x = −b / 2a"], ["x = (b ± جذر(b² − 4ac)) / 2a", "x = (−b ± جذر(b² − 4ac)) / 2a", "x = (−b ± جذر(b² + 4ac)) / a", "x = −b / 2a"], 1, "القانون العام: سالب b زائد أو ناقص جذر المميز على 2a.", "القانون العام: سالب b زائد أو ناقص جذر المميز على 2a.")
       ]
     },
     {
-      id: "q-sci-photo", grade: 9, subjectId: "science", mins: 6, sample: true,
-      ar: "البناء الضوئي — اختبار تجريبي",
-      en: "Photosynthesis — sample quiz",
+      id: "q-sci-photo", grade: 9, subjectId: "science", mins: 6, sample: false,
+      ar: "أنواع التفاعلات الكيميائية",
+      en: "Types of chemical reactions",
       questions: [
-        q("1", "أين يحدث البناء الضوئي؟", "Where does photosynthesis happen?", ["البلاستيدات الخضراء", "النواة", "الميتوكوندريا", "الفجوة"], ["Chloroplasts", "Nucleus", "Mitochondria", "Vacuole"], 0, "البلاستيدات تحتوي الكلوروفيل الذي يمتص الضوء.", "Chloroplasts contain the chlorophyll that absorbs light."),
-        q("2", "ما الغاز الذي ينتج عن البناء الضوئي؟", "Which gas is produced?", ["الأكسجين", "النيتروجين", "ثاني أكسيد الكربون", "الهيدروجين"], ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"], 0, "النبات يطلق الأكسجين.", "Plants release oxygen."),
-        q("3", "الصباغ المسؤول عن امتصاص الضوء:", "The pigment that absorbs light:", ["الكلوروفيل", "الكاروتين", "الميلانين", "الهيموجلوبين"], ["Chlorophyll", "Carotene", "Melanin", "Haemoglobin"], 0, "الكلوروفيل هو صباغ البناء الضوئي.", "Chlorophyll is the photosynthetic pigment."),
-        q("4", "المواد المتفاعلة في البناء الضوئي:", "The reactants are:", ["ماء وثاني أكسيد كربون", "أكسجين وجلوكوز", "ماء وأكسجين", "جلوكوز وماء"], ["Water and carbon dioxide", "Oxygen and glucose", "Water and oxygen", "Glucose and water"], 0, "النبات يحتاج الماء وCO2 والضوء.", "Plants need water, CO2 and light."),
-        q("5", "البناء الضوئي يحوّل:", "Photosynthesis converts:", ["طاقة ضوئية إلى كيميائية", "كيميائية إلى حرارية", "حرارية إلى ضوئية", "كهربية إلى ضوئية"], ["Light energy to chemical energy", "Chemical to heat", "Heat to light", "Electrical to light"], 0, "الطاقة الضوئية تُخزن في الجلوكوز.", "Light energy is stored in glucose.")
+        q("1", "التفاعل الكيميائي هو", "التفاعل الكيميائي هو", ["تغير في شكل المادة فقط", "تكسير الروابط في المتفاعلات وتكوين روابط جديدة في النواتج", "تحول المادة من حالة إلى حالة دون تغير تركيبها", "خلط مادتين دون أي تغير"], ["تغير في شكل المادة فقط", "تكسير الروابط في المتفاعلات وتكوين روابط جديدة في النواتج", "تحول المادة من حالة إلى حالة دون تغير تركيبها", "خلط مادتين دون أي تغير"], 1, "التفاعل الكيميائي بيكسر روابط المتفاعلات ويكوّن روابط جديدة في النواتج.", "التفاعل الكيميائي بيكسر روابط المتفاعلات ويكوّن روابط جديدة في النواتج."),
+        q("2", "المواد الناتجة من التفاعل الكيميائي تسمى", "المواد الناتجة من التفاعل الكيميائي تسمى", ["المتفاعلات", "المحفزات", "النواتج", "الرواسب"], ["المتفاعلات", "المحفزات", "النواتج", "الرواسب"], 2, "اللي بعد السهم اسمه نواتج واللي قبله متفاعلات.", "اللي بعد السهم اسمه نواتج واللي قبله متفاعلات."),
+        q("3", "أي مما يلي ليس من شواهد حدوث تفاعل كيميائي", "أي مما يلي ليس من شواهد حدوث تفاعل كيميائي", ["تغير اللون", "تصاعد غاز", "تكوّن راسب", "تغير شكل المادة دون تغير تركيبها"], ["تغير اللون", "تصاعد غاز", "تكوّن راسب", "تغير شكل المادة دون تغير تركيبها"], 3, "تغير الشكل وحده تغير فيزيائي مش دليل على تفاعل كيميائي.", "تغير الشكل وحده تغير فيزيائي مش دليل على تفاعل كيميائي."),
+        q("4", "التفاعل A + B ← AB يسمى", "التفاعل A + B ← AB يسمى", ["اتحادًا مباشرًا", "انحلالًا حراريًا", "إحلالًا بسيطًا", "إحلالًا مزدوجًا"], ["اتحادًا مباشرًا", "انحلالًا حراريًا", "إحلالًا بسيطًا", "إحلالًا مزدوجًا"], 0, "مادتان اتحدتا لتكوين مركب واحد، فده اتحاد مباشر.", "مادتان اتحدتا لتكوين مركب واحد، فده اتحاد مباشر."),
+        q("5", "تفاعل الانحلال الحراري يحتاج إلى", "تفاعل الانحلال الحراري يحتاج إلى", ["الضوء فقط", "الحرارة", "الماء", "الضغط المنخفض"], ["الضوء فقط", "الحرارة", "الماء", "الضغط المنخفض"], 1, "الانحلال الحراري بيحتاج تسخين، وده معنى كلمة حراري.", "الانحلال الحراري بيحتاج تسخين، وده معنى كلمة حراري."),
+        q("6", "التفاعل AB + CD ← AD + CB يسمى", "التفاعل AB + CD ← AD + CB يسمى", ["إحلالًا مزدوجًا", "اتحادًا مباشرًا", "انحلالًا حراريًا", "إحلالًا بسيطًا"], ["إحلالًا مزدوجًا", "اتحادًا مباشرًا", "انحلالًا حراريًا", "إحلالًا بسيطًا"], 0, "كل عنصر حل محل عنصر تاني في المركب الآخر، فده إحلال مزدوج.", "كل عنصر حل محل عنصر تاني في المركب الآخر، فده إحلال مزدوج."),
+        q("7", "في التفاعل A + BC ← AC + B فإن العنصر A", "في التفاعل A + BC ← AC + B فإن العنصر A", ["يحل محل B في المركب", "يتحد مع B فقط", "يتحلل إلى عناصر", "لا يتفاعل مع المركب"], ["يحل محل B في المركب", "يتحد مع B فقط", "يتحلل إلى عناصر", "لا يتفاعل مع المركب"], 0, "العنصر الحر بيحل محل عنصر أقل نشاطًا في المركب، وده الإحلال البسيط.", "العنصر الحر بيحل محل عنصر أقل نشاطًا في المركب، وده الإحلال البسيط."),
+        q("8", "تصاعد فقاعات غاز عند إضافة حمض إلى كربونات الصوديوم دليل على", "تصاعد فقاعات غاز عند إضافة حمض إلى كربونات الصوديوم دليل على", ["تغير اللون فقط", "تكوّن راسب", "حدوث تفاعل كيميائي وتصاعد غاز", "عدم حدوث تفاعل"], ["تغير اللون فقط", "تكوّن راسب", "حدوث تفاعل كيميائي وتصاعد غاز", "عدم حدوث تفاعل"], 2, "تصاعد الغاز من شواهد حدوث التفاعل الكيميائي.", "تصاعد الغاز من شواهد حدوث التفاعل الكيميائي.")
       ]
     },
     {
-      id: "q-eng-tenses", grade: 10, subjectId: "english", mins: 6, sample: true,
-      ar: "الأزمنة — اختبار تجريبي",
-      en: "Tenses — sample quiz",
+      id: "q-eng-tenses", grade: 10, subjectId: "english", mins: 6, sample: false,
+      ar: "الماضي البسيط والماضي المستمر",
+      en: "The past simple and the past continuous",
       questions: [
-        q("1", "She ___ to school every day.", "She ___ to school every day.", ["goes", "go", "going", "is go"], ["goes", "go", "going", "is go"], 0, "Present simple with she adds -s.", "Present simple with she adds -s."),
-        q("2", "Look! It ___ now.", "Look! It ___ now.", ["is raining", "rains", "rain", "rained"], ["is raining", "rains", "rain", "rained"], 0, "'now' signals present continuous.", "'now' signals present continuous."),
-        q("3", "They ___ football yesterday.", "They ___ football yesterday.", ["played", "play", "are playing", "plays"], ["played", "play", "are playing", "plays"], 0, "'yesterday' signals past simple.", "'yesterday' signals past simple."),
-        q("4", "I ___ this book before.", "I ___ this book before.", ["have read", "read", "am reading", "reads"], ["have read", "read", "am reading", "reads"], 0, "Present perfect for experience before now.", "Present perfect for experience before now."),
-        q("5", "Which is a state verb?", "Which is a state verb?", ["know", "run", "write", "walk"], ["know", "run", "write", "walk"], 0, "'know' describes a state, not an action.", "'know' describes a state, not an action.")
+        q("1", "We ___ the museum last Friday.", "We ___ the museum last Friday.", ["visit", "visited", "have visited", "are visiting"], ["visit", "visited", "have visited", "are visiting"], 1, "الماضي البسيط مع ظرف زمني منتهي زي last Friday.", "الماضي البسيط مع ظرف زمني منتهي زي last Friday."),
+        q("2", "She ___ TV when the phone rang.", "She ___ TV when the phone rang.", ["watched", "was watching", "watches", "is watching"], ["watched", "was watching", "watches", "is watching"], 1, "الماضي المستمر للحدث الطويل اللي قاطعه حدث أقصر في الماضي.", "الماضي المستمر للحدث الطويل اللي قاطعه حدث أقصر في الماضي."),
+        q("3", "They ___ go to school yesterday because it was a holiday.", "They ___ go to school yesterday because it was a holiday.", ["don't", "weren't", "didn't", "haven't"], ["don't", "weren't", "didn't", "haven't"], 2, "نفي الماضي البسيط بـ didn't والفعل في المصدر.", "نفي الماضي البسيط بـ didn't والفعل في المصدر."),
+        q("4", "While we ___ in the garden, it started to rain.", "While we ___ in the garden, it started to rain.", ["sat", "sit", "have sat", "were sitting"], ["sat", "sit", "have sat", "were sitting"], 3, "بعد while بنستخدم الماضي المستمر.", "بعد while بنستخدم الماضي المستمر."),
+        q("5", "He ___ his homework, then he went out.", "He ___ his homework, then he went out.", ["finished", "was finishing", "finishes", "has finished"], ["finished", "was finishing", "finishes", "has finished"], 0, "حدثان متتاليان في الماضي، فالاثنان ماضي بسيط.", "حدثان متتاليان في الماضي، فالاثنان ماضي بسيط."),
+        q("6", "___ you see the Pyramids when you were in Giza?", "___ you see the Pyramids when you were in Giza?", ["Do", "Did", "Were", "Have"], ["Do", "Did", "Were", "Have"], 1, "السؤال في الماضي البسيط يبدأ بـ Did والفعل في المصدر.", "السؤال في الماضي البسيط يبدأ بـ Did والفعل في المصدر."),
+        q("7", "The ancient Egyptians ___ the pyramids thousands of years ago.", "The ancient Egyptians ___ the pyramids thousands of years ago.", ["build", "have built", "built", "were building"], ["build", "have built", "built", "were building"], 2, "ago بتدل على زمن ماضٍ منتهٍ، فالمطلوب الماضي البسيط built.", "ago بتدل على زمن ماضٍ منتهٍ، فالمطلوب الماضي البسيط built."),
+        q("8", "Choose the correct sentence.", "Choose the correct sentence.", ["I was knowing the answer.", "I knew the answer.", "I was know the answer.", "I did knew the answer."], ["I was knowing the answer.", "I knew the answer.", "I was know the answer.", "I did knew the answer."], 1, "know فعل حالة مش بيتستخدم في الماضي المستمر، والصح الماضي البسيط.", "know فعل حالة مش بيتستخدم في الماضي المستمر، والصح الماضي البسيط.")
       ]
     },
     {
-      id: "q-phys-newton", grade: 12, subjectId: "physics", mins: 7, sample: true,
-      ar: "قوانين نيوتن — اختبار تجريبي",
-      en: "Newton's laws — sample quiz",
+      id: "q-phys-newton", grade: 12, subjectId: "physics", mins: 7, sample: false,
+      ar: "التيار الكهربي وقانون أوم",
+      en: "Electric current and Ohm's law",
       questions: [
-        q("1", "قوة مقدارها 10 نيوتن تؤثر على كتلة 2 كجم. العجلة =", "A 10 N force acts on 2 kg. Acceleration =", ["5 م/ث²", "20 م/ث²", "0.2 م/ث²", "12 م/ث²"], ["5 m/s²", "20 m/s²", "0.2 m/s²", "12 m/s²"], 0, "a = F/m = 10/2 = 5.", "a = F/m = 10/2 = 5."),
-        q("2", "وحدة القوة هي:", "The unit of force is:", ["النيوتن", "الجول", "الواط", "الباسكال"], ["Newton", "Joule", "Watt", "Pascal"], 0, "النيوتن = كجم·م/ث².", "Newton = kg·m/s²."),
-        q("3", "القانون الأول لنيوتن يعبّر عن:", "Newton's first law describes:", ["القصور الذاتي", "حفظ الطاقة", "الجذب المتبادل", "الاحتكاك"], ["Inertia", "Conservation of energy", "Mutual attraction", "Friction"], 0, "الجسم يقاوم تغير حالته الحركية.", "A body resists change in motion."),
-        q("4", "لكل فعل رد فعل مساوٍ في المقدار ومضاد في:", "Every action has an equal and opposite:", ["الاتجاه", "الكتلة", "الزمن", "المسافة"], ["Direction", "Mass", "Time", "Distance"], 0, "هذا نص القانون الثالث.", "That is the third law."),
-        q("5", "الوزن يختلف عن الكتلة لأنه:", "Weight differs from mass because:", ["يعتمد على الجاذبية", "ثابت دائمًا", "لا يُقاس", "وحدة قياسه كجم"], ["It depends on gravity", "It is always constant", "It cannot be measured", "Its unit is kg"], 0, "W = mg، لذا يتغير بتغير g.", "W = mg, so it changes with g.")
+        q("1", "شدة التيار الكهربي تساوي", "شدة التيار الكهربي تساوي", ["فرق الجهد بين طرفي الموصل", "كمية الشحنة المارة في وحدة الزمن", "حاصل ضرب المقاومة في الزمن", "الشحنة مضروبة في الزمن"], ["فرق الجهد بين طرفي الموصل", "كمية الشحنة المارة في وحدة الزمن", "حاصل ضرب المقاومة في الزمن", "الشحنة مضروبة في الزمن"], 1, "شدة التيار = الشحنة على الزمن، يعني الشحنة المارة في الثانية.", "شدة التيار = الشحنة على الزمن، يعني الشحنة المارة في الثانية."),
+        q("2", "وحدة قياس شدة التيار الكهربي هي", "وحدة قياس شدة التيار الكهربي هي", ["الفولت", "الكولوم", "الأمبير", "الأوم"], ["الفولت", "الكولوم", "الأمبير", "الأوم"], 2, "الأمبير = كولوم لكل ثانية.", "الأمبير = كولوم لكل ثانية."),
+        q("3", "قانون أوم يُكتب", "قانون أوم يُكتب", ["V = I / R", "V = I R", "I = V R", "R = V I"], ["V = I / R", "V = I R", "I = V R", "R = V I"], 1, "فرق الجهد = شدة التيار مضروبة في المقاومة.", "فرق الجهد = شدة التيار مضروبة في المقاومة."),
+        q("4", "موصل فرق الجهد بين طرفيه 12 فولت ويمر به تيار شدته 3 أمبير، مقاومته تساوي", "موصل فرق الجهد بين طرفيه 12 فولت ويمر به تيار شدته 3 أمبير، مقاومته تساوي", ["36 أوم", "15 أوم", "4 أوم", "0.25 أوم"], ["36 أوم", "15 أوم", "4 أوم", "0.25 أوم"], 2, "من قانون أوم: المقاومة = 12 ÷ 3 = 4 أوم.", "من قانون أوم: المقاومة = 12 ÷ 3 = 4 أوم."),
+        q("5", "الأميتر يُوصل في الدائرة", "الأميتر يُوصل في الدائرة", ["على التوازي مع الموصل", "على التوالي مع الموصل", "بدلًا من المصدر", "مع الفولتميتر على التوالي"], ["على التوازي مع الموصل", "على التوالي مع الموصل", "بدلًا من المصدر", "مع الفولتميتر على التوالي"], 1, "الأميتر بيقيس شدة التيار المار في الموصل، فلازم يكون على التوالي معاه.", "الأميتر بيقيس شدة التيار المار في الموصل، فلازم يكون على التوالي معاه."),
+        q("6", "الفولتميتر يقيس", "الفولتميتر يقيس", ["شدة التيار", "المقاومة مباشرة", "الشحنة", "فرق الجهد بين طرفي الموصل"], ["شدة التيار", "المقاومة مباشرة", "الشحنة", "فرق الجهد بين طرفي الموصل"], 3, "الفولتميتر بيقيس فرق الجهد وبيتوصّل على التوازي.", "الفولتميتر بيقيس فرق الجهد وبيتوصّل على التوازي."),
+        q("7", "عند ثبات المقاومة، إذا تضاعف فرق الجهد بين طرفي موصل فإن شدة التيار", "عند ثبات المقاومة، إذا تضاعف فرق الجهد بين طرفي موصل فإن شدة التيار", ["تقل إلى النصف", "تتضاعف", "لا تتغير", "تصبح صفرًا"], ["تقل إلى النصف", "تتضاعف", "لا تتغير", "تصبح صفرًا"], 1, "من قانون أوم التيار يتناسب طرديًا مع فرق الجهد عند ثبات المقاومة.", "من قانون أوم التيار يتناسب طرديًا مع فرق الجهد عند ثبات المقاومة."),
+        q("8", "المقاومة الكهربية تقاس بوحدة", "المقاومة الكهربية تقاس بوحدة", ["الأوم", "الفولت", "الأمبير", "الواط"], ["الأوم", "الفولت", "الأمبير", "الواط"], 0, "الأوم هو وحدة المقاومة الكهربية.", "الأوم هو وحدة المقاومة الكهربية.")
       ]
     },
     {
-      id: "q-ict-basics", grade: 7, subjectId: "ict", mins: 5, sample: true,
-      ar: "أساسيات الحاسب — اختبار تجريبي",
-      en: "Computer basics — sample quiz",
+      id: "q-ict-basics", grade: 7, subjectId: "ict", mins: 5, sample: false,
+      ar: "التكنولوجيا الخضراء",
+      en: "Green technology",
       questions: [
-        q("1", "أي مما يلي ذاكرة مؤقتة؟", "Which of these is temporary memory?", ["RAM", "القرص الصلب", "USB", "CD"], ["RAM", "Hard disk", "USB", "CD"], 0, "RAM تفقد بياناتها عند إغلاق الجهاز.", "RAM loses its data on shutdown."),
-        q("2", "وحدة المعالجة المركزية هي:", "The CPU is:", ["عقل الحاسب", "شاشة العرض", "ذاكرة دائمة", "نظام تشغيل"], ["The computer's brain", "A display", "Permanent storage", "An operating system"], 0, "CPU تنفذ التعليمات.", "The CPU executes instructions."),
-        q("3", "أي مما يلي برنامج؟", "Which of these is software?", ["نظام التشغيل", "لوحة المفاتيح", "الماوس", "الشاشة"], ["Operating system", "Keyboard", "Mouse", "Monitor"], 0, "نظام التشغيل برنامج.", "An operating system is software."),
-        q("4", "1 كيلوبايت =", "1 kilobyte =", ["1024 بايت", "100 بايت", "1000 ميجا", "10 بايت"], ["1024 bytes", "100 bytes", "1000 MB", "10 bytes"], 0, "في الحوسبة 1KB = 1024 بايت.", "In computing 1KB = 1024 bytes."),
-        q("5", "أفضل ممارسة أمنية:", "A good security practice:", ["كلمة مرور قوية وفريدة", "مشاركة كلمة المرور", "استخدام نفس كلمة المرور دائمًا", "كتابة كلمة المرور على الجهاز"], ["A strong unique password", "Sharing your password", "Reusing one password", "Writing it on the device"], 0, "كلمة مرور قوية وفريدة لكل حساب.", "A strong unique password per account.")
+        q("1", "التكنولوجيا الخضراء تعني", "التكنولوجيا الخضراء تعني", ["استخدام أجهزة حديثة فقط", "استخدام التكنولوجيا في الحفاظ على البيئة وترشيد استهلاك الموارد", "التخلص من الأجهزة القديمة", "زيادة استهلاك الكهرباء"], ["استخدام أجهزة حديثة فقط", "استخدام التكنولوجيا في الحفاظ على البيئة وترشيد استهلاك الموارد", "التخلص من الأجهزة القديمة", "زيادة استهلاك الكهرباء"], 1, "التكنولوجيا الخضراء بتستخدم الأدوات التكنولوجية لحماية البيئة وترشيد الموارد.", "التكنولوجيا الخضراء بتستخدم الأدوات التكنولوجية لحماية البيئة وترشيد الموارد."),
+        q("2", "من الأسماء الأخرى للتكنولوجيا الخضراء", "من الأسماء الأخرى للتكنولوجيا الخضراء", ["التكنولوجيا النظيفة", "التكنولوجيا السحابية", "التكنولوجيا الرقمية", "التكنولوجيا المتنقلة"], ["التكنولوجيا النظيفة", "التكنولوجيا السحابية", "التكنولوجيا الرقمية", "التكنولوجيا المتنقلة"], 0, "التكنولوجيا الخضراء بتتسمى كمان التكنولوجيا المستدامة أو النظيفة.", "التكنولوجيا الخضراء بتتسمى كمان التكنولوجيا المستدامة أو النظيفة."),
+        q("3", "من أمثلة التكنولوجيا الخضراء", "من أمثلة التكنولوجيا الخضراء", ["السيارات التي تعمل بالبنزين", "المصابيح العادية", "السيارات الكهربائية", "الأجهزة التي تعمل بالفحم"], ["السيارات التي تعمل بالبنزين", "المصابيح العادية", "السيارات الكهربائية", "الأجهزة التي تعمل بالفحم"], 2, "السيارات الكهربائية مثال واضح على أدوات تكنولوجية بتحافظ على البيئة.", "السيارات الكهربائية مثال واضح على أدوات تكنولوجية بتحافظ على البيئة."),
+        q("4", "السيارات الكهربائية تعمل بالطاقة", "السيارات الكهربائية تعمل بالطاقة", ["الناتجة من احتراق البنزين", "المخزنة في بطاريات تُشحن من مصدر كهربي خارجي", "الشمسية فقط", "النووية"], ["الناتجة من احتراق البنزين", "المخزنة في بطاريات تُشحن من مصدر كهربي خارجي", "الشمسية فقط", "النووية"], 1, "العربية الكهربائية مزودة ببطارية بتتشحن من مصدر كهربي خارجي.", "العربية الكهربائية مزودة ببطارية بتتشحن من مصدر كهربي خارجي."),
+        q("5", "الهدف من التوسع في السيارات الكهربائية في مصر", "الهدف من التوسع في السيارات الكهربائية في مصر", ["زيادة استهلاك الوقود", "رفع أسعار السيارات", "تقليل الانبعاثات الضارة من عوادم السيارات", "تقليل عدد السيارات"], ["زيادة استهلاك الوقود", "رفع أسعار السيارات", "تقليل الانبعاثات الضارة من عوادم السيارات", "تقليل عدد السيارات"], 2, "استخدامها بديل للوقود بيقلل الانبعاثات الضارة.", "استخدامها بديل للوقود بيقلل الانبعاثات الضارة."),
+        q("6", "أي مما يلي يساعد على ترشيد استهلاك الموارد", "أي مما يلي يساعد على ترشيد استهلاك الموارد", ["ترك الأنوار مضاءة", "إطفاء الأجهزة غير المستخدمة", "زيادة استخدام المياه", "حرق المخلفات"], ["ترك الأنوار مضاءة", "إطفاء الأجهزة غير المستخدمة", "زيادة استخدام المياه", "حرق المخلفات"], 1, "إطفاء الأجهزة غير المستخدمة بيوفر الطاقة ويقلل الهدر.", "إطفاء الأجهزة غير المستخدمة بيوفر الطاقة ويقلل الهدر."),
+        q("7", "التكنولوجيا الخضراء تهدف إلى", "التكنولوجيا الخضراء تهدف إلى", ["زيادة التلوث", "إلغاء استخدام الكهرباء", "تقليل الإنتاج الزراعي", "حماية البيئة للأجيال القادمة"], ["زيادة التلوث", "إلغاء استخدام الكهرباء", "تقليل الإنتاج الزراعي", "حماية البيئة للأجيال القادمة"], 3, "الهدف هو الحفاظ على البيئة واستدامة الموارد للأجيال القادمة.", "الهدف هو الحفاظ على البيئة واستدامة الموارد للأجيال القادمة."),
+        q("8", "أي مما يلي يقلل ضرره استخدام التكنولوجيا الخضراء", "أي مما يلي يقلل ضرره استخدام التكنولوجيا الخضراء", ["تلوث الهواء", "عدد التطبيقات", "حجم الشاشات", "سرعة الإنترنت"], ["تلوث الهواء", "عدد التطبيقات", "حجم الشاشات", "سرعة الإنترنت"], 0, "التكنولوجيا الخضراء بتقلل تلوث الهواء بترشيد الوقود والانبعاثات.", "التكنولوجيا الخضراء بتقلل تلوث الهواء بترشيد الوقود والانبعاثات.")
       ]
     },
     {
-      id: "q-ar-grammar", grade: 7, subjectId: "arabic", mins: 5, sample: true,
-      ar: "الجملة الاسمية والفعلية — اختبار تجريبي",
-      en: "Nominal & verbal sentences — sample quiz",
+      id: "q-ar-grammar", grade: 7, subjectId: "arabic", mins: 5, sample: false,
+      ar: "الجملة الاسمية والفعلية",
+      en: "The nominal and verbal sentence",
       questions: [
-        q("1", "«العلمُ نورٌ» جملة:", "\"العلمُ نورٌ\" is a:", ["اسمية", "فعلية", "شرطية", "استفهامية"], ["Nominal", "Verbal", "Conditional", "Interrogative"], 0, "تبدأ باسم، فهي اسمية.", "It starts with a noun, so it is nominal."),
-        q("2", "«كتبَ الطالبُ الدرسَ» الفاعل هو:", "In \"كتبَ الطالبُ الدرسَ\" the doer is:", ["الطالبُ", "كتبَ", "الدرسَ", "لا يوجد"], ["الطالبُ", "كتبَ", "الدرسَ", "None"], 0, "الطالب هو من قام بالفعل.", "The student performed the action."),
-        q("3", "المفعول به يكون:", "The object is in the case:", ["منصوبًا", "مرفوعًا", "مجرورًا", "ساكنًا"], ["Accusative", "Nominative", "Genitive", "Invariable"], 0, "المفعول به منصوب.", "The object is accusative."),
-        q("4", "المبتدأ حكمه الإعرابي:", "The subject of a nominal sentence is:", ["مرفوع", "منصوب", "مجرور", "مجزوم"], ["Nominative", "Accusative", "Genitive", "Jussive"], 0, "المبتدأ مرفوع.", "The mubtada is nominative."),
-        q("5", "الجملة الفعلية تبدأ بـ:", "A verbal sentence starts with:", ["فعل", "اسم", "حرف", "ضمير"], ["A verb", "A noun", "A particle", "A pronoun"], 0, "تبدأ بفعل.", "It starts with a verb.")
+        q("1", "العلمُ نورٌ جملة", "العلمُ نورٌ جملة", ["اسمية", "فعلية", "شرطية", "استفهامية"], ["اسمية", "فعلية", "شرطية", "استفهامية"], 0, "الجملة بتبدأ باسم، فهي جملة اسمية.", "الجملة بتبدأ باسم، فهي جملة اسمية."),
+        q("2", "في جملة كتبَ الطالبُ الدرسَ الفاعل هو", "في جملة كتبَ الطالبُ الدرسَ الفاعل هو", ["كتبَ", "الطالبُ", "الدرسَ", "لا يوجد فاعل"], ["كتبَ", "الطالبُ", "الدرسَ", "لا يوجد فاعل"], 1, "الطالبُ هو اللي قام بالفعل، والفاعل مرفوع.", "الطالبُ هو اللي قام بالفعل، والفاعل مرفوع."),
+        q("3", "المبتدأ والخبر", "المبتدأ والخبر", ["كلاهما مرفوع", "المبتدأ مرفوع والخبر منصوب", "كلاهما منصوب", "المبتدأ منصوب والخبر مرفوع"], ["كلاهما مرفوع", "المبتدأ مرفوع والخبر منصوب", "كلاهما منصوب", "المبتدأ منصوب والخبر مرفوع"], 0, "المبتدأ والخبر حكمهما الرفع في الجملة الاسمية.", "المبتدأ والخبر حكمهما الرفع في الجملة الاسمية."),
+        q("4", "المفعول به يكون", "المفعول به يكون", ["مرفوعًا", "مجرورًا", "منصوبًا", "مجزومًا"], ["مرفوعًا", "مجرورًا", "منصوبًا", "مجزومًا"], 2, "المفعول به منصوب دائمًا.", "المفعول به منصوب دائمًا."),
+        q("5", "الجملة الفعلية تبدأ بـ", "الجملة الفعلية تبدأ بـ", ["اسم", "حرف جر", "ضمير", "فعل"], ["اسم", "حرف جر", "ضمير", "فعل"], 3, "الجملة الفعلية بتبدأ بفعل، والاسمية بتبدأ باسم.", "الجملة الفعلية بتبدأ بفعل، والاسمية بتبدأ باسم."),
+        q("6", "في جملة هو مهذبٌ إعراب هو", "في جملة هو مهذبٌ إعراب هو", ["فاعل مرفوع", "ضمير مبني في محل رفع مبتدأ", "مفعول به", "خبر مقدم"], ["فاعل مرفوع", "ضمير مبني في محل رفع مبتدأ", "مفعول به", "خبر مقدم"], 1, "ضمائر الرفع المنفصلة بتبقى في محل رفع مبتدأ، واللي بعدها خبر.", "ضمائر الرفع المنفصلة بتبقى في محل رفع مبتدأ، واللي بعدها خبر."),
+        q("7", "فازَ الفريقُ بالكأسِ نوع الجملة", "فازَ الفريقُ بالكأسِ نوع الجملة", ["اسمية", "فعلية", "ظرفية", "استفهامية"], ["اسمية", "فعلية", "ظرفية", "استفهامية"], 1, "الجملة بدأت بفعل فازَ، فهي فعلية.", "الجملة بدأت بفعل فازَ، فهي فعلية."),
+        q("8", "في جملة الطالباتُ مجتهداتٌ الخبر هو", "في جملة الطالباتُ مجتهداتٌ الخبر هو", ["الطالباتُ", "مجتهداتٌ وهو منصوب", "مجتهداتٌ وهو مرفوع", "لا خبر في الجملة"], ["الطالباتُ", "مجتهداتٌ وهو منصوب", "مجتهداتٌ وهو مرفوع", "لا خبر في الجملة"], 2, "مجتهداتٌ هي الخبر وهو مرفوع، والطالباتُ هي المبتدأ.", "مجتهداتٌ هي الخبر وهو مرفوع، والطالباتُ هي المبتدأ.")
       ]
     }
   ];
@@ -870,53 +888,83 @@
   /* ---- Academy courses (sample structure, clearly labelled) ---- */
   const COURSES = [
     {
-      id: "co-algebra", grade: 10, subjectId: "math", sample: true, level: "beginner", hours: 3,
+      id: "co-algebra", grade: 10, subjectId: "math", sample: false, level: "beginner", hours: 3,
       ar: "أساسيات الجبر", en: "Algebra foundations",
-      descAr: "مسار متدرج من المعادلات البسيطة إلى المعادلات متعددة الخطوات، بدروس نصية وفيديو.",
-      descEn: "A step-by-step path from simple equations to multi-step equations, with text and video lessons.",
+      descAr: "مسار في جبر الصف الأول الثانوي: من فكرة المعادلة إلى حل معادلة الدرجة الثانية وتكوينها، بدروس نصية وفيديو.",
+      descEn: "A first-year secondary algebra path: from the idea of an equation to solving and forming quadratic equations, with text and video lessons.",
       modules: [
         {
-          ar: "الوحدة الأولى: المعادلات البسيطة", en: "Module 1: Simple equations",
+          ar: "الوحدة الأولى: حل معادلة الدرجة الثانية", en: "Module 1: Solving a quadratic equation",
           lessons: [
             {
               id: "co-algebra-1-1", type: "text", mins: 10,
               ar: "ما هي المعادلة؟", en: "What is an equation?",
-              bodyAr: ["المعادلة جملة رياضية تحتوي علامة يساوي، وتقول إن الطرفين متساويان في القيمة.",
-                       "حل المعادلة يعني إيجاد قيمة المتغير التي تجعل العبارة صحيحة. مثلاً في x + 3 = 7، القيمة x = 4 تجعل العبارة صحيحة."],
-              bodyEn: ["An equation is a mathematical sentence with an equals sign; it states that both sides have the same value.",
-                       "Solving an equation means finding the value of the variable that makes the sentence true. In x + 3 = 7, x = 4 makes it true."]
+              bodyAr: [
+                       "المعادلة جملة رياضية تحتوي علامة يساوي، وتقول إن الطرفين متساويان في القيمة.",
+                       "حل المعادلة يعني إيجاد قيمة المتغير التي تجعل العبارة صحيحة. في x + 3 = 7، القيمة x = 4 تجعل العبارة صحيحة.",
+                       "بعد هذا الدرس يستطيع الطالب التمييز بين عبارة رياضية ومعادلة، والتحقق من صحة حل بالتعويض."
+                     ],
+              bodyEn: [
+                       "An equation is a mathematical sentence with an equals sign; it states that both sides have the same value.",
+                       "Solving an equation means finding the value of the variable that makes the sentence true. In x + 3 = 7, x = 4 makes it true.",
+                       "After this lesson the student should be able to tell an expression from an equation and check a solution by substitution."
+                     ]
             },
             {
               id: "co-algebra-1-2", type: "video", mins: 38, videoUrl: "https://www.youtube.com/watch?v=pnCcFp8fG1w",
-              ar: "فيديو: خطوات عزل المتغير", en: "Video: isolating the variable",
-              bodyAr: ["الفيديو يشرح الخطوات الأربع لعزل المتغير: التبسيط، ثم نقل الحدود، ثم القسمة على المعامل، ثم التحقق بالتعويض."],
-              bodyEn: ["The video walks through the four steps of isolating a variable: simplify, move terms, divide by the coefficient, then check by substitution."]
+              ar: "فيديو: حل معادلة الدرجة الثانية", en: "Video: isolating the variable",
+              bodyAr: [
+                       "هذا الفيديو هو الدرس الأول في جبر الصف الأول الثانوي، ويشرح حل معادلة من الدرجة الثانية في متغير واحد.",
+                       "يبدأ بتحديد شكل المعادلة ثم ينتقل إلى خطوات الحل بالأمثلة.",
+                       "بعد الفيديو يستطيع الطالب التعرف على المعادلة التربيعية وبدء حلها بالطريقة التي يعرضها.",
+                       "الشرح الكامل في الفيديو أعلى الصفحة."
+                     ],
+              bodyEn: [
+                       "This video is the first algebra lesson of the first-year secondary course and explains solving a quadratic equation in one variable.",
+                       "It starts from the form of the equation and moves through the solution steps with worked examples.",
+                       "After watching, the student should be able to recognise a quadratic equation and start solving it the way the video shows.",
+                       "The full explanation is in the video at the top of the page."
+                     ]
             }
           ]
         },
         {
-          ar: "الوحدة الثانية: معادلات متعددة الخطوات", en: "Module 2: Multi-step equations",
+          ar: "الوحدة الثانية: تكوين المعادلة التربيعية", en: "Module 2: Forming the quadratic equation",
           lessons: [
             {
               id: "co-algebra-2-1", type: "text", mins: 12,
-              ar: "المعادلات ذات الأقواس", en: "Equations with brackets",
-              bodyAr: ["ابدأ بفك الأقواس باستخدام خاصية التوزيع، ثم اجمع الحدود المتشابهة، وبعدها اعزل المتغير.",
-                       "مثال: 2(x + 3) = 14 ← 2x + 6 = 14 ← 2x = 8 ← x = 4."],
-              bodyEn: ["Start by expanding the brackets with the distributive property, collect like terms, then isolate the variable.",
-                       "Example: 2(x + 3) = 14 → 2x + 6 = 14 → 2x = 8 → x = 4."]
+              ar: "فك الأقواس والتبسيط", en: "Equations with brackets",
+              bodyAr: [
+                       "قبل حل معادلة فيها أقواس، فك الأقواس بضرب كل حد خارجها في كل حد داخلها.",
+                       "مثال: 2(x + 3) = 14 ← 2x + 6 = 14 ← 2x = 8 ← x = 4.",
+                       "بعد هذا الدرس يستطيع الطالب فك الأقواس وجمع الحدود المتشابهة قبل عزل المتغير."
+                     ],
+              bodyEn: [
+                       "Before solving an equation with brackets, expand them by multiplying every term outside by every term inside.",
+                       "Example: 2(x + 3) = 14 → 2x + 6 = 14 → 2x = 8 → x = 4.",
+                       "After this lesson the student should be able to expand brackets and collect like terms before isolating the variable."
+                     ]
             },
             {
               id: "co-algebra-2-2", type: "video", mins: 44, videoUrl: "https://www.youtube.com/watch?v=J9LKmEFjJac",
-              ar: "فيديو: حل مسائل كلامية", en: "Video: solving word problems",
-              bodyAr: ["تحويل المسألة الكلامية إلى معادلة: حدد المجهول، اكتب العلاقة، حل، ثم تحقق من منطقية الناتج."],
-              bodyEn: ["Turning a word problem into an equation: name the unknown, write the relationship, solve, then check that the answer makes sense."]
+              ar: "فيديو: تكوين المعادلة التربيعية", en: "Video: solving word problems",
+              bodyAr: [
+                       "هذا الفيديو هو الدرس الرابع في جبر الصف الأول الثانوي، ويشرح تكوين المعادلة التربيعية من جذريها.",
+                       "بعد الفيديو يستطيع الطالب تكوين معادلة من الدرجة الثانية إذا عرف جذريها كما في الأمثلة.",
+                       "الشرح الكامل في الفيديو أعلى الصفحة."
+                     ],
+              bodyEn: [
+                       "This video is the fourth algebra lesson of the first-year secondary course and explains forming a quadratic equation from its two roots.",
+                       "After watching, the student should be able to build a quadratic equation from its roots as the worked examples show.",
+                       "The full explanation is in the video at the top of the page."
+                     ]
             }
           ]
         }
       ]
     },
     {
-      id: "co-science", grade: 9, subjectId: "science", sample: true, level: "beginner", hours: 2,
+      id: "co-science", grade: 9, subjectId: "science", sample: false, level: "beginner", hours: 2,
       ar: "مدخل إلى علم الأحياء", en: "Introduction to biology",
       descAr: "الخلية، البناء الضوئي، وأساسيات الطاقة في الكائنات الحية.",
       descEn: "The cell, photosynthesis, and the basics of energy in living things.",
@@ -927,16 +975,30 @@
             {
               id: "co-science-1-1", type: "text", mins: 9,
               ar: "الخلية وحدها", en: "The cell alone",
-              bodyAr: ["الخلية وحدة البناء والوظيفة في الكائن الحي. الخلية النباتية تختلف عن الحيوانية في الجدار الخلوي والبلاستيدات.",
-                       "النواة تحمل المادة الوراثية، والميتوكوندريا تنتج الطاقة."],
-              bodyEn: ["The cell is the unit of structure and function in a living thing. Plant cells differ from animal cells in the cell wall and chloroplasts.",
-                       "The nucleus carries the genetic material, and mitochondria release energy."]
+              bodyAr: [
+                       "الخلية وحدة البناء والوظيفة في الكائن الحي. الخلية النباتية تختلف عن الحيوانية في الجدار الخلوي والبلاستيدات.",
+                       "النواة تحمل المادة الوراثية، والميتوكوندريا تنتج الطاقة.",
+                       "بعد هذا الدرس يستطيع الطالب ذكر الأجزاء الأساسية للخلية ووظيفة كل جزء، والفرق بين الخلية النباتية والحيوانية."
+                     ],
+              bodyEn: [
+                       "The cell is the unit of structure and function in a living thing. Plant cells differ from animal cells in the cell wall and chloroplasts.",
+                       "The nucleus carries the genetic material, and mitochondria release energy.",
+                       "After this lesson the student should be able to name the main parts of the cell, what each does, and how plant and animal cells differ."
+                     ]
             },
             {
               id: "co-science-1-2", type: "video", mins: 43, videoUrl: "https://www.youtube.com/watch?v=88Bjb0ZJT8g",
               ar: "فيديو: رحلة داخل الخلية", en: "Video: a tour inside the cell",
-              bodyAr: ["جولة مرئية في مكونات الخلية ووظيفة كل جزء."],
-              bodyEn: ["A visual tour of the cell's parts and what each one does."]
+              bodyAr: [
+                       "هذا الفيديو هو الدرس الأول من الوحدة الثالثة في منهج العلوم للصف الأول الإعدادي، ويعرض الخلايا والحياة.",
+                       "بعد الفيديو يستطيع الطالب وصف الخلية ومكانها في بناء الكائن الحي كما يعرضه الشرح.",
+                       "الشرح الكامل في الفيديو أعلى الصفحة."
+                     ],
+              bodyEn: [
+                       "This video is the first lesson of unit three in the first-year preparatory science curriculum and presents cells and life.",
+                       "After watching, the student should be able to describe the cell and its place in the structure of a living thing as the video shows.",
+                       "The full explanation is in the video at the top of the page."
+                     ]
             }
           ]
         },
@@ -946,17 +1008,23 @@
             {
               id: "co-science-2-1", type: "text", mins: 10,
               ar: "كيف تصنع النبتة غذاءها؟", en: "How a plant makes its food",
-              bodyAr: ["النبات يستخدم الماء وثاني أكسيد الكربون وضوء الشمس لصنع الجلوكوز، ويطلق الأكسجين.",
-                       "الكلوروفيل هو الصباغ الذي يلتقط الضوء داخل البلاستيدات الخضراء."],
-              bodyEn: ["Plants use water, carbon dioxide and sunlight to make glucose, and release oxygen.",
-                       "Chlorophyll is the pigment inside chloroplasts that captures light."]
+              bodyAr: [
+                       "النبات يستخدم الماء وثاني أكسيد الكربون وضوء الشمس لصنع الجلوكوز، ويطلق الأكسجين.",
+                       "الكلوروفيل هو الصباغ الذي يلتقط الضوء داخل البلاستيدات الخضراء.",
+                       "بعد هذا الدرس يستطيع الطالب ترتيب خطوات البناء الضوئي وذكر ما يحتاجه النبات وما ينتجه."
+                     ],
+              bodyEn: [
+                       "Plants use water, carbon dioxide and sunlight to make glucose, and release oxygen.",
+                       "Chlorophyll is the pigment inside chloroplasts that captures light.",
+                       "After this lesson the student should be able to order the steps of photosynthesis and say what the plant takes in and gives out."
+                     ]
             }
           ]
         }
       ]
     },
     {
-      id: "co-english", grade: 10, subjectId: "english", sample: true, level: "intermediate", hours: 2,
+      id: "co-english", grade: 10, subjectId: "english", sample: false, level: "intermediate", hours: 2,
       ar: "الأزمنة في الإنجليزية", en: "English tenses",
       descAr: "المضارع البسيط والمستمر والماضي، مع تدريب على الاختيار الصحيح.",
       descEn: "Present simple, present continuous and past simple, with practice choosing the right one.",
@@ -967,16 +1035,30 @@
             {
               id: "co-english-1-1", type: "text", mins: 8,
               ar: "المضارع البسيط", en: "Present simple",
-              bodyAr: ["نستخدم المضارع البسيط للعادات والحقائق: He studies every day.",
-                       "مع he/she/it نضيف s للفعل."],
-              bodyEn: ["We use the present simple for habits and facts: He studies every day.",
-                       "With he/she/it we add s to the verb."]
+              bodyAr: [
+                       "نستخدم المضارع البسيط للعادات والحقائق: He studies every day.",
+                       "مع he/she/it نضيف s للفعل.",
+                       "بعد هذا الدرس يستطيع الطالب تكوين جمل صحيحة في المضارع البسيط مع الضمائر المختلفة."
+                     ],
+              bodyEn: [
+                       "We use the present simple for habits and facts: He studies every day.",
+                       "With he/she/it we add s to the verb.",
+                       "After this lesson the student should be able to form correct present simple sentences with different pronouns."
+                     ]
             },
             {
               id: "co-english-1-2", type: "video", mins: 15, videoUrl: "https://www.youtube.com/watch?v=WlZa-z3iEcc",
               ar: "فيديو: البسيط أم المستمر؟", en: "Video: simple or continuous?",
-              bodyAr: ["متى نستخدم كل زمن، وأهم الكلمات الدالة عليه."],
-              bodyEn: ["When to use each tense, and the time markers that signal them."]
+              bodyAr: [
+                       "هذا الفيديو يشرح الفرق بين المضارع البسيط والمضارع المستمر بالعربية وبأمثلة.",
+                       "بعد الفيديو يستطيع الطالب اختيار الزمن المناسب للموقف كما في الأمثلة.",
+                       "الشرح الكامل في الفيديو أعلى الصفحة."
+                     ],
+              bodyEn: [
+                       "This video explains the difference between the present simple and the present continuous, with examples.",
+                       "After watching, the student should be able to pick the right tense for a situation as the examples show.",
+                       "The full explanation is in the video at the top of the page."
+                     ]
             }
           ]
         }
