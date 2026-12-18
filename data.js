@@ -639,112 +639,112 @@
       bodyEn: ["This lesson slot is for ICT. No video link has been added yet; the player appears here as soon as the link is added."]
     },
     {
-      id: "l-g10-science", grade: 10, subjectId: "science", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      id: "l-g10-science", grade: 10, subjectId: "science", term: 1, unit: 1, mins: 33, videoUrl: "https://www.youtube.com/watch?v=oxK1GE0fswU", sample: false, videoSlot: true,
       ar: "العلوم",
       en: "Science",
       bodyAr: ["هذا الدرس مخصص لمادة العلوم. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
       bodyEn: ["This lesson slot is for Science. No video link has been added yet; the player appears here as soon as the link is added."]
     },
     {
-      id: "l-g10-social", grade: 10, subjectId: "social", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      id: "l-g10-social", grade: 10, subjectId: "social", term: 1, unit: 1, mins: 25, videoUrl: "https://www.youtube.com/watch?v=Tqgy4pCmCcg", sample: false, videoSlot: true,
       ar: "الدراسات الاجتماعية",
       en: "Social Studies",
       bodyAr: ["هذا الدرس مخصص لمادة الدراسات الاجتماعية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
       bodyEn: ["This lesson slot is for Social Studies. No video link has been added yet; the player appears here as soon as the link is added."]
     },
     {
-      id: "l-g10-philosophy", grade: 10, subjectId: "philosophy", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      id: "l-g10-philosophy", grade: 10, subjectId: "philosophy", term: 1, unit: 1, mins: 33, videoUrl: "https://www.youtube.com/watch?v=ARlJaZvq-Sw", sample: false, videoSlot: true,
       ar: "الفلسفة والمنطق",
       en: "Philosophy & Logic",
       bodyAr: ["هذا الدرس مخصص لمادة الفلسفة والمنطق. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
       bodyEn: ["This lesson slot is for Philosophy & Logic. No video link has been added yet; the player appears here as soon as the link is added."]
     },
     {
-      id: "l-g11-arabic", grade: 11, subjectId: "arabic", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      id: "l-g11-arabic", grade: 11, subjectId: "arabic", term: 1, unit: 1, mins: 35, videoUrl: "https://www.youtube.com/watch?v=jjxPWrsnj5Q", sample: false, videoSlot: true,
       ar: "اللغة العربية",
       en: "Arabic",
       bodyAr: ["هذا الدرس مخصص لمادة اللغة العربية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
       bodyEn: ["This lesson slot is for Arabic. No video link has been added yet; the player appears here as soon as the link is added."]
     },
     {
-      id: "l-g11-english", grade: 11, subjectId: "english", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      id: "l-g11-english", grade: 11, subjectId: "english", term: 1, unit: 1, mins: 31, videoUrl: "https://www.youtube.com/watch?v=-W1jrpTAI_0", sample: false, videoSlot: true,
       ar: "اللغة الإنجليزية",
       en: "English",
       bodyAr: ["هذا الدرس مخصص لمادة اللغة الإنجليزية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
       bodyEn: ["This lesson slot is for English. No video link has been added yet; the player appears here as soon as the link is added."]
     },
     {
-      id: "l-g11-physics", grade: 11, subjectId: "physics", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      id: "l-g11-physics", grade: 11, subjectId: "physics", term: 1, unit: 1, mins: 51, videoUrl: "https://www.youtube.com/watch?v=tFIzzOTM0Fo", sample: false, videoSlot: true,
       ar: "الفيزياء",
       en: "Physics",
       bodyAr: ["هذا الدرس مخصص لمادة الفيزياء. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
       bodyEn: ["This lesson slot is for Physics. No video link has been added yet; the player appears here as soon as the link is added."]
     },
     {
-      id: "l-g11-chemistry", grade: 11, subjectId: "chemistry", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      id: "l-g11-chemistry", grade: 11, subjectId: "chemistry", term: 1, unit: 1, mins: 42, videoUrl: "https://www.youtube.com/watch?v=4ESVxeIeJ_w", sample: false, videoSlot: true,
       ar: "الكيمياء",
       en: "Chemistry",
       bodyAr: ["هذا الدرس مخصص لمادة الكيمياء. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
       bodyEn: ["This lesson slot is for Chemistry. No video link has been added yet; the player appears here as soon as the link is added."]
     },
     {
-      id: "l-g11-biology", grade: 11, subjectId: "biology", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      id: "l-g11-biology", grade: 11, subjectId: "biology", term: 1, unit: 1, mins: 28, videoUrl: "https://www.youtube.com/watch?v=nSsAD-KVxDs", sample: false, videoSlot: true,
       ar: "الأحياء",
       en: "Biology",
       bodyAr: ["هذا الدرس مخصص لمادة الأحياء. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
       bodyEn: ["This lesson slot is for Biology. No video link has been added yet; the player appears here as soon as the link is added."]
     },
     {
-      id: "l-g11-history", grade: 11, subjectId: "history", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      id: "l-g11-history", grade: 11, subjectId: "history", term: 1, unit: 1, mins: 30, videoUrl: "https://www.youtube.com/watch?v=4vdfTe5LT34", sample: false, videoSlot: true,
       ar: "التاريخ",
       en: "History",
       bodyAr: ["هذا الدرس مخصص لمادة التاريخ. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
       bodyEn: ["This lesson slot is for History. No video link has been added yet; the player appears here as soon as the link is added."]
     },
     {
-      id: "l-g11-geography", grade: 11, subjectId: "geography", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      id: "l-g11-geography", grade: 11, subjectId: "geography", term: 1, unit: 1, mins: 36, videoUrl: "https://www.youtube.com/watch?v=nEd-XH1enC8", sample: false, videoSlot: true,
       ar: "الجغرافيا",
       en: "Geography",
       bodyAr: ["هذا الدرس مخصص لمادة الجغرافيا. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
       bodyEn: ["This lesson slot is for Geography. No video link has been added yet; the player appears here as soon as the link is added."]
     },
     {
-      id: "l-g11-philosophy", grade: 11, subjectId: "philosophy", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      id: "l-g11-philosophy", grade: 11, subjectId: "philosophy", term: 1, unit: 1, mins: 39, videoUrl: "https://www.youtube.com/watch?v=ndVaElu9ZeQ", sample: false, videoSlot: true,
       ar: "الفلسفة والمنطق",
       en: "Philosophy & Logic",
       bodyAr: ["هذا الدرس مخصص لمادة الفلسفة والمنطق. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
       bodyEn: ["This lesson slot is for Philosophy & Logic. No video link has been added yet; the player appears here as soon as the link is added."]
     },
     {
-      id: "l-g12-arabic", grade: 12, subjectId: "arabic", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      id: "l-g12-arabic", grade: 12, subjectId: "arabic", term: 1, unit: 1, mins: 45, videoUrl: "https://www.youtube.com/watch?v=1I8l3bEWIy4", sample: false, videoSlot: true,
       ar: "اللغة العربية",
       en: "Arabic",
       bodyAr: ["هذا الدرس مخصص لمادة اللغة العربية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
       bodyEn: ["This lesson slot is for Arabic. No video link has been added yet; the player appears here as soon as the link is added."]
     },
     {
-      id: "l-g12-english", grade: 12, subjectId: "english", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      id: "l-g12-english", grade: 12, subjectId: "english", term: 1, unit: 1, mins: 42, videoUrl: "https://www.youtube.com/watch?v=w_TA9pTZFJA", sample: false, videoSlot: true,
       ar: "اللغة الإنجليزية",
       en: "English",
       bodyAr: ["هذا الدرس مخصص لمادة اللغة الإنجليزية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
       bodyEn: ["This lesson slot is for English. No video link has been added yet; the player appears here as soon as the link is added."]
     },
     {
-      id: "l-g12-biology", grade: 12, subjectId: "biology", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      id: "l-g12-biology", grade: 12, subjectId: "biology", term: 1, unit: 1, mins: 24, videoUrl: "https://www.youtube.com/watch?v=H931POabkCE", sample: false, videoSlot: true,
       ar: "الأحياء",
       en: "Biology",
       bodyAr: ["هذا الدرس مخصص لمادة الأحياء. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
       bodyEn: ["This lesson slot is for Biology. No video link has been added yet; the player appears here as soon as the link is added."]
     },
     {
-      id: "l-g12-history", grade: 12, subjectId: "history", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      id: "l-g12-history", grade: 12, subjectId: "history", term: 1, unit: 1, mins: 35, videoUrl: "https://www.youtube.com/watch?v=V_a096O3nJU", sample: false, videoSlot: true,
       ar: "التاريخ",
       en: "History",
       bodyAr: ["هذا الدرس مخصص لمادة التاريخ. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
       bodyEn: ["This lesson slot is for History. No video link has been added yet; the player appears here as soon as the link is added."]
     },
     {
-      id: "l-g12-geography", grade: 12, subjectId: "geography", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      id: "l-g12-geography", grade: 12, subjectId: "geography", term: 1, unit: 1, mins: 32, videoUrl: "https://www.youtube.com/watch?v=wjomc05hi5g", sample: false, videoSlot: true,
       ar: "الجغرافيا",
       en: "Geography",
       bodyAr: ["هذا الدرس مخصص لمادة الجغرافيا. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
