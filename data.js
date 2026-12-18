@@ -104,8 +104,8 @@
     },
     {
       id: "l-eng-s2-tenses", grade: 10, subjectId: "english", term: 1, unit: 1, mins: 32, videoUrl: "https://www.youtube.com/watch?v=7IpIX0lx3tM", sample: false,
-      ar: "الأزمنة: المضارع البسيط والمضارع المستمر",
-      en: "Present simple vs present continuous",
+      ar: "المضارع البسيط",
+      en: "The present simple",
       bodyAr: [
         "هذا الدرس عن المضارع البسيط في اللغة الإنجليزية.",
         "الفيديو من الوحدة الثامنة في منهج الصف الأول الثانوي، ويشرح المضارع البسيط وقواعده.",
@@ -217,38 +217,42 @@
       bulletsEn: [],
     },
     {
-      id: "l-math-p2-fractions", grade: 8, subjectId: "math", term: 1, unit: 2, mins: 37, videoUrl: "https://www.youtube.com/watch?v=BFmXcH3ctu8", sample: true,
-      ar: "جمع وطرح الكسور",
-      en: "Adding and subtracting fractions",
+      id: "l-math-p2-fractions", grade: 8, subjectId: "math", term: 1, unit: 2, mins: 37, videoUrl: "https://www.youtube.com/watch?v=BFmXcH3ctu8", sample: false,
+      ar: "العمليات على الأعداد الحقيقية",
+      en: "Operations on real numbers",
       bodyAr: [
-        "لجمع كسرين بمقامين مختلفين، نوحّد المقام أولًا بإيجاد المضاعف المشترك الأصغر.",
-        "مثال: 1/3 + 1/4 = 4/12 + 3/12 = 7/12.",
-        "بعد الجمع، بسّط الكسر إن أمكن."
+        "هذا الدرس عن العمليات على الأعداد الحقيقية: الجمع والطرح والضرب والقسمة عليها.",
+        "الفيديو هو الدرس الثالث في رياضيات الصف الثاني الإعدادي في المنهج الحالي، ويشرح هذه العمليات خطوة بخطوة.",
+        "بعد الدرس يستطيع الطالب إجراء العمليات الأربع على الأعداد الحقيقية كما في الفيديو.",
+        "الشرح الكامل والأمثلة في الفيديو أعلى الصفحة."
       ],
-      bulletsAr: ["لا تجمع المقامات.", "وحّد المقامات أولًا.", "بسّط الناتج دائمًا."],
+      bulletsAr: [],
       bodyEn: [
-        "To add fractions with different denominators, first find the lowest common multiple and convert.",
-        "Example: 1/3 + 1/4 = 4/12 + 3/12 = 7/12.",
-        "Simplify the result when possible."
+        "This lesson is about operations on real numbers: adding, subtracting, multiplying and dividing them.",
+        "The video is lesson three of the current second-year preparatory mathematics curriculum and works through those operations step by step.",
+        "After it, the student should be able to carry out all four operations on real numbers as the video shows.",
+        "The full explanation and worked examples are in the video at the top of the page."
       ],
-      bulletsEn: ["Never add the denominators.", "Unify denominators first.", "Always simplify the answer."]
+      bulletsEn: [],
     },
     {
-      id: "l-ar-s2-rhetoric", grade: 10, subjectId: "arabic", term: 1, unit: 2, mins: 42, videoUrl: "https://www.youtube.com/watch?v=13EWls3Jf58", sample: true,
-      ar: "التشبيه والاستعارة",
-      en: "Simile and metaphor",
+      id: "l-ar-s2-rhetoric", grade: 10, subjectId: "arabic", term: 1, unit: 2, mins: 42, videoUrl: "https://www.youtube.com/watch?v=13EWls3Jf58", sample: false,
+      ar: "المجاز والتشبيه",
+      en: "Figurative language and simile",
       bodyAr: [
-        "التشبيه عقد مقارنة بين شيئين يشتركان في صفة باستخدام أداة تشبيه: كالأسد في الشجاعة.",
-        "الاستعارة تشبيه حُذف أحد طرفيه: رأيت أسدًا يخطب.",
-        "البلاغة تعتمد على نقل المعنى من الحسي إلى المجرد."
+        "هذا الدرس في البلاغة عن المجاز والتشبيه.",
+        "الفيديو من مقرر البلاغة للصف الأول الثانوي، وهو أول درس بلاغة في الترم الأول، ويشرح المجاز والتشبيه.",
+        "بعد الدرس يستطيع الطالب التمييز بين المجاز والتشبيه كما يعرضهما الفيديو.",
+        "الشرح الكامل والأمثلة في الفيديو أعلى الصفحة."
       ],
-      bulletsAr: ["أركان التشبيه: المشبه، المشبه به، أداة التشبيه، وجه الشبه.", "الاستعارة قد تكون تصريحية أو مكنية.", "الاستعارة أقوى تأثيرًا من التشبيه المباشر."],
+      bulletsAr: [],
       bodyEn: [
-        "A simile compares two things sharing a quality using a comparison word: brave as a lion.",
-        "A metaphor drops one side of the comparison: I saw a lion speaking.",
-        "Rhetoric moves meaning from the concrete to the abstract."
+        "This rhetoric lesson is about figurative language (المجاز) and simile (التشبيه).",
+        "The video is from the first-year secondary rhetoric course, the first rhetoric lesson of the first term, and explains both.",
+        "After it, the student should be able to tell figurative expression from simile as the video presents them.",
+        "The full explanation and examples are in the video at the top of the page."
       ],
-      bulletsEn: ["A simile has four parts.", "Metaphor can be explicit or implied.", "Metaphor usually lands harder than a plain simile."]
+      bulletsEn: [],
     },
     {
       id: "l-phil-s3-logic", grade: 12, subjectId: "philosophy", term: 1, unit: 1, mins: 31, videoUrl: "https://www.youtube.com/watch?v=aBTEdSNnIko", sample: false,
