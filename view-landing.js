@@ -94,9 +94,8 @@
           '<p class="nx-lead">' + esc(L("lead")) + "</p>" +
           '<div class="nx-cta-row">' +
             '<a class="nx-gold-btn lg" href="#/signup">' + Icon("sparkles") + esc(L("ctaStart")) + "</a>" +
-            '<a class="nx-outline-btn lg" href="#/login">' + Icon("play") + esc(L("ctaDiscover")) + "</a>" +
+            '<a class="nx-outline-btn lg" href="#nx-features">' + Icon("play") + esc(L("ctaDiscover")) + "</a>" +
           "</div>" +
-          '<div class="nx-dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>' +
         "</div>" +
         '<div class="nx-hero-art"><img src="img-hero.jpg" alt="NEXORA" loading="eager"></div>' +
       "</section>" +
@@ -106,7 +105,7 @@
         '<div class="nx-about">' +
           "<h2>" + esc(L("aboutTitle")) + "</h2>" +
           '<p>' + esc(L("aboutText")) + "</p>" +
-          '<a class="nx-outline-btn" href="#/login">' + esc(L("aboutMore")) + Icon("arrowLeft") + "</a>" +
+          '<a class="nx-outline-btn" href="#nx-features">' + esc(L("aboutMore")) + Icon("arrowLeft") + "</a>" +
         "</div>" +
         '<div class="nx-video">' +
           '<img src="img-video.jpg" alt="">' +
