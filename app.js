@@ -1,11 +1,13 @@
 /* NEXORA — app shell: theme/language, router, navigation, landing, auth, settings, assistant. */
 (function () {
   /* Interface build. Bump together with the ?v= tags in index.html on every deploy. */
-  const BUILD = "2026-12-18.9";
+  const BUILD = "2026-12-18.10";
+  try {
+    localStorage.removeItem("nexora.geminiKey");
+    localStorage.removeItem("nexora.geminiModel");
+  } catch (e) {}
   window.NEXORA_BUILD = BUILD;
-  /* Platform key slot: empty means a visitor must paste their own key on the AI page.
-     A key cannot live in a public repository: GitHub blocks the commit and the key would be
-     readable by anyone. Set it only from a non-public source, or use a server-side proxy. */
+  /* Preserve a platform key value loaded before this script. */
   window.NEXORA_AI_KEY = window.NEXORA_AI_KEY || "";
   const { Icon, esc, uname, num, toast, modal, confirmDialog, fmtDate, statCard, badge, emptyState } = UI;
   const D = window.NEXORA_DATA;
@@ -511,51 +513,27 @@
       });
     },
 
-    /* ---------- assistant (Gemini with a key kept in this browser) ---------- */
+    /* ---------- assistant (Gemini with the configured platform key) ---------- */
     assistantUserKey() {
-      try { return localStorage.getItem("nexora.geminiKey") || ""; } catch (e) { return ""; }
+      return "";
     },
     assistantDefaultKey() {
       return String(window.NEXORA_AI_KEY || "").trim();
     },
-    /* A visitor's own key wins; otherwise the platform key from config.js is used. */
+    /* This build uses the platform key and fixed model only. */
     assistantKey() {
-      return this.assistantUserKey() || this.assistantDefaultKey();
+      return this.assistantDefaultKey();
     },
 
-    assistantModel() { try { return localStorage.getItem("nexora.geminiModel") || ""; } catch (e) { return ""; } },
-    setAssistantModel(m) { try { if (m) localStorage.setItem("nexora.geminiModel", m); else localStorage.removeItem("nexora.geminiModel"); } catch (e) {} },
+    assistantModel() { return this.PRIMARY_MODEL; },
+    setAssistantModel() {},
 
     /* One primary model, proven against the platform key. Discovery runs only after a failure. */
     PRIMARY_MODEL: "gemini-3.5-flash-lite",
-    FALLBACK_MODELS: ["gemini-3.5-flash"],
 
-    /* Only called when the primary model actually fails: ask the API what this key may use. */
-    async geminiPickModel(key) {
-      const cached = this.assistantModel();
-      if (cached) return cached;
-      let list = [];
-      try {
-        const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", {
-          headers: { "x-goog-api-key": key }
-        });
-        if (res.ok) {
-          const data = await res.json();
-          list = (data.models || [])
-            .filter((m) => (m.supportedGenerationMethods || []).indexOf("generateContent") > -1)
-            .map((m) => String(m.name || "").replace(/^models\//, ""))
-            .filter((n) => n && !/tts|image|imagen|audio|live|embed|customtools|aqa|vision|veo/i.test(n));
-        }
-      } catch (e) { list = []; }
-      if (!list.length) list = [this.PRIMARY_MODEL].concat(this.FALLBACK_MODELS);
-      const score = (n) => {
-        const v = parseFloat((n.match(/gemini-(\d+(?:\.\d+)?)/) || [0, 0])[1]) || 0;
-        const tier = /flash-lite/.test(n) ? 2 : (/flash/.test(n) ? 3 : (/pro/.test(n) ? 1 : 0));
-        return (v >= 3 ? 100 : 0) + tier * 10 + v;
-      };
-      list.sort((a, b) => score(b) - score(a));
-      this.setAssistantModel(list[0]);
-      return list[0];
+    /* The platform key is verified for this model; never restore a stale cached model. */
+    async geminiPickModel() {
+      return this.PRIMARY_MODEL;
     },
 
     geminiErrorText(status, msg) {
@@ -647,21 +625,7 @@
         contents: contents,
         generationConfig: { temperature: 0.4, maxOutputTokens: 600 }
       };
-      const cached = this.assistantModel();
-      const primary = cached || this.PRIMARY_MODEL;
-      try {
-        return await this.geminiStream(key, primary, body, onText);
-      } catch (err) {
-        if (!(err && err.kind === "http" && err.status === 404)) throw err;
-        this.setAssistantModel("");
-        const again = await this.geminiPickModel(key);
-        if (!again || again === primary) {
-          const fb = this.FALLBACK_MODELS[0];
-          if (!fb || fb === primary) throw err;
-          return await this.geminiStream(key, fb, body, onText);
-        }
-        return await this.geminiStream(key, again, body, onText);
-      }
+      return await this.geminiStream(key, this.PRIMARY_MODEL, body, onText);
     },
 
     isErrorText(text) {
