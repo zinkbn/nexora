@@ -1,8 +1,12 @@
 /* NEXORA — app shell: theme/language, router, navigation, landing, auth, settings, assistant. */
 (function () {
   /* Interface build. Bump together with the ?v= tags in index.html on every deploy. */
-  const BUILD = "2026-12-18.1";
+  const BUILD = "2026-12-18.2";
   window.NEXORA_BUILD = BUILD;
+  /* Platform key slot: empty means a visitor must paste their own key on the AI page.
+     A key cannot live in a public repository: GitHub blocks the commit and the key would be
+     readable by anyone. Set it only from a non-public source, or use a server-side proxy. */
+  window.NEXORA_AI_KEY = "";
   const { Icon, esc, uname, num, toast, modal, confirmDialog, fmtDate, statCard, badge, emptyState } = UI;
   const D = window.NEXORA_DATA;
   window.Views = window.Views || {};
@@ -508,8 +512,15 @@
     },
 
     /* ---------- assistant (Gemini with a key kept in this browser) ---------- */
-    assistantKey() {
+    assistantUserKey() {
       try { return localStorage.getItem("nexora.geminiKey") || ""; } catch (e) { return ""; }
+    },
+    assistantDefaultKey() {
+      return String(window.NEXORA_AI_KEY || "").trim();
+    },
+    /* A visitor's own key wins; otherwise the platform key from config.js is used. */
+    assistantKey() {
+      return this.assistantUserKey() || this.assistantDefaultKey();
     },
 
     assistantModel() { try { return localStorage.getItem("nexora.geminiModel") || ""; } catch (e) { return ""; } },
@@ -636,17 +647,19 @@
           '<div class="head-actions">' + (key
             ? '<span class="badge ok">' + Icon("check") + esc(t("assistant.connected")) + "</span>"
             : '<span class="badge warn">' + Icon("alert") + esc(t("common.notConnected")) + "</span>") +
+            (key && !this.assistantUserKey() && this.assistantDefaultKey() ? '<span class="badge ghost">' + esc(t("assistant.platformKey")) + "</span>" : "") +
             (convo.some((m) => App.isErrorText(m.text)) ? '<button class="btn btn-ghost btn-sm" id="clear-errors">' + Icon("alert") + esc(t("assistant.clearErrors")) + "</button>" : "") +
             '<button class="btn btn-ghost btn-sm" id="clear-chat">' + Icon("trash") + esc(t("assistant.clear")) + "</button></div></div>" +
         (key ? "" : '<div class="banner">' + Icon("alert") + "<div>" + esc(t("assistant.notConnected")) + "</div></div>") +
-        '<section class="card mb-4"><div class="card-head"><h3 class="card-title">' + esc(t("assistant.keyTitle")) + "</h3>" +
+        (this._keyAuthFailed ? '<div class="banner">' + Icon("alert") + "<div>" + esc(t("assistant.keyFallback")) + "</div></div>" : "") +
+        '<section class="card mb-4"><div class="card-head"><h3 class="card-title">' + esc(t("assistant.ownKeyTitle")) + "</h3>" +
           (key ? '<span class="badge ghost" style="margin-inline-start:auto">' + esc(t("common.savedLocally")) + "</span>" : "") + "</div>" +
           '<div class="row" style="gap:10px;flex-wrap:wrap">' +
             '<input class="input" id="ai-key" type="password" autocomplete="off" placeholder="' + esc(t("assistant.keyPlaceholder")) + '" style="flex:1;min-width:220px">' +
             '<button class="btn btn-primary btn-sm" id="ai-key-save">' + Icon("key") + esc(t("assistant.keySave")) + "</button>" +
             (key ? '<button class="btn btn-ghost btn-sm" id="ai-key-clear">' + Icon("trash") + esc(t("assistant.keyClear")) + "</button>" : "") +
           "</div>" +
-          '<p class="hint mt-2">' + esc(t("assistant.keyNote")) +
+          '<p class="hint mt-2">' + esc(this.assistantUserKey() ? t("assistant.keyNote") : t("assistant.defaultKeyNote")) +
             (key && this.assistantModel() ? " · " + esc(t("assistant.modelLabel")) + esc(this.assistantModel()) : "") + "</p></section>" +
         '<div class="card"><div class="stack" id="chat-log" style="max-height:52vh;overflow:auto">' + bubbles + "</div>" +
           '<form id="chat-form" class="row mt-4" style="gap:8px">' +
@@ -720,7 +733,11 @@
           slot.textContent = answer;
           saveMsg("bot", answer);
         } catch (err) {
-          slot.textContent = t("assistant.callFailed") + " " + ((err && err.message) || "");
+          slot.textContent = (err && err.message) || t("assistant.callFailed");
+          if (err && err.kind === "http" && (err.status === 400 || err.status === 401 || err.status === 403) && !App.assistantUserKey()) {
+            App._keyAuthFailed = true;
+            App.render();
+          }
         } finally {
           if (btn) btn.disabled = false;
           scroll();
