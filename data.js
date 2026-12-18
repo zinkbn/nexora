@@ -270,473 +270,480 @@
       bulletsEn: [],
     },
     {
+      id: "l-g1-arabic", grade: 1, subjectId: "arabic", term: 1, unit: 1, mins: 24, videoUrl: "https://www.youtube.com/watch?v=gb_-8cRO3Qs", sample: false, videoSlot: true,
+      ar: "اللغة العربية",
+      en: "Arabic",
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
+    },
+    {
       id: "l-g1-english", grade: 1, subjectId: "english", term: 1, unit: 1, mins: 15, videoUrl: "https://www.youtube.com/watch?v=OfMmXNrrp-g", sample: false, videoSlot: true,
       ar: "اللغة الإنجليزية",
       en: "English",
-      bodyAr: ["هذا الدرس مخصص لمادة اللغة الإنجليزية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for English. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g1-math", grade: 1, subjectId: "math", term: 1, unit: 1, mins: 20, videoUrl: "https://www.youtube.com/watch?v=a6nNM_neRUU", sample: false, videoSlot: true,
       ar: "الرياضيات",
       en: "Mathematics",
-      bodyAr: ["هذا الدرس مخصص لمادة الرياضيات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Mathematics. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g1-science", grade: 1, subjectId: "science", term: 1, unit: 1, mins: 10, videoUrl: "https://www.youtube.com/watch?v=FrZk0jkLAcA", sample: false, videoSlot: true,
       ar: "العلوم",
       en: "Science",
-      bodyAr: ["هذا الدرس مخصص لمادة العلوم. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Science. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g1-religion", grade: 1, subjectId: "religion", term: 1, unit: 1, mins: 12, videoUrl: "https://www.youtube.com/watch?v=beVKMLIR1N8", sample: false, videoSlot: true,
       ar: "التربية الدينية",
       en: "Religious Education",
-      bodyAr: ["هذا الدرس مخصص لمادة التربية الدينية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Religious Education. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g1-ict", grade: 1, subjectId: "ict", term: 1, unit: 1, mins: 15, videoUrl: "https://www.youtube.com/watch?v=YD6K5WORNTs", sample: false, videoSlot: true,
       ar: "تكنولوجيا المعلومات",
       en: "ICT",
-      bodyAr: ["هذا الدرس مخصص لمادة تكنولوجيا المعلومات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for ICT. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g2-arabic", grade: 2, subjectId: "arabic", term: 1, unit: 1, mins: 18, videoUrl: "https://www.youtube.com/watch?v=rTIcQ1oKqH4", sample: false, videoSlot: true,
       ar: "اللغة العربية",
       en: "Arabic",
-      bodyAr: ["هذا الدرس مخصص لمادة اللغة العربية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Arabic. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g2-english", grade: 2, subjectId: "english", term: 1, unit: 1, mins: 32, videoUrl: "https://www.youtube.com/watch?v=6RyUCDeITf0", sample: false, videoSlot: true,
       ar: "اللغة الإنجليزية",
       en: "English",
-      bodyAr: ["هذا الدرس مخصص لمادة اللغة الإنجليزية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for English. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g2-math", grade: 2, subjectId: "math", term: 1, unit: 1, mins: 13, videoUrl: "https://www.youtube.com/watch?v=TcZxPaAwxB4", sample: false, videoSlot: true,
       ar: "الرياضيات",
       en: "Mathematics",
-      bodyAr: ["هذا الدرس مخصص لمادة الرياضيات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Mathematics. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g2-science", grade: 2, subjectId: "science", term: 1, unit: 1, mins: 11, videoUrl: "https://www.youtube.com/watch?v=HRZV8WfXqZU", sample: false, videoSlot: true,
       ar: "العلوم",
       en: "Science",
-      bodyAr: ["هذا الدرس مخصص لمادة العلوم. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Science. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g2-religion", grade: 2, subjectId: "religion", term: 1, unit: 1, mins: 9, videoUrl: "https://www.youtube.com/watch?v=13WQmssJf5A", sample: false, videoSlot: true,
       ar: "التربية الدينية",
       en: "Religious Education",
-      bodyAr: ["هذا الدرس مخصص لمادة التربية الدينية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Religious Education. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g2-ict", grade: 2, subjectId: "ict", term: 1, unit: 1, mins: 14, videoUrl: "https://www.youtube.com/watch?v=KpF72yqmU3M", sample: false, videoSlot: true,
       ar: "تكنولوجيا المعلومات",
       en: "ICT",
-      bodyAr: ["هذا الدرس مخصص لمادة تكنولوجيا المعلومات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for ICT. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g3-arabic", grade: 3, subjectId: "arabic", term: 1, unit: 1, mins: 10, videoUrl: "https://www.youtube.com/watch?v=MhKntqxNsds", sample: false, videoSlot: true,
       ar: "اللغة العربية",
       en: "Arabic",
-      bodyAr: ["هذا الدرس مخصص لمادة اللغة العربية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Arabic. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g3-english", grade: 3, subjectId: "english", term: 1, unit: 1, mins: 36, videoUrl: "https://www.youtube.com/watch?v=Ui4qE4ZgUj0", sample: false, videoSlot: true,
       ar: "اللغة الإنجليزية",
       en: "English",
-      bodyAr: ["هذا الدرس مخصص لمادة اللغة الإنجليزية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for English. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g3-math", grade: 3, subjectId: "math", term: 1, unit: 1, mins: 24, videoUrl: "https://www.youtube.com/watch?v=c9Mb6rXJ-dI", sample: false, videoSlot: true,
       ar: "الرياضيات",
       en: "Mathematics",
-      bodyAr: ["هذا الدرس مخصص لمادة الرياضيات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Mathematics. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g3-science", grade: 3, subjectId: "science", term: 1, unit: 1, mins: 11, videoUrl: "https://www.youtube.com/watch?v=cuA64GKbgOU", sample: false, videoSlot: true,
       ar: "العلوم",
       en: "Science",
-      bodyAr: ["هذا الدرس مخصص لمادة العلوم. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Science. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g3-religion", grade: 3, subjectId: "religion", term: 1, unit: 1, mins: 14, videoUrl: "https://www.youtube.com/watch?v=YoC25xwe-dg", sample: false, videoSlot: true,
       ar: "التربية الدينية",
       en: "Religious Education",
-      bodyAr: ["هذا الدرس مخصص لمادة التربية الدينية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Religious Education. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g3-ict", grade: 3, subjectId: "ict", term: 1, unit: 1, mins: 16, videoUrl: "https://www.youtube.com/watch?v=7_Tddt69HYs", sample: false, videoSlot: true,
       ar: "تكنولوجيا المعلومات",
       en: "ICT",
-      bodyAr: ["هذا الدرس مخصص لمادة تكنولوجيا المعلومات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for ICT. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g4-arabic", grade: 4, subjectId: "arabic", term: 1, unit: 1, mins: 16, videoUrl: "https://www.youtube.com/watch?v=2jMvv8WX4JA", sample: false, videoSlot: true,
       ar: "اللغة العربية",
       en: "Arabic",
-      bodyAr: ["هذا الدرس مخصص لمادة اللغة العربية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Arabic. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g4-english", grade: 4, subjectId: "english", term: 1, unit: 1, mins: 42, videoUrl: "https://www.youtube.com/watch?v=jYP-TgarhAw", sample: false, videoSlot: true,
       ar: "اللغة الإنجليزية",
       en: "English",
-      bodyAr: ["هذا الدرس مخصص لمادة اللغة الإنجليزية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for English. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g4-math", grade: 4, subjectId: "math", term: 1, unit: 1, mins: 36, videoUrl: "https://www.youtube.com/watch?v=P_6E-jU-4xM", sample: false, videoSlot: true,
       ar: "الرياضيات",
       en: "Mathematics",
-      bodyAr: ["هذا الدرس مخصص لمادة الرياضيات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Mathematics. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g4-science", grade: 4, subjectId: "science", term: 1, unit: 1, mins: 20, videoUrl: "https://www.youtube.com/watch?v=X7O5u7DDUrc", sample: false, videoSlot: true,
       ar: "العلوم",
       en: "Science",
-      bodyAr: ["هذا الدرس مخصص لمادة العلوم. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Science. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g4-religion", grade: 4, subjectId: "religion", term: 1, unit: 1, mins: 21, videoUrl: "https://www.youtube.com/watch?v=U6quRdTvp5g", sample: false, videoSlot: true,
       ar: "التربية الدينية",
       en: "Religious Education",
-      bodyAr: ["هذا الدرس مخصص لمادة التربية الدينية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Religious Education. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g4-ict", grade: 4, subjectId: "ict", term: 1, unit: 1, mins: 24, videoUrl: "https://www.youtube.com/watch?v=24O7o1skqyA", sample: false, videoSlot: true,
       ar: "تكنولوجيا المعلومات",
       en: "ICT",
-      bodyAr: ["هذا الدرس مخصص لمادة تكنولوجيا المعلومات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for ICT. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g4-social", grade: 4, subjectId: "social", term: 1, unit: 1, mins: 13, videoUrl: "https://www.youtube.com/watch?v=RH4khMjcIds", sample: false, videoSlot: true,
       ar: "الدراسات الاجتماعية",
       en: "Social Studies",
-      bodyAr: ["هذا الدرس مخصص لمادة الدراسات الاجتماعية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Social Studies. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g5-arabic", grade: 5, subjectId: "arabic", term: 1, unit: 1, mins: 15, videoUrl: "https://www.youtube.com/watch?v=Z9OHQ9o9lWU", sample: false, videoSlot: true,
       ar: "اللغة العربية",
       en: "Arabic",
-      bodyAr: ["هذا الدرس مخصص لمادة اللغة العربية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Arabic. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g5-english", grade: 5, subjectId: "english", term: 1, unit: 1, mins: 22, videoUrl: "https://www.youtube.com/watch?v=CG_6bGaofbA", sample: false, videoSlot: true,
       ar: "اللغة الإنجليزية",
       en: "English",
-      bodyAr: ["هذا الدرس مخصص لمادة اللغة الإنجليزية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for English. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g5-math", grade: 5, subjectId: "math", term: 1, unit: 1, mins: 31, videoUrl: "https://www.youtube.com/watch?v=ZvZ3IF3Z6_k", sample: false, videoSlot: true,
       ar: "الرياضيات",
       en: "Mathematics",
-      bodyAr: ["هذا الدرس مخصص لمادة الرياضيات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Mathematics. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g5-science", grade: 5, subjectId: "science", term: 1, unit: 1, mins: 17, videoUrl: "https://www.youtube.com/watch?v=6hbYKrmg1Pg", sample: false, videoSlot: true,
       ar: "العلوم",
       en: "Science",
-      bodyAr: ["هذا الدرس مخصص لمادة العلوم. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Science. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g5-religion", grade: 5, subjectId: "religion", term: 1, unit: 1, mins: 15, videoUrl: "https://www.youtube.com/watch?v=lwJNi2Ts8tY", sample: false, videoSlot: true,
       ar: "التربية الدينية",
       en: "Religious Education",
-      bodyAr: ["هذا الدرس مخصص لمادة التربية الدينية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Religious Education. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g5-ict", grade: 5, subjectId: "ict", term: 1, unit: 1, mins: 27, videoUrl: "https://www.youtube.com/watch?v=05HA-0Hr-BA", sample: false, videoSlot: true,
       ar: "تكنولوجيا المعلومات",
       en: "ICT",
-      bodyAr: ["هذا الدرس مخصص لمادة تكنولوجيا المعلومات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for ICT. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g5-social", grade: 5, subjectId: "social", term: 1, unit: 1, mins: 27, videoUrl: "https://www.youtube.com/watch?v=rswr-XtQnd4", sample: false, videoSlot: true,
       ar: "الدراسات الاجتماعية",
       en: "Social Studies",
-      bodyAr: ["هذا الدرس مخصص لمادة الدراسات الاجتماعية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Social Studies. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g6-arabic", grade: 6, subjectId: "arabic", term: 1, unit: 1, mins: 20, videoUrl: "https://www.youtube.com/watch?v=SaDoymMhWuQ", sample: false, videoSlot: true,
       ar: "اللغة العربية",
       en: "Arabic",
-      bodyAr: ["هذا الدرس مخصص لمادة اللغة العربية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Arabic. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g6-english", grade: 6, subjectId: "english", term: 1, unit: 1, mins: 34, videoUrl: "https://www.youtube.com/watch?v=I_G_C7jP_yg", sample: false, videoSlot: true,
       ar: "اللغة الإنجليزية",
       en: "English",
-      bodyAr: ["هذا الدرس مخصص لمادة اللغة الإنجليزية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for English. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g6-math", grade: 6, subjectId: "math", term: 1, unit: 1, mins: 39, videoUrl: "https://www.youtube.com/watch?v=Js70YXwH2wE", sample: false, videoSlot: true,
       ar: "الرياضيات",
       en: "Mathematics",
-      bodyAr: ["هذا الدرس مخصص لمادة الرياضيات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Mathematics. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g6-science", grade: 6, subjectId: "science", term: 1, unit: 1, mins: 19, videoUrl: "https://www.youtube.com/watch?v=Y6wcZf1NA8Q", sample: false, videoSlot: true,
       ar: "العلوم",
       en: "Science",
-      bodyAr: ["هذا الدرس مخصص لمادة العلوم. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Science. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g6-religion", grade: 6, subjectId: "religion", term: 1, unit: 1, mins: 13, videoUrl: "https://www.youtube.com/watch?v=RAmoBtrqyns", sample: false, videoSlot: true,
       ar: "التربية الدينية",
       en: "Religious Education",
-      bodyAr: ["هذا الدرس مخصص لمادة التربية الدينية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Religious Education. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g6-ict", grade: 6, subjectId: "ict", term: 1, unit: 1, mins: 23, videoUrl: "https://www.youtube.com/watch?v=gpb72QBL8NM", sample: false, videoSlot: true,
       ar: "تكنولوجيا المعلومات",
       en: "ICT",
-      bodyAr: ["هذا الدرس مخصص لمادة تكنولوجيا المعلومات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for ICT. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g6-social", grade: 6, subjectId: "social", term: 1, unit: 1, mins: 19, videoUrl: "https://www.youtube.com/watch?v=H7vxUjTpCIg", sample: false, videoSlot: true,
       ar: "الدراسات الاجتماعية",
       en: "Social Studies",
-      bodyAr: ["هذا الدرس مخصص لمادة الدراسات الاجتماعية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Social Studies. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g7-english", grade: 7, subjectId: "english", term: 1, unit: 1, mins: 45, videoUrl: "https://www.youtube.com/watch?v=vb6dIGY1fr8", sample: false, videoSlot: true,
       ar: "اللغة الإنجليزية",
       en: "English",
-      bodyAr: ["هذا الدرس مخصص لمادة اللغة الإنجليزية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for English. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g7-math", grade: 7, subjectId: "math", term: 1, unit: 1, mins: 43, videoUrl: "https://www.youtube.com/watch?v=kWdcwoeJhHU", sample: false, videoSlot: true,
       ar: "الرياضيات",
       en: "Mathematics",
-      bodyAr: ["هذا الدرس مخصص لمادة الرياضيات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Mathematics. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g7-science", grade: 7, subjectId: "science", term: 1, unit: 1, mins: 36, videoUrl: "https://www.youtube.com/watch?v=3O_KOnB80nQ", sample: false, videoSlot: true,
       ar: "العلوم",
       en: "Science",
-      bodyAr: ["هذا الدرس مخصص لمادة العلوم. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Science. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g7-social", grade: 7, subjectId: "social", term: 1, unit: 1, mins: 45, videoUrl: "https://www.youtube.com/watch?v=pQs5aEc8k_Y", sample: false, videoSlot: true,
       ar: "الدراسات الاجتماعية",
       en: "Social Studies",
-      bodyAr: ["هذا الدرس مخصص لمادة الدراسات الاجتماعية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Social Studies. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g8-arabic", grade: 8, subjectId: "arabic", term: 1, unit: 1, mins: 17, videoUrl: "https://www.youtube.com/watch?v=q7Z2GtiEJfU", sample: false, videoSlot: true,
       ar: "اللغة العربية",
       en: "Arabic",
-      bodyAr: ["هذا الدرس مخصص لمادة اللغة العربية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Arabic. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g8-english", grade: 8, subjectId: "english", term: 1, unit: 1, mins: 41, videoUrl: "https://www.youtube.com/watch?v=Fn5V3mwxPck", sample: false, videoSlot: true,
       ar: "اللغة الإنجليزية",
       en: "English",
-      bodyAr: ["هذا الدرس مخصص لمادة اللغة الإنجليزية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for English. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g8-science", grade: 8, subjectId: "science", term: 1, unit: 1, mins: 39, videoUrl: "https://www.youtube.com/watch?v=4pOTpt16cGY", sample: false, videoSlot: true,
       ar: "العلوم",
       en: "Science",
-      bodyAr: ["هذا الدرس مخصص لمادة العلوم. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Science. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g8-ict", grade: 8, subjectId: "ict", term: 1, unit: 1, mins: 37, videoUrl: "https://www.youtube.com/watch?v=MZ1-_kfbops", sample: false, videoSlot: true,
       ar: "تكنولوجيا المعلومات",
       en: "ICT",
-      bodyAr: ["هذا الدرس مخصص لمادة تكنولوجيا المعلومات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for ICT. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g9-arabic", grade: 9, subjectId: "arabic", term: 1, unit: 1, mins: 36, videoUrl: "https://www.youtube.com/watch?v=MIAiz7uIOwE", sample: false, videoSlot: true,
       ar: "اللغة العربية",
       en: "Arabic",
-      bodyAr: ["هذا الدرس مخصص لمادة اللغة العربية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Arabic. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g9-english", grade: 9, subjectId: "english", term: 1, unit: 1, mins: 30, videoUrl: "https://www.youtube.com/watch?v=ExevJ90r4fU", sample: false, videoSlot: true,
       ar: "اللغة الإنجليزية",
       en: "English",
-      bodyAr: ["هذا الدرس مخصص لمادة اللغة الإنجليزية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for English. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g9-math", grade: 9, subjectId: "math", term: 1, unit: 1, mins: 35, videoUrl: "https://www.youtube.com/watch?v=d8Cz2o4rW6Y", sample: false, videoSlot: true,
       ar: "الرياضيات",
       en: "Mathematics",
-      bodyAr: ["هذا الدرس مخصص لمادة الرياضيات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Mathematics. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g9-social", grade: 9, subjectId: "social", term: 1, unit: 1, mins: 19, videoUrl: "https://www.youtube.com/watch?v=Yy_zozI7bRc", sample: false, videoSlot: true,
       ar: "الدراسات الاجتماعية",
       en: "Social Studies",
-      bodyAr: ["هذا الدرس مخصص لمادة الدراسات الاجتماعية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Social Studies. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g9-ict", grade: 9, subjectId: "ict", term: 1, unit: 1, mins: 35, videoUrl: "https://www.youtube.com/watch?v=G3mdOShXFws", sample: false, videoSlot: true,
       ar: "تكنولوجيا المعلومات",
       en: "ICT",
-      bodyAr: ["هذا الدرس مخصص لمادة تكنولوجيا المعلومات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for ICT. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g10-science", grade: 10, subjectId: "science", term: 1, unit: 1, mins: 33, videoUrl: "https://www.youtube.com/watch?v=oxK1GE0fswU", sample: false, videoSlot: true,
       ar: "العلوم",
       en: "Science",
-      bodyAr: ["هذا الدرس مخصص لمادة العلوم. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Science. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g10-social", grade: 10, subjectId: "social", term: 1, unit: 1, mins: 25, videoUrl: "https://www.youtube.com/watch?v=Tqgy4pCmCcg", sample: false, videoSlot: true,
       ar: "الدراسات الاجتماعية",
       en: "Social Studies",
-      bodyAr: ["هذا الدرس مخصص لمادة الدراسات الاجتماعية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Social Studies. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g10-philosophy", grade: 10, subjectId: "philosophy", term: 1, unit: 1, mins: 33, videoUrl: "https://www.youtube.com/watch?v=ARlJaZvq-Sw", sample: false, videoSlot: true,
       ar: "الفلسفة والمنطق",
       en: "Philosophy & Logic",
-      bodyAr: ["هذا الدرس مخصص لمادة الفلسفة والمنطق. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Philosophy & Logic. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g11-arabic", grade: 11, subjectId: "arabic", term: 1, unit: 1, mins: 35, videoUrl: "https://www.youtube.com/watch?v=jjxPWrsnj5Q", sample: false, videoSlot: true,
       ar: "اللغة العربية",
       en: "Arabic",
-      bodyAr: ["هذا الدرس مخصص لمادة اللغة العربية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Arabic. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g11-english", grade: 11, subjectId: "english", term: 1, unit: 1, mins: 31, videoUrl: "https://www.youtube.com/watch?v=-W1jrpTAI_0", sample: false, videoSlot: true,
       ar: "اللغة الإنجليزية",
       en: "English",
-      bodyAr: ["هذا الدرس مخصص لمادة اللغة الإنجليزية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for English. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g11-physics", grade: 11, subjectId: "physics", term: 1, unit: 1, mins: 51, videoUrl: "https://www.youtube.com/watch?v=tFIzzOTM0Fo", sample: false, videoSlot: true,
       ar: "الفيزياء",
       en: "Physics",
-      bodyAr: ["هذا الدرس مخصص لمادة الفيزياء. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Physics. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g11-chemistry", grade: 11, subjectId: "chemistry", term: 1, unit: 1, mins: 42, videoUrl: "https://www.youtube.com/watch?v=4ESVxeIeJ_w", sample: false, videoSlot: true,
       ar: "الكيمياء",
       en: "Chemistry",
-      bodyAr: ["هذا الدرس مخصص لمادة الكيمياء. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Chemistry. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g11-biology", grade: 11, subjectId: "biology", term: 1, unit: 1, mins: 28, videoUrl: "https://www.youtube.com/watch?v=nSsAD-KVxDs", sample: false, videoSlot: true,
       ar: "الأحياء",
       en: "Biology",
-      bodyAr: ["هذا الدرس مخصص لمادة الأحياء. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Biology. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g11-history", grade: 11, subjectId: "history", term: 1, unit: 1, mins: 30, videoUrl: "https://www.youtube.com/watch?v=4vdfTe5LT34", sample: false, videoSlot: true,
       ar: "التاريخ",
       en: "History",
-      bodyAr: ["هذا الدرس مخصص لمادة التاريخ. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for History. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g11-geography", grade: 11, subjectId: "geography", term: 1, unit: 1, mins: 36, videoUrl: "https://www.youtube.com/watch?v=nEd-XH1enC8", sample: false, videoSlot: true,
       ar: "الجغرافيا",
       en: "Geography",
-      bodyAr: ["هذا الدرس مخصص لمادة الجغرافيا. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Geography. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g11-philosophy", grade: 11, subjectId: "philosophy", term: 1, unit: 1, mins: 39, videoUrl: "https://www.youtube.com/watch?v=ndVaElu9ZeQ", sample: false, videoSlot: true,
       ar: "الفلسفة والمنطق",
       en: "Philosophy & Logic",
-      bodyAr: ["هذا الدرس مخصص لمادة الفلسفة والمنطق. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Philosophy & Logic. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g12-arabic", grade: 12, subjectId: "arabic", term: 1, unit: 1, mins: 45, videoUrl: "https://www.youtube.com/watch?v=1I8l3bEWIy4", sample: false, videoSlot: true,
       ar: "اللغة العربية",
       en: "Arabic",
-      bodyAr: ["هذا الدرس مخصص لمادة اللغة العربية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Arabic. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g12-english", grade: 12, subjectId: "english", term: 1, unit: 1, mins: 42, videoUrl: "https://www.youtube.com/watch?v=w_TA9pTZFJA", sample: false, videoSlot: true,
       ar: "اللغة الإنجليزية",
       en: "English",
-      bodyAr: ["هذا الدرس مخصص لمادة اللغة الإنجليزية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for English. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g12-biology", grade: 12, subjectId: "biology", term: 1, unit: 1, mins: 24, videoUrl: "https://www.youtube.com/watch?v=H931POabkCE", sample: false, videoSlot: true,
       ar: "الأحياء",
       en: "Biology",
-      bodyAr: ["هذا الدرس مخصص لمادة الأحياء. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Biology. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g12-history", grade: 12, subjectId: "history", term: 1, unit: 1, mins: 35, videoUrl: "https://www.youtube.com/watch?v=V_a096O3nJU", sample: false, videoSlot: true,
       ar: "التاريخ",
       en: "History",
-      bodyAr: ["هذا الدرس مخصص لمادة التاريخ. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for History. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     },
     {
       id: "l-g12-geography", grade: 12, subjectId: "geography", term: 1, unit: 1, mins: 32, videoUrl: "https://www.youtube.com/watch?v=wjomc05hi5g", sample: false, videoSlot: true,
       ar: "الجغرافيا",
       en: "Geography",
-      bodyAr: ["هذا الدرس مخصص لمادة الجغرافيا. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
-      bodyEn: ["This lesson slot is for Geography. No video link has been added yet; the player appears here as soon as the link is added."]
+      bodyAr: ["الفيديو أعلى الصفحة يشرح هذا الدرس كاملًا. شاهد الشرح، ثم استخدم هذه الصفحة للمراجعة وللرجوع إلى ملاحظاتك."],
+      bodyEn: ["The video at the top of the page explains this lesson in full. Watch it, then use this page for revision and for your notes."]
     }
   ];
 
