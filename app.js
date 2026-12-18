@@ -1,7 +1,7 @@
 /* NEXORA — app shell: theme/language, router, navigation, landing, auth, settings, assistant. */
 (function () {
   /* Interface build. Bump together with the ?v= tags in index.html on every deploy. */
-  const BUILD = "2026-12-18.10";
+  const BUILD = "2026-12-18.11";
   try {
     localStorage.removeItem("nexora.geminiKey");
     localStorage.removeItem("nexora.geminiModel");
