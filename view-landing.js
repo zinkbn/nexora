@@ -23,7 +23,7 @@
       stats: ["صفًا دراسيًا", "مادة تعليمية", "درسًا متاحًا", "اختبارًا تفاعليًا"],
       watchTitle: "شاهد كيف تعمل", watchSub: "جولة في المنصة",
       footerTag: "مع NEXORA .. نحو مستقبل أكثر إشراقاً",
-      fLinks: ["من نحن", "الأسئلة الشائعة", "الدعم والمساعدة", "سياسة الخصوصية", "شروط الاستخدام"],
+      fLinks: ["من نحن"],
       theme: "المظهر", lang: "اللغة",
       dots: "شريحة"
     },
@@ -46,7 +46,7 @@
       stats: ["grades", "subjects", "lessons available", "interactive tests"],
       watchTitle: "See how it works", watchSub: "A tour of the platform",
       footerTag: "With NEXORA … toward a brighter future",
-      fLinks: ["About", "FAQ", "Support", "Privacy policy", "Terms of use"],
+      fLinks: ["About"],
       theme: "Theme", lang: "Language",
       dots: "slide"
     }
@@ -74,11 +74,11 @@
         "</a>" +
         '<nav class="nx-nav">' +
           navItem(L("navHome"), "#/") +
-          navItem(L("navTeacher"), "#/app/assistant") +
-          navItem(L("navPlanner"), "#/app/planner") +
-          navItem(L("navQuizzes"), "#/app/quizzes") +
-          navItem(L("navSkills"), "#/app/skills") +
-          navItem(L("navMore"), "#/app/academy") +
+          navItem(L("navTeacher"), "#nx-features") +
+          navItem(L("navPlanner"), "#nx-features") +
+          navItem(L("navQuizzes"), "#nx-features") +
+          navItem(L("navSkills"), "#nx-features") +
+          navItem(L("navMore"), "#nx-features") +
         "</nav>" +
         '<div class="nx-top-actions">' +
           '<button class="nx-ghost-btn" data-lang-toggle>' + Icon("globe") + esc(getLang() === "ar" ? "العربية" : "English") + "</button>" +
@@ -102,7 +102,7 @@
       "</section>" +
 
       /* ---------- about + features ---------- */
-      '<section class="nx-band">' +
+      '<section class="nx-band" id="nx-features">' +
         '<div class="nx-about">' +
           "<h2>" + esc(L("aboutTitle")) + "</h2>" +
           '<p>' + esc(L("aboutText")) + "</p>" +
@@ -132,10 +132,10 @@
           "</div>" +
           '<p class="nx-stats-note">' + esc(L("statsNote")) + "</p>" +
         "</div>" +
-        '<div class="nx-watch">' +
+        '<a class="nx-watch" href="#/login" style="text-decoration:none;color:inherit">' +
           '<img src="img-watch.jpg" alt="">' +
           '<div class="nx-watch-body"><b>' + esc(L("watchTitle")) + "</b><i>" + esc(L("watchSub")) + "</i></div>" +
-        "</div>" +
+        "</a>" +
       "</section>" +
 
       /* ---------- footer ---------- */
@@ -144,13 +144,7 @@
           '<span class="nx-logo">' + Icon("graduation") + "</span>" +
           '<span class="nx-brand-txt"><b>NEXORA</b><i>' + esc(getLang() === "ar" ? "مستقبل التعلّم" : "The Future of Learning") + "</i></span>" +
         "</a></div>" +
-        '<nav class="nx-foot-links">' + L("fLinks").map((x) => '<a href="#/login">' + esc(x) + "</a>").join("") + "</nav>" +
-        '<div class="nx-foot-social">' +
-          '<a href="#/login" aria-label="YouTube">' + Icon("video") + "</a>" +
-          '<a href="#/login" aria-label="X">' + Icon("send") + "</a>" +
-          '<a href="#/login" aria-label="TikTok">' + Icon("heart") + "</a>" +
-          '<a href="#/login" aria-label="Facebook">' + Icon("users") + "</a>" +
-        "</div>" +
+        '<nav class="nx-foot-links">' + L("fLinks").map((x) => '<a href="#nx-features">' + esc(x) + "</a>").join("") + "</nav>" +
         '<div class="nx-foot-tag">' + esc(L("footerTag")) + "</div>" +
       "</footer>" +
     "</div>";
