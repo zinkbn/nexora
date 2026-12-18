@@ -333,6 +333,8 @@
       if (sel) sel.addEventListener("change", () => { libState.subject = sel.value; App.render(); });
       root.querySelectorAll("[data-lib-tab]").forEach((b) => b.addEventListener("click", () => { libState.tab = b.getAttribute("data-lib-tab"); App.render(); }));
       root.querySelectorAll("[data-lib-grade]").forEach((b) => b.addEventListener("click", () => { libState.grade = b.getAttribute("data-lib-grade"); App.render(); }));
+      const activeChip = root.querySelector(".chip-row .chip.active");
+      if (activeChip && activeChip.scrollIntoView) activeChip.scrollIntoView({ block: "nearest", inline: "center" });
     }
   };
 
