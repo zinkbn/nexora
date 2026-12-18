@@ -47,8 +47,8 @@
   const LESSONS = [
     {
       id: "l-math-s2-linear", grade: 10, subjectId: "math", term: 1, unit: 1, mins: 46, videoUrl: "https://www.youtube.com/watch?v=SFrZ-xuTZdM", sample: true,
-      ar: "حل المعادلات الخطية في متغير واحد",
-      en: "Solving linear equations in one variable",
+      ar: "حل المعادلة من الدرجة الثانية في متغير واحد",
+      en: "Solving a quadratic equation in one variable",
       bodyAr: [
         "المعادلة الخطية في متغير واحد هي معادلة على الصورة ax + b = c، حيث a لا يساوي صفرًا.",
         "الهدف من الحل هو عزل المتغير x في طرف واحد. نستخدم عمليات متكافئة: نجمع أو نطرح نفس العدد من الطرفين، ثم نقسم على معامل x.",
@@ -71,7 +71,7 @@
       ]
     },
     {
-      id: "l-sci-p3-photo", grade: 9, subjectId: "science", term: 1, unit: 2, mins: 32, videoUrl: "https://www.youtube.com/watch?v=XrJKSIj7CYw", sample: true,
+      id: "l-sci-p3-photo", grade: 8, subjectId: "science", term: 1, unit: 2, mins: 32, videoUrl: "https://www.youtube.com/watch?v=XrJKSIj7CYw", sample: true,
       ar: "البناء الضوئي في النبات",
       en: "Photosynthesis in plants",
       bodyAr: [
@@ -138,7 +138,7 @@
       bulletsEn: ["Add s to the verb with he/she/it in present simple.", "Present continuous = am/is/are + verb-ing.", "State verbs like know are rarely used in continuous."]
     },
     {
-      id: "l-chem-s3-bond", grade: 12, subjectId: "chemistry", term: 1, unit: 3, mins: 70, videoUrl: "https://www.youtube.com/watch?v=JrO70584yj0", sample: true,
+      id: "l-chem-s3-bond", grade: 7, subjectId: "science", term: 1, unit: 3, mins: 70, videoUrl: "https://www.youtube.com/watch?v=JrO70584yj0", sample: true,
       ar: "الروابط الكيميائية: الأيونية والتساهمية",
       en: "Chemical bonds: ionic and covalent",
       bodyAr: [
@@ -156,8 +156,8 @@
     },
     {
       id: "l-soc-p2-geo", grade: 8, subjectId: "social", term: 1, unit: 1, mins: 45, videoUrl: "https://www.youtube.com/watch?v=FhYBN3E9DmI", sample: true,
-      ar: "موقع مصر الجغرافي وأثره",
-      en: "Egypt's geographic position and its impact",
+      ar: "موقع ومظاهر سطح قارتي آسيا وأوروبا",
+      en: "Location and landforms of Asia and Europe",
       bodyAr: [
         "تقع مصر في الركن الشمالي الشرقي من قارة أفريقيا، ويحدها البحر المتوسط شمالًا والبحر الأحمر شرقًا.",
         "موقع مصر جعلها جسرًا بين أفريقيا وآسيا وأوروبا، وهو ما أثر في التجارة والثقافة عبر التاريخ.",
@@ -173,8 +173,8 @@
     },
     {
       id: "l-ict-p1-computer", grade: 7, subjectId: "ict", term: 1, unit: 1, mins: 41, videoUrl: "https://www.youtube.com/watch?v=EmVOTuGMBp0", sample: true,
-      ar: "مكونات الحاسب الأساسية",
-      en: "Basic computer components",
+      ar: "التكنولوجيا الخضراء",
+      en: "Green technology",
       bodyAr: [
         "يتكون الحاسب من مكونات مادية (Hardware) وبرمجية (Software).",
         "وحدة المعالجة المركزية CPU هي عقل الحاسب، والذاكرة العشوائية RAM ذاكرة مؤقتة تفقد محتواها عند إغلاق الجهاز.",
@@ -189,7 +189,7 @@
       bulletsEn: ["RAM is volatile.", "The CPU executes instructions.", "The operating system manages hardware and programs."]
     },
     {
-      id: "l-phys-s3-newton", grade: 12, subjectId: "physics", term: 1, unit: 2, mins: 49, videoUrl: "https://www.youtube.com/watch?v=kx8H2LUpykw", sample: true,
+      id: "l-phys-s3-newton", grade: 10, subjectId: "physics", term: 1, unit: 2, mins: 49, videoUrl: "https://www.youtube.com/watch?v=kx8H2LUpykw", sample: true,
       ar: "قوانين نيوتن للحركة",
       en: "Newton's laws of motion",
       bodyAr: [
@@ -206,7 +206,7 @@
       bulletsEn: ["Force is a vector.", "The unit is the newton.", "Mass is constant; weight changes with gravity."]
     },
     {
-      id: "l-bio-p3-cell", grade: 9, subjectId: "biology", term: 1, unit: 1, mins: 43, videoUrl: "https://www.youtube.com/watch?v=88Bjb0ZJT8g", sample: true,
+      id: "l-bio-p3-cell", grade: 7, subjectId: "science", term: 1, unit: 1, mins: 43, videoUrl: "https://www.youtube.com/watch?v=88Bjb0ZJT8g", sample: true,
       ar: "الخلية: وحدة بناء الكائن الحي",
       en: "The cell: unit of life",
       bodyAr: [
