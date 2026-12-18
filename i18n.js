@@ -419,6 +419,8 @@
     "admin.roleChange": "تغيير الدور",
     "admin.deleteUser": "حذف المستخدم",
     "admin.platformStats": "إحصائيات المنصة",
+    "admin.emptySlots": "خانات فيديو بانتظار رابط",
+    "academy.awaitingLink": "بانتظار رابط فيديو",
     "admin.integrations": "التكاملات",
     "admin.integrationsNote": "الخدمات التالية تحتاج إعدادًا خارجيًا قبل أن تعمل فعليًا.",
 
@@ -981,6 +983,8 @@
     "admin.roleChange": "Change role",
     "admin.deleteUser": "Delete user",
     "admin.platformStats": "Platform stats",
+    "admin.emptySlots": "Video slots waiting for a link",
+    "academy.awaitingLink": "Waiting for a video link",
     "admin.integrations": "Integrations",
     "admin.integrationsNote": "These services need external setup before they work for real.",
 
