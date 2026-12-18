@@ -1,5 +1,8 @@
 /* NEXORA — app shell: theme/language, router, navigation, landing, auth, settings, assistant. */
 (function () {
+  /* Interface build. Bump together with the ?v= tags in index.html on every deploy. */
+  const BUILD = "2026-12-18.1";
+  window.NEXORA_BUILD = BUILD;
   const { Icon, esc, uname, num, toast, modal, confirmDialog, fmtDate, statCard, badge, emptyState } = UI;
   const D = window.NEXORA_DATA;
   window.Views = window.Views || {};
@@ -460,6 +463,7 @@
               '<button class="btn btn-danger" id="btn-reset">' + Icon("trash") + esc(t("settings.resetData")) + "</button>" +
             "</div>" +
             '<div class="kv mt-4"><span>' + esc(t("settings.storageUsed")) + "</span><span>" + num(size) + " KB</span></div>" +
+            '<div class="kv"><span>' + esc(t("common.build")) + '</span><span style="font-variant-numeric:tabular-nums">' + esc(BUILD) + "</span></div>" +
             '<div class="kv"><span>' + esc(t("settings.version")) + "</span><span>v1.0</span></div>" +
           "</section>" +
           '<section class="card span-2"><div class="card-head"><h3 class="card-title">' + esc(t("settings.integrations")) + "</h3></div>" +
@@ -609,6 +613,11 @@
       }
     },
 
+    isErrorText(text) {
+      const x = String(text || "");
+      return /تعذر الاتصال|Could not reach|المفتاح غير صحيح|The key is not valid|رفضت الخدمة|rejected the key|حد الاستخدام|rate limit|غير متاح لهذا المفتاح|not available to this key/.test(x);
+    },
+
     assistantView(ctx) {
       const u = ctx.user;
       const key = this.assistantKey();
@@ -618,13 +627,16 @@
         '<div class="card pad-sm" style="align-self:' + (m.role === "user" ? "flex-end" : "flex-start") + ";max-width:min(640px,92%);background:" +
         (m.role === "user" ? "color-mix(in oklab, var(--primary) 14%, var(--surface))" : "color-mix(in oklab, var(--surface) 80%, transparent)") + '">' +
         '<div style="font-size:.72rem;color:var(--muted);font-weight:800;margin-bottom:4px">' + esc(m.role === "user" ? uname(u) : "NEXORA AI") + "</div>" +
-        '<div style="font-size:.9rem;line-height:1.7">' + esc(m.text).replace(/\n/g, "<br>") + "</div></div>"
+        '<div style="font-size:.9rem;line-height:1.7">' + esc(m.text).replace(/\n/g, "<br>") + "</div>" +
+        (m.role !== "user" && App.isErrorText(m.text) && m.build && m.build !== BUILD
+          ? '<div style="font-size:.74rem;color:var(--muted);margin-top:6px">' + esc(t("assistant.staleError")) + "</div>" : "") + "</div>"
       ).join("");
       return '<div class="page">' +
         '<div class="page-head"><div><h1>' + esc(t("assistant.title")) + '</h1><p class="sub">' + esc(t("assistant.sub")) + "</p></div>" +
           '<div class="head-actions">' + (key
             ? '<span class="badge ok">' + Icon("check") + esc(t("assistant.connected")) + "</span>"
             : '<span class="badge warn">' + Icon("alert") + esc(t("common.notConnected")) + "</span>") +
+            (convo.some((m) => App.isErrorText(m.text)) ? '<button class="btn btn-ghost btn-sm" id="clear-errors">' + Icon("alert") + esc(t("assistant.clearErrors")) + "</button>" : "") +
             '<button class="btn btn-ghost btn-sm" id="clear-chat">' + Icon("trash") + esc(t("assistant.clear")) + "</button></div></div>" +
         (key ? "" : '<div class="banner">' + Icon("alert") + "<div>" + esc(t("assistant.notConnected")) + "</div></div>") +
         '<section class="card mb-4"><div class="card-head"><h3 class="card-title">' + esc(t("assistant.keyTitle")) + "</h3>" +
@@ -656,7 +668,7 @@
       const saveMsg = (role, text) => {
         let convo = (Store.db.assistantChat || []).find((c) => c.userId === u.id);
         if (!convo) { convo = { userId: u.id, messages: [] }; Store.db.assistantChat = Store.db.assistantChat || []; Store.db.assistantChat.push(convo); }
-        convo.messages.push({ role: role, text: text, at: new Date().toISOString() });
+        convo.messages.push({ role: role, text: text, at: new Date().toISOString(), build: BUILD });
         Store.save();
       };
       const bubble = (role, text) => {
@@ -713,6 +725,14 @@
           if (btn) btn.disabled = false;
           scroll();
         }
+      });
+
+      const clearErrors = root.querySelector("#clear-errors");
+      if (clearErrors) clearErrors.addEventListener("click", () => {
+        const convo = (Store.db.assistantChat || []).find((c) => c.userId === u.id);
+        if (convo) convo.messages = (convo.messages || []).filter((m) => !App.isErrorText(m.text));
+        Store.save();
+        App.render();
       });
 
       const clear = root.querySelector("#clear-chat");
