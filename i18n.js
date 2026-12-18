@@ -83,6 +83,7 @@
     "common.print": "طباعة",
     "common.copied": "تم النسخ",
     "common.savedLocally": "محفوظ في هذا المتصفح",
+    "common.build": "إصدار الواجهة",
     "common.storageWarning": "تعذر الوصول إلى التخزين المحلي — لن تُحفظ البيانات.",
     "common.of": "من",
     "common.question": "سؤال",
@@ -395,6 +396,8 @@
     "assistant.errServer": "خدمة Gemini واجهت خطأ مؤقتًا. أعد المحاولة بعد قليل.",
     "assistant.errNetwork": "تعذر الوصول إلى الشبكة. تأكد من الاتصال بالإنترنت ثم أعد المحاولة.",
     "assistant.modelLabel": "الموديل المستخدم: ",
+    "assistant.staleError": "هذه رسالة خطأ من نسخة أقدم من الصفحة. حدّث الصفحة ثم أعد السؤال.",
+    "assistant.clearErrors": "مسح رسائل الخطأ",
 
     "teacher.title": "لوحة المعلم",
     "teacher.sub": "فصولك، دروسك، واجباتك، وتقدم طلابك.",
@@ -674,6 +677,7 @@
     "common.print": "Print",
     "common.copied": "Copied",
     "common.savedLocally": "Saved in this browser",
+    "common.build": "Interface build",
     "common.storageWarning": "Local storage is unavailable — data will not be saved.",
     "common.of": "of",
     "common.question": "Question",
@@ -986,6 +990,8 @@
     "assistant.errServer": "Gemini had a temporary error. Try again shortly.",
     "assistant.errNetwork": "The network could not be reached. Check your connection and try again.",
     "assistant.modelLabel": "Model in use: ",
+    "assistant.staleError": "This error came from an older build of the page. Reload, then ask again.",
+    "assistant.clearErrors": "Clear error messages",
 
     "teacher.title": "Teacher dashboard",
     "teacher.sub": "Your classes, lessons, assignments and student progress.",
