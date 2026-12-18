@@ -35,7 +35,10 @@
     { id: "chemistry", ar: "الكيمياء", en: "Chemistry", icon: "flask", color: "#8B72FF" },
     { id: "biology", ar: "الأحياء", en: "Biology", icon: "leaf", color: "#2fd39a" },
     { id: "ict", ar: "تكنولوجيا المعلومات", en: "ICT", icon: "cpu", color: "#f5b13c" },
-    { id: "philosophy", ar: "الفلسفة والمنطق", en: "Philosophy & Logic", icon: "brain", color: "#e07a6a" }
+    { id: "philosophy", ar: "الفلسفة والمنطق", en: "Philosophy & Logic", icon: "brain", color: "#e07a6a" },
+    { id: "religion", ar: "التربية الدينية", en: "Religious Education", icon: "heart", color: "#f5b13c" },
+    { id: "history", ar: "التاريخ", en: "History", icon: "clock", color: "#18BDEB" },
+    { id: "geography", ar: "الجغرافيا", en: "Geography", icon: "map", color: "#2fd39a" }
   ];
 
   const TERMS = [{ n: 1, ar: "الترم الأول", en: "Term 1" }, { n: 2, ar: "الترم الثاني", en: "Term 2" }];
@@ -269,6 +272,483 @@
         "A sound argument needs true premises and a valid form."
       ],
       bulletsEn: ["The major premise holds the major term.", "The minor premise holds the minor term.", "The conclusion links them."]
+    }
+,
+    {
+      id: "l-g1-arabic", grade: 1, subjectId: "arabic", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "اللغة العربية",
+      en: "Arabic",
+      bodyAr: ["هذا الدرس مخصص لمادة اللغة العربية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Arabic. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g1-english", grade: 1, subjectId: "english", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "اللغة الإنجليزية",
+      en: "English",
+      bodyAr: ["هذا الدرس مخصص لمادة اللغة الإنجليزية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for English. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g1-math", grade: 1, subjectId: "math", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "الرياضيات",
+      en: "Mathematics",
+      bodyAr: ["هذا الدرس مخصص لمادة الرياضيات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Mathematics. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g1-science", grade: 1, subjectId: "science", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "العلوم",
+      en: "Science",
+      bodyAr: ["هذا الدرس مخصص لمادة العلوم. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Science. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g1-religion", grade: 1, subjectId: "religion", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "التربية الدينية",
+      en: "Religious Education",
+      bodyAr: ["هذا الدرس مخصص لمادة التربية الدينية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Religious Education. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g1-ict", grade: 1, subjectId: "ict", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "تكنولوجيا المعلومات",
+      en: "ICT",
+      bodyAr: ["هذا الدرس مخصص لمادة تكنولوجيا المعلومات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for ICT. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g2-arabic", grade: 2, subjectId: "arabic", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "اللغة العربية",
+      en: "Arabic",
+      bodyAr: ["هذا الدرس مخصص لمادة اللغة العربية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Arabic. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g2-english", grade: 2, subjectId: "english", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "اللغة الإنجليزية",
+      en: "English",
+      bodyAr: ["هذا الدرس مخصص لمادة اللغة الإنجليزية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for English. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g2-math", grade: 2, subjectId: "math", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "الرياضيات",
+      en: "Mathematics",
+      bodyAr: ["هذا الدرس مخصص لمادة الرياضيات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Mathematics. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g2-science", grade: 2, subjectId: "science", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "العلوم",
+      en: "Science",
+      bodyAr: ["هذا الدرس مخصص لمادة العلوم. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Science. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g2-religion", grade: 2, subjectId: "religion", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "التربية الدينية",
+      en: "Religious Education",
+      bodyAr: ["هذا الدرس مخصص لمادة التربية الدينية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Religious Education. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g2-ict", grade: 2, subjectId: "ict", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "تكنولوجيا المعلومات",
+      en: "ICT",
+      bodyAr: ["هذا الدرس مخصص لمادة تكنولوجيا المعلومات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for ICT. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g3-arabic", grade: 3, subjectId: "arabic", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "اللغة العربية",
+      en: "Arabic",
+      bodyAr: ["هذا الدرس مخصص لمادة اللغة العربية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Arabic. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g3-english", grade: 3, subjectId: "english", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "اللغة الإنجليزية",
+      en: "English",
+      bodyAr: ["هذا الدرس مخصص لمادة اللغة الإنجليزية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for English. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g3-math", grade: 3, subjectId: "math", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "الرياضيات",
+      en: "Mathematics",
+      bodyAr: ["هذا الدرس مخصص لمادة الرياضيات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Mathematics. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g3-science", grade: 3, subjectId: "science", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "العلوم",
+      en: "Science",
+      bodyAr: ["هذا الدرس مخصص لمادة العلوم. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Science. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g3-religion", grade: 3, subjectId: "religion", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "التربية الدينية",
+      en: "Religious Education",
+      bodyAr: ["هذا الدرس مخصص لمادة التربية الدينية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Religious Education. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g3-ict", grade: 3, subjectId: "ict", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "تكنولوجيا المعلومات",
+      en: "ICT",
+      bodyAr: ["هذا الدرس مخصص لمادة تكنولوجيا المعلومات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for ICT. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g4-arabic", grade: 4, subjectId: "arabic", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "اللغة العربية",
+      en: "Arabic",
+      bodyAr: ["هذا الدرس مخصص لمادة اللغة العربية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Arabic. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g4-english", grade: 4, subjectId: "english", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "اللغة الإنجليزية",
+      en: "English",
+      bodyAr: ["هذا الدرس مخصص لمادة اللغة الإنجليزية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for English. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g4-math", grade: 4, subjectId: "math", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "الرياضيات",
+      en: "Mathematics",
+      bodyAr: ["هذا الدرس مخصص لمادة الرياضيات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Mathematics. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g4-science", grade: 4, subjectId: "science", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "العلوم",
+      en: "Science",
+      bodyAr: ["هذا الدرس مخصص لمادة العلوم. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Science. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g4-religion", grade: 4, subjectId: "religion", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "التربية الدينية",
+      en: "Religious Education",
+      bodyAr: ["هذا الدرس مخصص لمادة التربية الدينية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Religious Education. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g4-ict", grade: 4, subjectId: "ict", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "تكنولوجيا المعلومات",
+      en: "ICT",
+      bodyAr: ["هذا الدرس مخصص لمادة تكنولوجيا المعلومات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for ICT. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g4-social", grade: 4, subjectId: "social", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "الدراسات الاجتماعية",
+      en: "Social Studies",
+      bodyAr: ["هذا الدرس مخصص لمادة الدراسات الاجتماعية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Social Studies. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g5-arabic", grade: 5, subjectId: "arabic", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "اللغة العربية",
+      en: "Arabic",
+      bodyAr: ["هذا الدرس مخصص لمادة اللغة العربية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Arabic. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g5-english", grade: 5, subjectId: "english", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "اللغة الإنجليزية",
+      en: "English",
+      bodyAr: ["هذا الدرس مخصص لمادة اللغة الإنجليزية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for English. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g5-math", grade: 5, subjectId: "math", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "الرياضيات",
+      en: "Mathematics",
+      bodyAr: ["هذا الدرس مخصص لمادة الرياضيات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Mathematics. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g5-science", grade: 5, subjectId: "science", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "العلوم",
+      en: "Science",
+      bodyAr: ["هذا الدرس مخصص لمادة العلوم. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Science. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g5-religion", grade: 5, subjectId: "religion", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "التربية الدينية",
+      en: "Religious Education",
+      bodyAr: ["هذا الدرس مخصص لمادة التربية الدينية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Religious Education. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g5-ict", grade: 5, subjectId: "ict", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "تكنولوجيا المعلومات",
+      en: "ICT",
+      bodyAr: ["هذا الدرس مخصص لمادة تكنولوجيا المعلومات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for ICT. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g5-social", grade: 5, subjectId: "social", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "الدراسات الاجتماعية",
+      en: "Social Studies",
+      bodyAr: ["هذا الدرس مخصص لمادة الدراسات الاجتماعية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Social Studies. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g6-arabic", grade: 6, subjectId: "arabic", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "اللغة العربية",
+      en: "Arabic",
+      bodyAr: ["هذا الدرس مخصص لمادة اللغة العربية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Arabic. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g6-english", grade: 6, subjectId: "english", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "اللغة الإنجليزية",
+      en: "English",
+      bodyAr: ["هذا الدرس مخصص لمادة اللغة الإنجليزية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for English. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g6-math", grade: 6, subjectId: "math", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "الرياضيات",
+      en: "Mathematics",
+      bodyAr: ["هذا الدرس مخصص لمادة الرياضيات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Mathematics. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g6-science", grade: 6, subjectId: "science", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "العلوم",
+      en: "Science",
+      bodyAr: ["هذا الدرس مخصص لمادة العلوم. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Science. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g6-religion", grade: 6, subjectId: "religion", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "التربية الدينية",
+      en: "Religious Education",
+      bodyAr: ["هذا الدرس مخصص لمادة التربية الدينية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Religious Education. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g6-ict", grade: 6, subjectId: "ict", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "تكنولوجيا المعلومات",
+      en: "ICT",
+      bodyAr: ["هذا الدرس مخصص لمادة تكنولوجيا المعلومات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for ICT. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g6-social", grade: 6, subjectId: "social", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "الدراسات الاجتماعية",
+      en: "Social Studies",
+      bodyAr: ["هذا الدرس مخصص لمادة الدراسات الاجتماعية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Social Studies. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g7-english", grade: 7, subjectId: "english", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "اللغة الإنجليزية",
+      en: "English",
+      bodyAr: ["هذا الدرس مخصص لمادة اللغة الإنجليزية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for English. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g7-math", grade: 7, subjectId: "math", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "الرياضيات",
+      en: "Mathematics",
+      bodyAr: ["هذا الدرس مخصص لمادة الرياضيات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Mathematics. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g7-science", grade: 7, subjectId: "science", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "العلوم",
+      en: "Science",
+      bodyAr: ["هذا الدرس مخصص لمادة العلوم. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Science. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g7-social", grade: 7, subjectId: "social", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "الدراسات الاجتماعية",
+      en: "Social Studies",
+      bodyAr: ["هذا الدرس مخصص لمادة الدراسات الاجتماعية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Social Studies. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g8-arabic", grade: 8, subjectId: "arabic", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "اللغة العربية",
+      en: "Arabic",
+      bodyAr: ["هذا الدرس مخصص لمادة اللغة العربية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Arabic. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g8-english", grade: 8, subjectId: "english", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "اللغة الإنجليزية",
+      en: "English",
+      bodyAr: ["هذا الدرس مخصص لمادة اللغة الإنجليزية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for English. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g8-science", grade: 8, subjectId: "science", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "العلوم",
+      en: "Science",
+      bodyAr: ["هذا الدرس مخصص لمادة العلوم. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Science. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g8-ict", grade: 8, subjectId: "ict", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "تكنولوجيا المعلومات",
+      en: "ICT",
+      bodyAr: ["هذا الدرس مخصص لمادة تكنولوجيا المعلومات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for ICT. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g9-arabic", grade: 9, subjectId: "arabic", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "اللغة العربية",
+      en: "Arabic",
+      bodyAr: ["هذا الدرس مخصص لمادة اللغة العربية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Arabic. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g9-english", grade: 9, subjectId: "english", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "اللغة الإنجليزية",
+      en: "English",
+      bodyAr: ["هذا الدرس مخصص لمادة اللغة الإنجليزية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for English. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g9-math", grade: 9, subjectId: "math", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "الرياضيات",
+      en: "Mathematics",
+      bodyAr: ["هذا الدرس مخصص لمادة الرياضيات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Mathematics. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g9-social", grade: 9, subjectId: "social", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "الدراسات الاجتماعية",
+      en: "Social Studies",
+      bodyAr: ["هذا الدرس مخصص لمادة الدراسات الاجتماعية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Social Studies. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g9-ict", grade: 9, subjectId: "ict", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "تكنولوجيا المعلومات",
+      en: "ICT",
+      bodyAr: ["هذا الدرس مخصص لمادة تكنولوجيا المعلومات. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for ICT. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g10-science", grade: 10, subjectId: "science", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "العلوم",
+      en: "Science",
+      bodyAr: ["هذا الدرس مخصص لمادة العلوم. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Science. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g10-social", grade: 10, subjectId: "social", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "الدراسات الاجتماعية",
+      en: "Social Studies",
+      bodyAr: ["هذا الدرس مخصص لمادة الدراسات الاجتماعية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Social Studies. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g10-philosophy", grade: 10, subjectId: "philosophy", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "الفلسفة والمنطق",
+      en: "Philosophy & Logic",
+      bodyAr: ["هذا الدرس مخصص لمادة الفلسفة والمنطق. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Philosophy & Logic. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g11-arabic", grade: 11, subjectId: "arabic", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "اللغة العربية",
+      en: "Arabic",
+      bodyAr: ["هذا الدرس مخصص لمادة اللغة العربية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Arabic. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g11-english", grade: 11, subjectId: "english", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "اللغة الإنجليزية",
+      en: "English",
+      bodyAr: ["هذا الدرس مخصص لمادة اللغة الإنجليزية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for English. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g11-physics", grade: 11, subjectId: "physics", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "الفيزياء",
+      en: "Physics",
+      bodyAr: ["هذا الدرس مخصص لمادة الفيزياء. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Physics. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g11-chemistry", grade: 11, subjectId: "chemistry", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "الكيمياء",
+      en: "Chemistry",
+      bodyAr: ["هذا الدرس مخصص لمادة الكيمياء. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Chemistry. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g11-biology", grade: 11, subjectId: "biology", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "الأحياء",
+      en: "Biology",
+      bodyAr: ["هذا الدرس مخصص لمادة الأحياء. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Biology. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g11-history", grade: 11, subjectId: "history", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "التاريخ",
+      en: "History",
+      bodyAr: ["هذا الدرس مخصص لمادة التاريخ. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for History. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g11-geography", grade: 11, subjectId: "geography", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "الجغرافيا",
+      en: "Geography",
+      bodyAr: ["هذا الدرس مخصص لمادة الجغرافيا. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Geography. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g11-philosophy", grade: 11, subjectId: "philosophy", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "الفلسفة والمنطق",
+      en: "Philosophy & Logic",
+      bodyAr: ["هذا الدرس مخصص لمادة الفلسفة والمنطق. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Philosophy & Logic. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g12-arabic", grade: 12, subjectId: "arabic", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "اللغة العربية",
+      en: "Arabic",
+      bodyAr: ["هذا الدرس مخصص لمادة اللغة العربية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Arabic. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g12-english", grade: 12, subjectId: "english", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "اللغة الإنجليزية",
+      en: "English",
+      bodyAr: ["هذا الدرس مخصص لمادة اللغة الإنجليزية. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for English. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g12-biology", grade: 12, subjectId: "biology", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "الأحياء",
+      en: "Biology",
+      bodyAr: ["هذا الدرس مخصص لمادة الأحياء. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Biology. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g12-history", grade: 12, subjectId: "history", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "التاريخ",
+      en: "History",
+      bodyAr: ["هذا الدرس مخصص لمادة التاريخ. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for History. No video link has been added yet; the player appears here as soon as the link is added."]
+    },
+    {
+      id: "l-g12-geography", grade: 12, subjectId: "geography", term: 1, unit: 1, mins: 0, videoUrl: "", sample: false, videoSlot: true,
+      ar: "الجغرافيا",
+      en: "Geography",
+      bodyAr: ["هذا الدرس مخصص لمادة الجغرافيا. لم يُضف رابط الفيديو بعد، وسيظهر المشغّل هنا بمجرد إضافة الرابط."],
+      bodyEn: ["This lesson slot is for Geography. No video link has been added yet; the player appears here as soon as the link is added."]
     }
   ];
 
