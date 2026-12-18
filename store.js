@@ -186,6 +186,11 @@
         this.db.grades = D.GRADES.map((x) => Object.assign({}, x));
         this.db.gradesVersion = 2;
       }
+      if (this.db.subjectsVersion !== 1) {
+        /* Subjects gained التربية الدينية, التاريخ and الجغرافيا: refresh the list for existing browsers. */
+        this.db.subjects = D.SUBJECTS.map((x) => Object.assign({}, x));
+        this.db.subjectsVersion = 1;
+      }
       if (this.db.skillsVersion !== 1) {
         /* Skills were collapsed from 6+ modules to a single video unit: drop the old multi-module progress. */
         this.db.skillProgress = (this.db.skillProgress || []).filter((r) => (r.doneModules || []).length <= 1);
