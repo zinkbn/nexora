@@ -301,7 +301,7 @@
           (l.sample ? UI.sampleBadge() : "") + (done ? '<span class="badge ok">' + Icon("check") + "</span>" : "") + "</div>" +
           "<h4>" + esc(L(l, "ar", "en")) + "</h4>" +
           '<div class="meta"><span>' + esc(Store.gradeName(l.grade)) + "</span><span>·</span><span>" + esc(t("library.duration", { n: (l.mins ? num(l.mins) : "—") })) + "</span></div>" +
-          '<a class="btn btn-sm btn-soft mt-2" href="#/app/lesson/' + l.id + '">' + esc(t("library.readLesson")) + "</a></article>";
+          '<a class="btn btn-sm btn-soft mt-2" href="#/app/lesson/' + l.id + '">' + esc(t(l.videoUrl ? "library.watchLesson" : "library.readLesson")) + "</a></article>";
       }).join("");
 
       const tabs = [["all", "library.allLessons"], ["mine", "common.grade"], ["saved", "library.saved"], ["notes", "library.myNotes"]]
