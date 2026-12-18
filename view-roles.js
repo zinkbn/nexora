@@ -370,8 +370,8 @@
       if (ctx.user.role !== "admin" && ctx.user.role !== "teacher") return denied();
       const rows = Store.allLessons().map((l) =>
         "<tr><td>" + esc(L(l, "ar", "en")) + "</td><td>" + esc(Store.subjectName(l.subjectId)) + "</td><td>" + esc(Store.gradeName(l.grade)) + "</td>" +
-        "<td>" + (l.sample ? sampleBadge() : '<span class="badge ok">' + esc(t("common.appName")) + "</span>") + "</td></tr>").join("");
-      return '<div class="page"><div class="page-head"><div><h1>' + esc(t("admin.content")) + '</h1><p class="sub">' + esc(t("common.sampleHint")) + "</p></div>" +
+        "<td>" + (l.sample ? sampleBadge() : '<span class="badge ok">' + esc(t("admin.liveContent")) + "</span>") + "</td></tr>").join("");
+      return '<div class="page"><div class="page-head"><div><h1>' + esc(t("admin.content")) + '</h1><p class="sub">' + esc(t("admin.contentSub")) + "</p></div>" +
         '<div class="head-actions"><button class="btn btn-primary btn-sm" id="add-lesson">' + Icon("plus") + esc(t("admin.addLesson")) + "</button></div></div>" +
         '<div class="card tight"><div class="table-wrap"><table class="table"><thead><tr><th>' + esc(t("common.title")) + "</th><th>" + esc(t("common.subject")) + "</th><th>" + esc(t("common.grade")) + "</th><th>" + esc(t("common.type")) + "</th></tr></thead><tbody>" + rows + "</tbody></table></div></div></div>";
     },
@@ -386,7 +386,6 @@
             UI.field(t("common.grade"), '<select class="select" name="grade">' + D.GRADES.map((g) => '<option value="' + g.grade + '">' + esc(getLang() === "ar" ? g.ar : g.en) + "</option>").join("") + "</select>") +
           "</div>" +
           UI.field(t("common.description"), '<textarea class="textarea" name="body"></textarea>') +
-          '<p class="hint">' + esc(t("common.sampleHint")) + "</p>" +
           '<div class="row between mt-4"><button class="btn btn-ghost" data-close>' + esc(t("common.cancel")) + "</button>" +
           '<button class="btn btn-primary" id="lesson-save">' + esc(t("common.save")) + "</button></div>");
         m.root.querySelector("#lesson-save").addEventListener("click", () => {
